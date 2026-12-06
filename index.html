@@ -175,6 +175,9 @@ details.lesson .bar{background:rgba(0,0,0,.25);height:9px}details.lesson .bar i{
 .ia-rows{display:grid;gap:8px;margin:8px 0}.ia-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border:2px dashed var(--line);border-radius:14px;padding:10px 14px}
 .ia-row.now{border-style:solid;border-color:var(--ink)}.ia-row.got{border-style:solid;border-color:var(--ok);background:var(--okbg)}.ia-val{white-space:nowrap;font-size:18px}
 .ia .btn .zh,.ia .btn .en,.ia .chip .zh,.ia .chip .en{color:inherit}
+.chip{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.35}.chip>span{display:block;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.act.flow{position:static}.fold .teaching-image{display:none}
+.chips.col{flex-direction:column}.chips.col .chip{width:100%;align-items:flex-start;text-align:left}
 .ia-card{border:2px solid var(--ink);border-radius:14px;padding:14px;margin:8px 0;font-weight:700;font-size:17px}
 .ia-step{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}.ia-step p{margin:6px 0 0}.ia-conc{font-weight:700}
 .ia-steps{padding-left:22px;margin:0 0 12px}.ia-steps li{margin-bottom:10px}
@@ -7857,7 +7860,7 @@ function iaView(c,key){
       if(st.i>=def.items.length)return [h("div",{class:"answer"},"✓ "+st.right+" / "+def.items.length),iaRetry(st,draw)];
       const it=def.items[st.i],done=st.pick!=null,ok=st.pick===it[2];
       return [h("small",{class:"mute"},(st.i+1)+" / "+def.items.length),h("p",{class:"mute"},...pair(def.ask[0],def.ask[1])),h("div",{class:"ia-card"},...pair(it[0],it[1])),
-        h("div",{class:"chips"},def.cats.map((cat,k)=>h("button",{class:"chip"+(done&&k===it[2]?" right":done&&k===st.pick?" miss":""),disabled:done||null,onclick:()=>{st.pick=k;if(k===it[2])st.right++;draw()}},...both(cat[0],cat[1])))),
+        h("div",{class:"chips col"},def.cats.map((cat,k)=>h("button",{class:"chip"+(done&&k===it[2]?" right":done&&k===st.pick?" miss":""),disabled:done||null,onclick:()=>{st.pick=k;if(k===it[2])st.right++;draw()}},...both(cat[0],cat[1])))),
         done&&h("div",{class:"fb "+(ok?"ok":"no"),role:"status"},h("b",null,ok?"✓":"✗"),h("p",null,...pair(it[3][0],it[3][1]))),
         done&&h("button",{class:"btn pri",onclick:()=>{st.i++;st.pick=null;draw()}},st.i+1<def.items.length?L("Next","下一个"):L("See result","看结果"))];
     }
@@ -7973,8 +7976,9 @@ function path(){
   else if(c.step===1){const ck=c.l+"."+c.u;
     body=IA[ck]?[...x.p.map((text,i)=>h("div",{class:"point"},h("i",null,String(i+1)),h("p",null,...pair(E.p[i],text)))),
       h("p",{class:"mute"},L("Play first; it sticks better than reading a page.","先动手玩几下，比读一页字更容易记住。")),...iaView(c,ck),
-      h("details",{class:"card"},h("summary",null,L("Full notes (for reference, no need to read it all)","完整讲解（查阅用，不用一次读完）")),bookView(ck)),caseView(ck),
-      h("button",{class:"btn pri act",onclick:next},"合上讲解，考考自己 →")]
+      ...Object.keys(EXTRA_VISUALS).filter(k=>k.startsWith(ck+":")).flatMap(k=>extraVisuals(k)),
+      h("details",{class:"card fold"},h("summary",null,L("Full notes (for reference, no need to read it all)","完整讲解（查阅用，不用一次读完）")),bookView(ck)),caseView(ck),
+      h("button",{class:"btn pri act flow",onclick:next},"合上讲解，考考自己 →")]
     :[...sharedUnitNotes(c.l,c.u),caseView(ck),h("button",{class:"btn pri act",onclick:next},"合上讲解，考考自己 →")];}
   else body=[h("p",{class:"mute"},"别往回翻。先说出答案，再点开核对。"),
     ...x.r.map(([q,a],i)=>h("div",{class:"recall"},h("b",null,...pair(E.r[i][0],q)),c.shown[i]?h("p",{class:"answer"},...pair(E.r[i][1],a)):h("button",{class:"btn",onclick:()=>{c.shown[i]=1;render()}},"核对"))),
