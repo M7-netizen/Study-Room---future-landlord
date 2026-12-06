@@ -244,6 +244,8 @@ figure{margin:0 0 14px}figcaption{font-weight:800;margin-bottom:10px}
 .option-explanations li { margin-block: .65rem; }
 .option-explanations li p { margin: .2rem 0 .5rem; }
 .option-explanations li .zh { display: block; }
+.note-links { margin-top: .75rem; }
+.note-links .btn { white-space: normal; text-align: left; }
 </style>
 <header>
 <div class="brand"><h1>RES 学习室</h1><span id="saveState"></span></div>
@@ -1260,6 +1262,7 @@ const inPaper=()=>LESSONS.map((_,l)=>l).filter(l=>paperOf(l)===S.paper);
 const idPaper=id=>JKL[id]?.p||paperOf(+id.split("-")[0]);
 const paperIds=()=>allIds().filter(id=>idPaper(id)===S.paper);
 function setPaper(p){
+  view.noteReference=null;
   S.paper=p;view.lesson=inPaper()[0];view.unit=null;view.quiz=null;view.open={};save();render();
 }
 
@@ -1668,6 +1671,270 @@ const JKL_EXPLANATIONS={
   "jkl:E47": [
     "D。题目排除指定有地住宅区。其余地点均要再查具体用途、分区和项目形式，不能仅凭区域名称断定服务式公寓获准。",
     "https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/serviced-apartments/"
+  ],
+  "jkl:F1": [
+    "D。修缮条款通常要求恢复合理状态，原始设计缺陷本身并不当然要求租客改良。若修好实际损坏必须处理缺陷，仍要结合条款和工程范围判断。更新近乎整栋建筑与一般修缮也应分开。"
+  ],
+  "jkl:F2": [
+    "C。客观标准以租期开始时的楼龄、地点和建筑性质判断。房东在签约时或损坏后单方面提出的水平都不能代替这个标准。"
+  ],
+  "jkl:F3": [
+    "C。Waiver 是放弃追究或行使权利。损害赔偿、适用时收回租赁权益及法院酌情给予的强制履行，才属于可能的救济。"
+  ],
+  "jkl:F4": [
+    "存档选 A，但题干可能有误。Assignment 转移剩余租赁权益，subletting 通常另设次租约；一项只写「转让须同意」的条款是否覆盖转租，要读完整条文，不能用本题答案推导两者必然一起禁止。房东拒绝同意是否合理也要看适用条款和法律。"
+  ],
+  "jkl:F5": [
+    "B。订立 covenant 的原始双方受合同关系约束，也就是 privity of contract。以后租赁权益转让时，才另看 privity of estate 和法定承继。"
+  ],
+  "jkl:F6": [
+    "C。续租选择权在签约时授予，并按合同通知期限行使。通常需在届满前按约发通知，别因题目写「at the end」就等到租约结束才行动。"
+  ],
+  "jkl:F7": [
+    "D。题目用来辨认租赁关系的特征是独占占有、期限确定和房东保留复归权益。书面形式和登记是另外的法律手续，是否必需看年限及交易。"
+  ],
+  "jkl:F8": [
+    "B。Forfeiture 指房东因触发没收条件而结束租赁权益并收回处所。扣押金只涉及款项，与终止租赁分开判断。"
+  ],
+  "jkl:F9": [
+    "A。不损害租赁物对应 waste。冷气保养、结构维修及各类费用由谁承担，要分别查租约及适用规则。"
+  ],
+  "jkl:F10": [
+    "B。已注册土地租期超过七年可按《Land Titles Act》第 87 条登记，并要计入可行使的续租选择权。租约文件的印花税是另一件事，电子文件也可属应课税文件。",
+    "https://sso.agc.gov.sg/Act/LTA1993?ProvIds=pr87-"
+  ],
+  "jkl:F11": [
+    "B。为了紧急维修而按约进入是有限的进入权，中止不了租客的一般独占占有。随意突击查房、检查证件或清洁情况不属于题示例外。"
+  ],
+  "jkl:F12": [
+    "C。按题意，在没有安排交接的情况下自行搬走并寄回钥匙，不能确认房屋状态、钥匙清单和是否已交回占有。恢复及冷气保养仍按租约，正常损耗另看合同。"
+  ],
+  "jkl:F13": [
+    "A。Escalation 或 rent review 条款决定租金怎么调整。Diplomatic clause 管提前退出；habendum 主要定义租期。"
+  ],
+  "jkl:F14": [
+    "B。Habendum 说明租赁权益从什么时候开始、持续多久。租额归于 reddendum；安宁享用和税费归于相应约定。"
+  ],
+  "jkl:F15": [
+    "B。Reddendum 是约定租金的部分，固定调升比例也可放在这里。有些合同另列 rent review 条款，应以文件结构为准。"
+  ],
+  "jkl:F16": [
+    "存档选 D，但「未登记所以合同违法」不能作为通用规则。要分别问八年租约是否可登记、银行有无同意或对其受约束，以及租客对房东是否有合同权利。未登记不能直接证明租客与房东之间的合同非法。",
+    "https://sso.agc.gov.sg/Act/LTA1993?ProvIds=pr89-"
+  ],
+  "jkl:F17": [
+    "C。替客户处理搬家本身不属于题中经纪的租赁撮合和交接职责。开通公用事业及通知 MCST 也可能只是约定协助，不能当成每宗交易的法定义务。"
+  ],
+  "jkl:F18": [
+    "D。拟租约、盘点和核实租客资料属于租赁交易协助。Forfeiture 涉及结束产权性租赁权益及法律程序，应由房东决定并按情况寻求法律协助。"
+  ],
+  "jkl:F19": [
+    "A。日常代房东收取月租并非经纪撮合租赁的标准职责。文书解释、盘点和协助续租属于可能的受托服务；能否处理任何款项仍要查适用规定。"
+  ],
+  "jkl:F20": [
+    "C。经纪可以传达维修要求，亲自进行维修则是不同的服务。解释租约、核对出租人及协助续租是题内的经纪工作。"
+  ],
+  "jkl:F21": [
+    "D。双方尚在谈判，暂准占用且未成立明确固定期或周期租约，题设最符合 tenancy at will。两个月的付款本身不会自动证明已经订立两个月固定期租约。"
+  ],
+  "jkl:F22": [
+    "D 是按题目假设银行有优先权且不受租约约束作答。还应核对银行是否同意、租约与抵押顺位及收回程序；租客向房东主张违约赔偿是另一条路径。",
+    "https://sso.agc.gov.sg/Act/LTA1993?ProvIds=pr89-"
+  ],
+  "jkl:F23": [
+    "A。Permissive waste 是疏忽或不作为造成的耗损。仅有不清洁的事实仍要看是否造成损坏；主动拆改则通常落在另一类。"
+  ],
+  "jkl:F24": [
+    "A 是按题目要租客清除自行安装设备并按约恢复来理解。设备会否成为房东所有、何时须拆和是否须赔偿取决于租约、附着程度和安装目的；并非一律构成赠与。"
+  ],
+  "jkl:F25": [
+    "C 是存档的分类，题干着眼于主动安装并改变房屋状况。商用附着物是否可拆、是否必须拆及恢复责任，要看租约和装置性质；单凭拒拆不能确定法律分类。"
+  ],
+  "jkl:F26": [
+    "B。按题设买卖保留租约，新房东继续履行与租赁处所相关的维护约定。更换业主不会自动把保养费用转嫁给租客。"
+  ],
+  "jkl:F27": [
+    "C。普通私人住宅出租通常要求至少连续三个月。课程是四个月不影响法规最低期；题目问最低值，并非最合适的合同期限。",
+    "https://www.ura.gov.sg/guidelines/property-and-business-owners/property/renting-property/"
+  ],
+  "jkl:F28": [
+    "B。100 m² 达到 90 m² 门槛，符合条件并事先向 URA 注册后，临时规则允许最多八名非同一家庭人员，现行措施延至 2028 年 12 月 31 日。不能只凭面积就使用八人上限。",
+    "https://www.ura.gov.sg/news/media/pr26-03/"
+  ],
+  "jkl:F29": [
+    "B 是题目用来强调商业租约应明定维修义务。排除责任条款的实际效力仍要看措辞、适用法例及具体损失，不能从租客同意签约就推断任何排除都有效。"
+  ],
+  "jkl:F30": [
+    "C。续租是让占用按新租期继续。Frustration、merger 或依约行使 diplomatic clause 在适用条件下可能导致某租约终止。"
+  ],
+  "jkl:F31": [
+    "C。安宁享用约定主要处理房东及其权利链上的干扰。题内邻户由另一业主出租，单靠这项租约条款不能自动解除自己的租约；邻里滋扰可循其他途径处理。"
+  ],
+  "jkl:F32": [
+    "B 是按题中典型租约部分来分。Covenants、provisos 和 reddendum 是常见组成。租约仍可以明确包含通行之类的附属权利，不能把题目背成租约永远不能写 easement。"
+  ],
+  "jkl:F33": [
+    "D 的关键词是「can」。失火、破产和租客买入均可能引发终止，但须分别看租约的损毁条款或极少数的受挫情形、破产相关程序，以及合并租赁权益的条件。"
+  ],
+  "jkl:F34": [
+    "C。没收条款赋予房东在指定违约情形下结束租约、收回占有的权利。押金扣款、外交条款及抵押银行的权利是不同问题。"
+  ],
+  "jkl:F35": [
+    "A。Subject to existing tenancy 表示买家接受尚存的租赁安排，通常接替为房东。租客的优先购买权或同意权须另有依据。"
+  ],
+  "jkl:F36": [
+    "B 是题内唯一符合正规文件手续的选项。十年超过七年，应采用获准的租赁文书并核对登记要求；REIT 身份和银行审批并不是题设的七年测试。",
+    "https://sso.agc.gov.sg/Act/LTA1993?ProvIds=pr87-"
+  ],
+  "jkl:F37": [
+    "B。Right of First Refusal 即优先拒绝权。按条款，拟向第三方转让时先把机会提供给 JTC。具体触发条件及价格机制要读个别租约。"
+  ],
+  "jkl:F38": [
+    "B。获准继续入住、无固定续租期限且没有按周期约定交租，较符合 tenancy at will。若实际上按一定周期收租，则还要考虑是否已成立周期租约。"
+  ],
+  "jkl:F39": [
+    "C。题目假定租客须依有效安排交回空置占有，并按租约向房东保留赔偿权。赔偿能否成立和何时须交回，仍看合同及适用法律；STB 并非普通租约赔偿的默认付款方。"
+  ],
+  "jkl:F40": [
+    "D。租客取得约定期间的占有和使用收益。处分房产所有权是业主的权能；租客可能按约转让租赁权益，但那不是处分整项物业。"
+  ],
+  "jkl:F41": [
+    "D。Forfeiture clause 主要赋予房东因违约收回物业的权利。Diplomatic clause 等则与租客可能行使的权利有关；实际利益仍取决于合同文字。"
+  ],
+  "jkl:F42": [
+    "D。Reddendum 管租金支付，包括何时开始付、金额构成、检讨、频率及方式。签约日期和起租、租期应在文件其他部分查找。"
+  ],
+  "jkl:F43": [
+    "B。Escalation clause 调整租金，不是终止机制。外交条款、违约没收以及题设所说的 constructive eviction 都与可能结束占用有关。"
+  ],
+  "jkl:F44": [
+    "B。Habendum 的重点是起租日与期限。文件签署日可能和起租日不同，租金额与付款细节则归租金部分。"
+  ],
+  "jkl:F45": [
+    "A。三年加三年选择权，即使计入选择权也只有六年，未达到《Land Titles Act》第 87 条超过七年的登记门槛。题设的普通租约可以电子方式订立；电子租约仍可能要缴印花税。",
+    "https://www.iras.gov.sg/taxes/stamp-duty/for-property/basics-of-stamp-duty-for-property/learning-the-basics-for-properties"
+  ],
+  "jkl:F46": [
+    "A。题意是把房东在既有租赁中的地位随物业转给新买家，题库用 Assignment 表达。此处牵涉转让复归权益；租客仍按原租约占用，无须把它当作转租或自动重签。"
+  ],
+  "jkl:F47": [
+    "D。通常仍须按时缴租，并另行依约追究维修义务。只有适用法律或合同赋予扣减、抵销等权利时，才按其条件处理；首次收到漏水投诉并不会自动停止租金义务。"
+  ],
+  "jkl:F48": [
+    "存档选 C。出售时物业、租约与贷款不能一概视作自动一起转移；抵押通常按成交安排解除或经同意另作处理。选项 A、B 也简化了规则：没有适用于所有银行的三年上限，通知银行也不能代替其同意。",
+    "https://sso.agc.gov.sg/Act/LTA1993?ProvIds=pr89-"
+  ],
+  "jkl:F49": [
+    "A。Surrender、约满和符合条件的 merger 都可结束租赁。Abatement 一般指减少或暂停相应租金等责任，本身不是一种租约终止方式。"
+  ],
+  "jkl:G1": [
+    "A 最接近。没有收报酬仍可能因主动承担专业工作和对方合理依赖而负有注意义务。单有可预见性仍不够，还须看法律上的接近程度及政策考量。",
+    "https://www.elitigation.sg/gdviewer/s/2021_SGCA_20"
+  ],
+  "jkl:G2": [
+    "B。审批是可以核实的事实。经纪未取得可靠依据就确认，题设体现的是缺乏合理注意；没有证据证明他知道陈述为假。"
+  ],
+  "jkl:G3": [
+    "存档选 C，按题目假设经纪诚实且有合理根据相信业主。但仅听业主说法能否构成合理核查，仍由问题的重要性和能否查证决定。诚实信念本身不能排除疏忽。"
+  ],
+  "jkl:G4": [
+    "C 是最接近的选项。经纪向适当机关核查可说明已尽合理注意，关键在核查范围是否涵盖露台和遮棚。共同疏忽关注受害人自身的过失，与经纪是否已尽注意是两项判断。"
+  ],
+  "jkl:G5": [
+    "B。这里的 neighbour 指在采取行动时应合理考虑、且会受直接和密切影响的人，概念不限于隔壁邻居。新加坡判断注意义务还会考虑法律接近性及政策等因素。",
+    "https://www.elitigation.sg/gdviewer/s/2021_SGCA_20"
+  ],
+  "jkl:G6": [
+    "C。发展商称买家未扶扶手并部分促成损害，是 contributory negligence 的主张。自愿承担风险还要证明已知道并自愿接受风险。"
+  ],
+  "jkl:G7": [
+    "A 最接近。房主仅说不知情不能排除责任，要看谁控制楼梯、谁有维修能力，以及合理检查能否发现缺陷。受邀访客并非自动自负损失。",
+    "https://www.elitigation.sg/gd/s/2013_SGCA_29"
+  ],
+  "jkl:G8": [
+    "A。替代责任是让一方为另一方的侵权负责，常见例子是雇员在职务范围内侵权。雇员只是碰巧在上班时间并不足以成立。"
+  ],
+  "jkl:G9": [
+    "A。Volenti 要求当事人知道有关风险并自愿接受。仅未小心避免危险，通常应另外分析是否构成共同疏忽。"
+  ],
+  "jkl:G10": [
+    "B 是存档选项，题目着眼于实体越过边界。但树枝、树根或自然生长造成的侵扰也可能按滋扰分析；要看越界方式、干预及实际影响。"
+  ],
+  "jkl:G11": [
+    "B。主动提供资料而未尽合理核查，题目指的是疏忽性失实陈述。诈欺还要进一步证明知道为假、罔顾真伪等心态。"
+  ],
+  "jkl:G12": [
+    "B。经纪把未经核实的升级计划说成确定事实，而且已有业主通知可供核对。事实没有显示他明知为假，因此题目选疏忽而非诈欺。"
+  ],
+  "jkl:G13": [
+    "C。专业注意标准是具备合理胜任能力的普通经纪水平。若他标榜特殊专长或承担了额外工作，还要参考其具体承诺。"
+  ],
+  "jkl:G14": [
+    "C 是存档组合，题中关注沟通或理解障碍。实务应以当事人的实际理解和可及需求为准，年龄、残疾或识字程度都不能机械地替代个案判断。"
+  ],
+  "jkl:G15": [
+    "C。按题设，这是对市场走势的意见，之后走势相反本身不能证明疏忽。若声称有并不存在的事实依据，或把预测说成保证，仍可另行判断。"
+  ],
+  "jkl:G16": [
+    "C。用一个合理胜任的普通经纪应具备的技能与注意程度来比较实际表现。原告还须证明损害及因果关系。"
+  ],
+  "jkl:G17": [
+    "A。虽然当时确实全部出租，明知九成租户通知退租却只强调全租，可能让买家误解占用将持续。这是半真半假的典型问题。"
+  ],
+  "jkl:G18": [
+    "B。题目只给出成交后房价上涨，不能倒推成交时的估价有错。如果经纪采用不可靠的比较资料或未尽已承诺的专业注意，结论可能不同。"
+  ],
+  "jkl:G19": [
+    "B。按题意这是未来市场意见。结果出错本身不证明经纪当时违责；如果陈述暗示已有确定资料或承诺收益，仍需看当时证据和表述。"
+  ],
+  "jkl:G20": [
+    "D 最接近。获邀看房的人可期待占有人合理处理可预见的危险。责任取决于控制、过失及因果关系，单有跌倒并不自动使业主赔偿。",
+    "https://www.elitigation.sg/gd/s/2013_SGCA_29"
+  ],
+  "jkl:G21": [
+    "A 按题设是卖方完成交易后无权继续占用。真实情况还应核对是否约定延后交付。C 不能理解为房东在任何情况下都可擅自进入，须有合同或法定依据。"
+  ],
+  "jkl:G22": [
+    "C。强制履行主要用于执行合同义务。Trespass 一般考虑赔偿或禁令，收回土地须遵循适用的法律程序和权限。"
+  ],
+  "jkl:G23": [
+    "D 最接近，依法执行授权的司法人员可能具备合法进入依据。留占者、租期届满后占用者等则要看有无同意和实际权利。"
+  ],
+  "jkl:G24": [
+    "存档选 B，但免责告示不能保证免除责任。在《Unfair Contract Terms Act》适用时，因疏忽导致的死亡或人身伤害不能靠告示排除。实际应检查并处理可预见的危险。",
+    "https://sso.agc.gov.sg/Act/UCTA1977?ProvIds=pr2-"
+  ],
+  "jkl:G25": [
+    "存档选 A，但「无辜失实陈述就能索赔」过于绝对。建筑师身份是可核实事实；赔偿要看责任基础、陈述人与合同的关系、合理相信、依赖和损失。撤销合同与赔偿是不同救济。",
+    "https://sso.agc.gov.sg/Act/MA1967?ProvIds=pr2-"
+  ],
+  "jkl:G26": [
+    "B 是存档答案。若明知限高却暗示现有地块具更高开发潜力，可能误导买家。C 的步行时间若是可验证且足以诱导买家的不实事实，也可能产生问题；题目未交代路线和量法。"
+  ],
+  "jkl:G27": [
+    "D。题目三种话术分别制造独家优惠印象、无根据的限时压力及对政策后果的确定性恐慌。合规与否仍看证据和实际说法。"
+  ],
+  "jkl:G28": [
+    "C。题设缺陷属于合理看地可见的外观状况。若另有主动隐藏、明知作假或向买家保证地况的证据，便须再分析，不宜只用 caveat emptor 结束判断。"
+  ],
+  "jkl:G29": [
+    "C。19 岁是题内给出的唯一特征，仍应维持合理胜任经纪的专业标准。是否需要额外协助，取决于当事人的理解与具体交易。"
+  ],
+  "jkl:G30": [
+    "A。Competition and Consumer Commission of Singapore 负责执行 CPFTA；CASE 的消费者协助和调解角色与法定执法分开。",
+    "https://www.ccs.gov.sg/get-in-touch/for-businesses/make-a-complaint/"
+  ],
+  "jkl:G31": [
+    "存档标 D，但原文的后两个陈述黏连。考点是区分产权瑕疵、肉眼可见的物理缺陷及已知的隐蔽缺陷；发生误导、主动隐瞒或合同有披露要求时，义务可能不同。别用这段残缺选项推导一律披露或一律不披露。"
+  ],
+  "jkl:G32": [
+    "C 是题目用来考独立承包商与雇员的区分。不能仅因委聘独立承包商而自动负替代责任；委聘方自身有无疏忽、合同义务或不可委托的义务，是另外的问题。"
+  ],
+  "jkl:G33": [
+    "B。题设已指出当事人有失智，需更仔细确认是否理解和是否具备该交易的行为能力，并在适当时核实合法代表或建议独立意见。年龄本身不是能力判断。"
+  ],
+  "jkl:G34": [
+    "A 是按题设将专业建议低于公平市价且欠缺合理依据来理解。他以顾问身份承担专业责任，仍须证明低估时未达合理专业标准，并导致价格损失；单凭后来涨价不足以证明疏忽。"
   ]
 };
 const JKL_LESSON_ONE_IDS=new Set([
@@ -1733,12 +2000,222 @@ const JKL_LESSON_ONE_IDS=new Set([
   "jkl:E5",
   "jkl:E6"
 ]);
+const JKL_NOTE_UNITS = {
+  "jkl:A147": "0.0:1",
+  "jkl:A148": "0.0:1",
+  "jkl:B12": "0.0:1",
+  "jkl:B13": "0.0:1",
+  "jkl:B31": "0.0:1",
+  "jkl:B35": "0.0:2",
+  "jkl:E47": "0.0:2",
+  "jkl:B29": "0.0:4",
+  "jkl:B32": "0.0:4",
+  "jkl:E41": "0.0:4",
+  "jkl:A134": "0.0:5",
+  "jkl:B14": "0.0:5",
+  "jkl:B25": "0.0:5",
+  "jkl:B30": "0.0:5",
+  "jkl:B33": "0.0:5",
+  "jkl:B34": "0.0:5",
+  "jkl:B41": "0.0:5",
+  "jkl:C30": "0.0:5",
+  "jkl:C31": "0.0:5",
+  "jkl:C32": "0.0:5",
+  "jkl:B23": "0.0:6",
+  "jkl:A13": "0.1:0",
+  "jkl:B1": "0.1:0",
+  "jkl:B3": "0.1:0",
+  "jkl:B6": "0.1:0",
+  "jkl:B8": "0.1:0",
+  "jkl:B16": "0.1:0",
+  "jkl:B17": "0.1:0",
+  "jkl:B18": "0.1:0",
+  "jkl:B19": "0.1:0",
+  "jkl:B20": "0.1:0",
+  "jkl:B45": "0.1:0",
+  "jkl:A218": "0.1:1",
+  "jkl:A241": "0.1:1",
+  "jkl:B46": "0.1:1",
+  "jkl:E32": "0.1:1",
+  "jkl:A234": "0.1:2",
+  "jkl:A235": "0.1:2",
+  "jkl:A244": "0.1:2",
+  "jkl:A248": "0.1:2",
+  "jkl:B38": "0.1:2",
+  "jkl:E37": "0.1:2",
+  "jkl:A239": "0.2:3",
+  "jkl:E1": "0.2:3",
+  "jkl:E2": "0.2:3",
+  "jkl:E3": "0.2:3",
+  "jkl:E5": "0.2:3",
+  "jkl:E6": "0.2:3",
+  "jkl:E10": "0.2:3",
+  "jkl:E12": "0.2:3",
+  "jkl:E13": "0.2:3",
+  "jkl:E15": "0.2:3",
+  "jkl:E19": "0.2:3",
+  "jkl:E22": "0.2:3",
+  "jkl:E24": "0.2:3",
+  "jkl:E27": "0.2:3",
+  "jkl:E30": "0.2:3",
+  "jkl:E33": "0.2:3",
+  "jkl:E43": "0.2:3",
+  "jkl:E44": "0.2:3",
+  "jkl:E26": "0.2:4",
+  "jkl:A3": "1.2",
+  "jkl:A1": "2.0",
+  "jkl:A2": "2.0",
+  "jkl:A4": "3.0",
+  "jkl:F7": "6.0",
+  "jkl:F10": "6.0",
+  "jkl:F14": "6.0",
+  "jkl:F21": "6.0",
+  "jkl:F35": "6.0",
+  "jkl:F36": "6.0",
+  "jkl:F38": "6.0",
+  "jkl:F40": "6.0",
+  "jkl:F44": "6.0",
+  "jkl:F45": "6.0",
+  "jkl:F1": "6.1",
+  "jkl:F2": "6.1",
+  "jkl:F4": "6.1",
+  "jkl:F5": "6.1",
+  "jkl:F6": "6.1",
+  "jkl:F9": "6.1",
+  "jkl:F11": "6.1",
+  "jkl:F13": "6.1",
+  "jkl:F15": "6.1",
+  "jkl:F17": "6.1",
+  "jkl:F18": "6.1",
+  "jkl:F19": "6.1",
+  "jkl:F20": "6.1",
+  "jkl:F23": "6.1",
+  "jkl:F24": "6.1",
+  "jkl:F25": "6.1",
+  "jkl:F26": "6.1",
+  "jkl:F29": "6.1",
+  "jkl:F32": "6.1",
+  "jkl:F37": "6.1",
+  "jkl:F42": "6.1",
+  "jkl:F3": "6.2",
+  "jkl:F8": "6.2",
+  "jkl:F12": "6.2",
+  "jkl:F16": "6.2",
+  "jkl:F22": "6.2",
+  "jkl:F30": "6.2",
+  "jkl:F31": "6.2",
+  "jkl:F33": "6.2",
+  "jkl:F34": "6.2",
+  "jkl:F39": "6.2",
+  "jkl:F41": "6.2",
+  "jkl:F43": "6.2",
+  "jkl:F46": "6.2",
+  "jkl:F47": "6.2",
+  "jkl:F48": "6.2",
+  "jkl:F49": "6.2",
+  "jkl:F27": "18.0",
+  "jkl:F28": "18.0",
+  "jkl:G1": "7.2",
+  "jkl:G2": "7.2",
+  "jkl:G3": "7.2",
+  "jkl:G4": "7.2",
+  "jkl:G5": "7.2",
+  "jkl:G6": "7.2",
+  "jkl:G7": "7.2",
+  "jkl:G8": "7.2",
+  "jkl:G9": "7.2",
+  "jkl:G10": "7.2",
+  "jkl:G11": "7.2",
+  "jkl:G12": "7.2",
+  "jkl:G13": "7.2",
+  "jkl:G14": "7.2",
+  "jkl:G15": "7.2",
+  "jkl:G16": "7.2",
+  "jkl:G18": "7.2",
+  "jkl:G19": "7.2",
+  "jkl:G20": "7.2",
+  "jkl:G21": "7.2",
+  "jkl:G22": "7.2",
+  "jkl:G23": "7.2",
+  "jkl:G24": "7.2",
+  "jkl:G29": "7.2",
+  "jkl:G32": "7.2",
+  "jkl:G33": "7.2",
+  "jkl:G34": "7.2",
+  "jkl:G17": "5.2",
+  "jkl:G25": "5.2",
+  "jkl:G26": "5.2",
+  "jkl:G28": "5.2",
+  "jkl:G31": "5.2",
+  "jkl:G27": "13.0",
+  "jkl:M5": "13.0",
+  "jkl:G30": "13.2",
+  "jkl:J2": "9.1",
+  "jkl:J8": "10.1:1",
+  "jkl:J9": "11.1",
+  "jkl:M4": "11.0",
+  "jkl:M1": "12.0",
+  "jkl:M2": "12.0",
+  "jkl:M3": "12.0",
+  "jkl:M6": "12.0"
+};
+const L1_CASE_NOTE_UNITS = ["0.0:3","0.1:0","0.2:3","0.0:1"];
+
+function ownNoteUnits(l,i){
+  if(l===0 && i>=CASE_START[l])return [L1_CASE_NOTE_UNITS[i-CASE_START[l]]];
+  const matching=U[l].flatMap((unit,u)=>unit.q.includes(i)?[unitKey(l,u)]:[]);
+  return matching.length?matching:U[l].map((_,u)=>unitKey(l,u));
+}
+
+function noteLinks(keys){
+  return h("div",{class:"row note-links"},keys.map(key=>{
+    const [unit,topic]=key.split(":");
+    const [l,u]=unit.split(".").map(Number);
+    const title=TOPICS[unit]?.[topic]?.[0]||U[l][u].t;
+    return h("button",{type:"button",class:"btn","data-note":key,onclick:e=>{
+      const index=[...app.querySelectorAll("[data-note]")].indexOf(e.currentTarget);
+      view.noteReference={key,index,route:route(),scroll:scrollY};
+      render();
+      app.querySelector(".note-reference-title").focus({preventScroll:true});
+      scrollTo(0,0);
+    }},"回看讲解 · "+title);
+  }));
+}
+
+function sharedUnitNotes(l,u,topic){
+  const key=unitKey(l,u);
+  const x=U[l][u],en=UEN[key];
+  return [...x.p.map((text,i)=>h("div",{class:"point"},h("i",null,String(i+1)),h("p",null,...pair(en.p[i],text)))),
+    bookView(key,topic)];
+}
+
+function noteReferenceView(ref){
+  const [unit,topic]=ref.key.split(":");
+  const [l,u]=unit.split(".").map(Number);
+  const title=TOPICS[unit]?.[topic]?.[0]||U[l][u].t;
+  const close=()=>{
+    view.noteReference=null;
+    render();
+    const button=app.querySelectorAll("[data-note]")[ref.index];
+    const details=button?.closest("details");
+    if(details)details.open=true;
+    button?.focus({preventScroll:true});
+    scrollTo(0,ref.scroll);
+  };
+  const back=ref.route==="wrong"?"返回错题本":"返回题目";
+  return [h("button",{class:"btn",type:"button",onclick:close},"← "+back),
+    h("h2",{class:"note-reference-title",tabindex:"-1"},title),
+    h("p",{class:"mute"},"Paper "+paperOf(l)+" · "+short(l)+" · 看懂"),
+    h("div",{class:"learn"},sharedUnitNotes(l,u,topic)),
+    h("button",{class:"btn pri act",type:"button",onclick:close},back+" →")];
+}
+
 function jklExplanation(id){
   const note=JKL_EXPLANATIONS[id];
   if(!note)return h("p",{class:"mute"},"本题仍待补充解析。涉及政策时请核对题设日期和现行规定。");
   const [text,url]=note;
   return h("div",{class:"explanation"},h("b",null,"复习解析"),
-    h("p",null,text),url&&h("a",{href:url,target:"_blank",rel:"noopener"},"查阅依据"));
+    h("p",null,text),url&&h("a",{href:url,target:"_blank",rel:"noopener"},"查阅依据"),JKL_NOTE_UNITS[id]&&noteLinks([JKL_NOTE_UNITS[id]]));
 }
 function jklQuestion(z){const id=z.ids[z.k],e=JKL[id],done=z.pick!==null,ok=z.pick===e.a,letters=['A','B','C','D'];return [h('div',{class:'qhead'},h('button',{class:'close','aria-label':'退出',onclick:()=>{view.quiz=null;render()}},'✕'),h('div',{class:'bar'},h('i',{style:`width:${100*(z.k+(done?1:0))/z.ids.length}%` }))),h('p',{class:'mute'},`第 ${z.k+1} / ${z.ids.length} 题 · JKL Paper ${e.p} · ${e.code}`),
  e.case?h('details',{class:'card',open:true},h('summary',null,'Case '+e.case+' · 阅读完整原文，定位 Question '+e.num),archivedText(JKL_CASES[e.case])):e.q?h('div',{class:'q'},h('h3',null,e.q)):h('div',{class:'card'},h('p',{class:'mute'},'原始格式未能可靠拆分，按原文选 A–D。'),archivedText(e.raw)),
@@ -1893,7 +2370,7 @@ function quiz(){
       h("div",{class:"opts"},z.order.map(o=>h("button",{class:"opt"+(done&&o===0?" right":done&&o===z.pick?" miss":""),disabled:done,onclick:()=>{
         z.pick=o;const good=o===0;if(good)z.right++;
         record(id,good);save();render()}},h("span",{class:"tx"},...bi(opts[o]),done&&o===z.pick&&o!==0&&h("small",{class:"sub"},"你的选择"))))),
-      done&&h("div",{class:"fb "+(ok?"ok":"no"),role:"status"},h("b",null,ok?"✓ 答对了":"✗ 答错了"),ownQuizExplanation(l,i,opts,why,z.order,z.pick)),
+      done&&h("div",{class:"fb "+(ok?"ok":"no"),role:"status"},h("b",null,ok?"✓ 答对了":"✗ 答错了"),ownQuizExplanation(l,i,opts,why,z.order,z.pick),noteLinks(ownNoteUnits(l,i))),
       done&&h("button",{class:"btn pri act",onclick:()=>{z.k++;z.pick=null;z.order=null;render();scrollTo(0,0)}},z.k+1<z.ids.length?"下一题":"看结果"))];
 }
 function wrong(){
@@ -1902,7 +2379,7 @@ function wrong(){
   return [h("div",{class:"row"},h("button",{class:"btn pri",onclick:()=>{start(ids);location.hash="quiz"}},`重做这 ${ids.length} 题`)),
     ...ids.map(id=>{if(JKL[id])return jklWrong(id);const [l,i]=id.split("-").map(Number),[en,zh,opts,why,cs]=Q[l][i];
       return h("div",{class:"card"},h("span",{class:"mute"},short(l)+" · 做过 "+S.ans[id].n+" 次"),cs&&h("p",{class:"mute"},cs[0]),h("h3",null,en),zh&&h("p",{class:"cz"},zh),
-        h("details",null,h("summary",null,"看答案与解析"),h("p",null,...bi(opts[0])),h("p",null,why)))})];
+        h("details",null,h("summary",null,"看答案与解析"),h("p",null,...bi(opts[0])),h("p",null,why),noteLinks(ownNoteUnits(l,i))))})];
 }
 function bank(){
   const msg=h("p",{class:"mute",role:"status"});
@@ -2167,7 +2644,7 @@ function extraVisuals(key){
       h("img",{src:"images/"+file,alt:title,loading:"lazy",decoding:"async"})),
     h("p",{class:"mute"},caption)));
 }
-const LESSON_NOTES={"0.0:3":["GPR 与覆盖率怎么一起读",["若适用分母为 1,000 m²，GPR 2.8 对应 2,800 m² 的计入 GFA。退界、限高与地块形状仍会影响实际可实现的面积。","先找准分母。覆盖率按相应控制的净地块面积算，GPR 则按 GFA 手册的适用地块面积算。图里为便于比较，假设两者的分母相同。"],[["URA GFA 手册","https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/gross-floor-area/"]]],"0.1:0":["有地住宅常见易错点",["独立洋房无共墙。普通半独立住宅与邻屋共享侧墙；背靠背型共享后墙。Type I 角头排屋和普通 Semi-D 都可能是 200 m²、宽 8 m，要再看它属于一对房还是一列排屋。","GCB 的三组数字分别是最小面积 1,400 m²、宽 18.5 m、深 30 m。地块尺寸和指定区域的高度控制分开判断。"],[["URA 有地住宅规划控制","https://www.ura.gov.sg/guidelines/property-and-business-owners/property/renovating-private-residential-property/land-titled-residential/prevailing-planning-controls/"]]],"0.1:1":["分层有地住宅的公共空间与退界",["净地块若为 2,000 m²，最低 COS 是 900 m²，其中至少 500 m² 须为地面公共绿化。符合条件的露天泳池可计作 COS。","每个分层有地住宅单位须有至少 50 m² 的建筑接地面积。若 3 层单位与 GCBA 地块共边界，该边界退距为 25 m，包含 2 m 周边绿化带。"],[["URA 公共开放空间","https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/strata-landed-housing/site-coverage/"],["URA 分层住宅退界","https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/strata-landed-housing/setbacks/"],["URA 分层住宅体量","https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/strata-landed-housing/ec/"]]],"0.1:2":["覆盖率双上限与高度基准",["自 2025-03-01 起适用的 GCB 例题：净地块 1,400 m²，整体覆盖率 45% 上限为 630 m²，分项 35% 上限为 490 m²。两项分别核算。普通独立洋房的相应上限为 50% 和 40%。","退界从相关地界或道路预留线量到适用的建筑控制线。Type II 排屋的前退距，建筑墙为 2 m、屋檐为 1 m。高度先查地块所在区域的指定层数，再由适用 MPL 量至建筑顶点。"],[["URA 覆盖率修订通告","https://www.ura.gov.sg/guidelines/circulars/dc24-05/"],["URA 排屋退界","https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/terrace/setbacks-from-boundaries/"],["URA 建筑体量说明","https://www.ura.gov.sg/guidelines/best-practices/clarifications-landed-housing-guidelines/"]]],"9.1":["Hastor Paper 2 Lesson 11 · COPEA",["KEO 负责公司业务的整体管理和监督经纪，并应在合理时间让 CEA 和经纪联系得到。公司要有书面流程，覆盖广告刊登前审查、交易文件保留、投诉接收与调查。","题目问投诉时分清责任主体。COPEA 要求持照公司建立投诉流程；对涉及违反守则的投诉，调查通常须在收到后两周内完成，CEA 可允许延长。"],[["Estate Agents Act 第 38 条","https://sso.agc.gov.sg/Act/EAA2010"],["Estate Agency Work Regulations 第二附表","https://sso.agc.gov.sg/SL/EAA2010-S644-2010?WholeDoc=1"]]]};
+const LESSON_NOTES={"0.0:3":["GPR 与覆盖率怎么一起读",["若适用分母为 1,000 m²，GPR 2.8 对应 2,800 m² 的计入 GFA。退界、限高与地块形状仍会影响实际可实现的面积。","先找准分母。覆盖率按相应控制的净地块面积算，GPR 则按 GFA 手册的适用地块面积算。图里为便于比较，假设两者的分母相同。"],[["URA GFA 手册","https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/gross-floor-area/"]]],"0.1:0":["有地住宅常见易错点",["独立洋房无共墙。普通半独立住宅与邻屋共享侧墙；背靠背型共享后墙。Type I 角头排屋和普通 Semi-D 都可能是 200 m²、宽 8 m，要再看它属于一对房还是一列排屋。","GCB 的三组数字分别是最小面积 1,400 m²、宽 18.5 m、深 30 m。地块尺寸和指定区域的高度控制分开判断。"],[["URA 有地住宅规划控制","https://www.ura.gov.sg/guidelines/property-and-business-owners/property/renovating-private-residential-property/land-titled-residential/prevailing-planning-controls/"]]],"0.1:1":["分层有地住宅的公共空间与退界",["净地块若为 2,000 m²，最低 COS 是 900 m²，其中至少 500 m² 须为地面公共绿化。符合条件的露天泳池可计作 COS。","每个分层有地住宅单位须有至少 50 m² 的建筑接地面积。若 3 层单位与 GCBA 地块共边界，该边界退距为 25 m，包含 2 m 周边绿化带。"],[["URA 公共开放空间","https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/strata-landed-housing/site-coverage/"],["URA 分层住宅退界","https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/strata-landed-housing/setbacks/"],["URA 分层住宅体量","https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/strata-landed-housing/ec/"]]],"0.1:2":["覆盖率双上限与高度基准",["自 2025-03-01 起适用的 GCB 例题：净地块 1,400 m²，整体覆盖率 45% 上限为 630 m²，分项 35% 上限为 490 m²。两项分别核算。普通独立洋房的相应上限为 50% 和 40%。","退界从相关地界或道路预留线量到适用的建筑控制线。Type II 排屋的前退距，建筑墙为 2 m、屋檐为 1 m。高度先查地块所在区域的指定层数，再由适用 MPL 量至建筑顶点。"],[["URA 覆盖率修订通告","https://www.ura.gov.sg/guidelines/circulars/dc24-05/"],["URA 排屋退界","https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/terrace/setbacks-from-boundaries/"],["URA 建筑体量说明","https://www.ura.gov.sg/guidelines/best-practices/clarifications-landed-housing-guidelines/"]]],"9.1":["Hastor Paper 2 Lesson 11 · COPEA",["KEO 负责公司业务的整体管理和监督经纪，并应在合理时间让 CEA 和经纪联系得到。公司要有书面流程，覆盖广告刊登前审查、交易文件保留、投诉接收与调查。","题目问投诉时分清责任主体。COPEA 要求持照公司建立投诉流程；对涉及违反守则的投诉，调查通常须在收到后两周内完成，CEA 可允许延长。"],[["Estate Agents Act 第 38 条","https://sso.agc.gov.sg/Act/EAA2010"],["Estate Agency Work Regulations 第二附表","https://sso.agc.gov.sg/SL/EAA2010-S644-2010?WholeDoc=1"]]],"0.2:3":["本岛与 Sentosa Cove 的自住条件",["两类有地住宅都须经 LDAU 批准。获准后只可供业主与家人自住，不能出租。","一般外籍购买审批另有五年不得处置条件。SLA 的 Sentosa Cove 专门审批说明列出自住条件，未列出相同的五年限制。做 E30 时，把自住和五年不得处置分开判断。"],[["SLA · 外籍购置及 Sentosa Cove 审批问答","https://app.sla.gov.sg/ldau1/Application/FAQs.aspx?ID=c6nEfGCq/R4ULau%2BxteKmg%3D%3D"]]]};
 function lessonNotes(key){
   const note=LESSON_NOTES[key];
   if(!note)return null;
@@ -2176,12 +2653,12 @@ function lessonNotes(key){
     paragraphs.map(text=>h("p",null,text)),
     h("ul",null,links.map(([label,url])=>h("li",null,h("a",{href:url,target:"_blank",rel:"noopener"},label)))));
 }
-function originalBookView(key){
+function originalBookView(key,topic){
   const T=TOPICS[key], d=DETAIL[key]||[];
   if(!T)return detailView(key);
   return h("div",{class:"book"},h("h3",null,...pair("By topic","按主题一层层展开")),
     h("p",{class:"mute"},"按顺序点开：看图 → 读懂 → 记细节。一次只开一个主题。"),
-    T.map(([zh,en,deep,titles],i)=>h("details",{class:"topic"},
+    T.map(([zh,en,deep,titles],i)=>h("details",{class:"topic",open:topic===String(i)},
       h("summary",null,h("i",{class:"num"},String(i+1)),h("span",null,...both(en,zh))),
       figView(key+":"+i),
       photoView(key+":"+i),
@@ -2191,7 +2668,7 @@ function originalBookView(key){
       h("div",{class:"layer detail"},h("h4",null,"记细节"),titles.map(t=>d.find(g=>g.t[0]===t)).filter(Boolean).map(groupView),
         i===T.length-1&&d.filter(g=>!T.some(t=>t[3].includes(g.t[0]))).map(groupView)))));
 }
-function bookView(key){return h("div",null,...extraVisuals(key),lessonNotes(key),originalBookView(key))}
+function bookView(key,topic){return h("div",null,...extraVisuals(key),lessonNotes(key),originalBookView(key,topic))}
 function caseView(key){
   const d=CASE[key]; if(!d)return null;
   const tags=[["Now","现状"],["Goal","想做"],["Catch","卡点"]];
@@ -2292,7 +2769,7 @@ function path(){
   if(c.step===0) body=[h("div",{class:"guess"},emoji(ICON[c.l]),h("h3",null,...pair(E.g[0],x.g[0])),h("p",{class:"mute"},"先在心里给个答案，猜错也没关系。"),
     c.shown.g?h("p",{class:"answer"},...pair(E.g[1],x.g[1])):h("button",{class:"btn pri",onclick:()=>{c.shown.g=1;render()}},"看答案")),
     c.shown.g&&h("button",{class:"btn pri act",onclick:next},"为什么？看讲解 →")];
-  else if(c.step===1) body=[...x.p.map((t,i)=>h("div",{class:"point"},h("i",null,String(i+1)),h("p",null,...pair(E.p[i],t)))),bookView(c.l+"."+c.u),caseView(c.l+"."+c.u),h("button",{class:"btn pri act",onclick:next},"合上讲解，考考自己 →")];
+  else if(c.step===1) body=[...sharedUnitNotes(c.l,c.u),caseView(c.l+"."+c.u),h("button",{class:"btn pri act",onclick:next},"合上讲解，考考自己 →")];
   else body=[h("p",{class:"mute"},"别往回翻。先说出答案，再点开核对。"),
     ...x.r.map(([q,a],i)=>h("div",{class:"recall"},h("b",null,...pair(E.r[i][0],q)),c.shown[i]?h("p",{class:"answer"},...pair(E.r[i][1],a)):h("button",{class:"btn",onclick:()=>{c.shown[i]=1;render()}},"核对"))),
     h("button",{class:"btn pri act",onclick:()=>{c.step=3;start(x.q.map(i=>qid(c.l,i)));view.quiz.unit=[c.l,c.u];go("quiz")}},"做小测（"+x.q.length+" 题）→")];
@@ -2357,16 +2834,17 @@ const VIEWS={share:shareView,more,path,home,map:mapView,study,quiz,wrong,bank,fr
 const route=()=>VIEWS[location.hash.slice(1)]?location.hash.slice(1):"home";
 function render(){
   const r=route();
-  app.className="lang-"+(r==="study"||r==="path"?S.lang:"both");
+  const ref=view.noteReference;
+  app.className="lang-"+(ref||r==="study"||r==="path"?S.lang:"both");
   const z=view.quiz;
-  document.body.classList.toggle("focus",!!((r==="path"&&view.unit)||(r==="quiz"&&z&&z.k<z.ids.length)));
-  app.replaceChildren(...VIEWS[r]().flat().filter(Boolean));
+  document.body.classList.toggle("focus",!!(ref||(r==="path"&&view.unit)||(r==="quiz"&&z&&z.k<z.ids.length)));
+  app.replaceChildren(...(ref?noteReferenceView(ref):VIEWS[r]()).flat().filter(Boolean));
   document.querySelectorAll("#paper button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.p===S.paper)));
   const sec=MORE.some(m=>m[0]===r);
   document.querySelectorAll("#nav a").forEach(a=>{const hit=a.getAttribute("href")==="#"+r||(a.classList.contains("onlym")&&sec&&matchMedia("(max-width:640px)").matches);a.setAttribute("aria-current",hit?"page":"false")});
 }
 document.querySelectorAll("#paper button").forEach(b=>b.addEventListener("click",()=>setPaper(+b.dataset.p)));
-addEventListener("hashchange",()=>{render();scrollTo(0,0)});
+addEventListener("hashchange",()=>{view.noteReference=null;render();scrollTo(0,0)});
 /* light / dark: follows the device until the button is used; kept per device */
 const THEME_KEY="res-theme",root=document.documentElement,dm=matchMedia("(prefers-color-scheme:dark)");
 let theme=null;try{theme=localStorage.getItem(THEME_KEY)}catch(e){}
