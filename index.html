@@ -169,6 +169,14 @@ details.lesson .bar{background:rgba(0,0,0,.25);height:9px}details.lesson .bar i{
 .fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
 .fb b{display:block;font-size:18px}.fb.ok b{color:var(--ok)}.fb.no b{color:var(--bad)}
 .fb p{margin:4px 0 0}
+.ia{margin:14px 0}.ia h4{margin:0 0 10px;font-size:17px}.iaq{font-weight:700;margin:6px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:10px 16px;font-weight:800;font-size:16px;cursor:pointer;min-height:44px;color:var(--ink)}
+.chip:disabled{opacity:.35;cursor:default}.chip.right{background:var(--okbg);border-color:var(--ok)}.chip.miss{background:var(--badbg);border-color:var(--bad)}
+.ia-rows{display:grid;gap:8px;margin:8px 0}.ia-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border:2px dashed var(--line);border-radius:14px;padding:10px 14px}
+.ia-row.now{border-style:solid;border-color:var(--ink)}.ia-row.got{border-style:solid;border-color:var(--ok);background:var(--okbg)}.ia-val{white-space:nowrap;font-size:18px}
+.ia .btn .zh,.ia .btn .en,.ia .chip .zh,.ia .chip .en{color:inherit}
+.ia-steps{padding-left:22px;margin:0 0 12px}.ia-steps li{margin-bottom:10px}
+
 .result{text-align:center;padding:28px 18px}
 .ring{width:140px;height:140px;margin:0 auto 14px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
 .ring span{width:112px;height:112px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:46px;animation:pop .45s ease-out}
@@ -5581,20 +5589,1651 @@ const LESSON_CONCEPTS = {
   ]
 };
 
-function conceptChecks(checks){
-  return checks&&h("ul",{class:"concept-checks"},checks.map(([label,explanation])=>
-    h("li",null,h("b",null,label),h("p",null,explanation))));
+const LESSON_CONCEPTS_EN = {
+ "7.0@creation": [
+  "How an agency relationship is formed",
+  "First look for clear authority from the principal. Written or oral authority can be express, and the parties' consistent conduct can create an implied agreement. For a regulated property transaction, the applicable CEA estate agency agreement must also be used.",
+  [],
+  []
+ ],
+ "7.0@apparent": [
+  "Apparent authority and estoppel",
+  "First find a representation of authority from the principal, then ask whether the third party reasonably relied on it. A price limit that the principal keeps internal may not affect a third party only if the outward representation covered making the contract. Authority to negotiate and authority to sign are judged separately.",
+  [],
+  []
+ ],
+ "7.0@ratification": [
+  "Ratification after the event",
+  "Ask whether the unauthorised act was done in the principal's name, and whether the principal clearly adopted it after knowing the material facts. Silence, allowing viewings or letting the sale complete does not by itself prove the principal ratified a duty to pay commission.",
+  [],
+  []
+ ],
+ "7.0@undisclosed": [
+  "Undisclosed principal",
+  "The third party may contract without knowing there is a principal behind the agent. Usually check whether the agent had actual authority, whether the contract allows the principal to step in, and against whom the third party can enforce the contract.",
+  [],
+  []
+ ],
+ "7.0@parties": [
+  "Two parties and three parties in agency",
+  "For the internal appointment, the roles are principal and agent: two parties. Once you ask with whom the agent deals for the principal, a third party is added. Merely helping someone is agency only if the person has authority to act for another and takes on that role.",
+  [],
+  []
+ ],
+ "7.0@authority-warranty": [
+  "Warranty of authority",
+  "Someone who claims to act with another's authority may owe a warranty of authority to those who reasonably rely on it. First decide whether he made that representation, then whether he was in fact authorised, and whether the other side suffered loss as a result.",
+  [],
+  []
+ ],
+ "7.0@termination": [
+  "When an agency ends",
+  "First check who signed the appointment, then how completion, expiry, withdrawal, death or bankruptcy affects the authority. When a client contracts with the agency company, the personal circumstances of an individual salesperson there are separate from the company itself.",
+  [],
+  []
+ ],
+ "7.1@commission": [
+  "Commission and the effective cause of the sale",
+  "First see when the contract makes commission payable. If the question tests the effective cause, trace the chain of introduction, follow-up and completion. Who showed the property first, who appeared last, and how long the gap was are only evidence. Also check the terms on exclusive appointments, breach and uncompleted deals.",
+  [],
+  []
+ ],
+ "7.1@fiduciary": [
+  "The agent's fiduciary duties to the client",
+  "Once the agency exists, the agent must be loyal and honest, disclose material matters, avoid conflicts and account for money he is allowed to handle. If an agent within his authority uses misrepresentation to bring about a deal, also check the principal's liability to the third party.",
+  [],
+  []
+ ],
+ "10.2@agreements": [
+  "Prescribed agreements, the asking price and dealing with the principal",
+  "The agreement fixes the client, the agent, the property, the services and the commission terms. The asking price can be agreed separately. If the agent has a buying interest in the unit, or is selling his own property, he must disclose his identity or interest promptly. Whether he can then continue to act or acquire the property depends on the applicable rules.",
+  [],
+  []
+ ],
+ "10.1@service-duties": [
+  "Conveying offers, verifying eligibility and confidentiality",
+  "Convey every offer promptly and do not screen out offers the client would rather not hear. For rentals, check identity and residence status as the rules require. Protect the client's information during negotiation, and verify and disclose in due diligence and signing as the law and authority allow.",
+  [],
+  []
+ ],
+ "10.0@dual-money": [
+  "Dual representation, commission and transaction money",
+  "The same agent cannot act for both sides or take commission from both. Where each side has its own agent, apply the co-broking rules. Transaction money is separately regulated, and a client's oral permission does not lift the general ban on handling it.",
+  [],
+  []
+ ],
+ "7.2@negligence-elements": [
+  "Negligence, misrepresentation and what a claim needs",
+  "For negligence, check duty of care, breach of the standard, causation and recoverable damage. For wrong information, ask whether someone relied on it and contracted, whether reasonable checks were made, and what loss followed. An inaccurate statement does not by itself entitle everyone who heard it to compensation.",
+  [],
+  []
+ ],
+ "2.2@caveat-life": [
+  "The five years of a caveat and how it ends",
+  "An ordinary caveat protects an unregistered interest that can be claimed in law. It usually lapses five years after lodgement, and can be withdrawn early or removed under the law. Where the system allows extension, apply in time. A caveat does not create an interest by itself.",
+  [],
+  []
+ ],
+ "3.2@registration": [
+  "Torrens: legal title passes on registration",
+  "A sale contract can first create an enforceable contract or equitable interest. Under the Land Titles Act, legal title to registered land generally passes when the transfer is registered. Signing, handing over keys, moving in and completing registration are different steps.",
+  [],
+  []
+ ],
+ "3.2@deeds": [
+  "Deeds registration versus title registration",
+  "The deeds system looks at validly executed deeds and the chain of transfers. Older questions summarise the deed form as 'signed, sealed and delivered'. Registration can fix priority and affects whether the deed can be evidence of title; under title registration, registration itself triggers the legal transfer.",
+  [],
+  []
+ ],
+ "1.0@title-documents": [
+  "Which property a CT and an SSCT cover",
+  "A Certificate of Title covers an individual lot; after subdivision or amalgamation a new certificate is generally needed. A Subsidiary Strata Certificate of Title covers an individual unit registered under strata; merging or re-dividing units, or converting an old project, follows its own statutory procedure.",
+  [],
+  []
+ ],
+ "3.2@read-title": [
+  "Reading a title: owner, burdens and restrictions",
+  "First check the registered owner, how it is held and the lot details, then the registered charges, easements, restrictive covenants and caveats. Planning status, actual occupants and sale conditions come from other records. Column names follow the actual search result.",
+  [],
+  []
+ ],
+ "3.2@registerable": [
+  "Leases, charges and occupation licences",
+  "Bank mortgages and applicable charges can be registered. A lease of more than seven years on registered land can be registered if it meets the conditions. A Temporary Occupation Licence is only a conditional, temporary permission, different from a leasehold interest, ownership or a registrable mortgage.",
+  [],
+  []
+ ],
+ "3.2@registry-search": [
+  "Land searches and electronic lodgement",
+  "The public can buy the relevant title search products through SLA; STARS eLodgment is the system for lodging registration documents. INLIS can show title, strata and MCST information, among other things, but what you get depends on the product bought and the current interface.",
+  [],
+  []
+ ],
+ "1.0@survey": [
+  "Cadastral plans, encroachment and road line plans",
+  "A cadastral plan mainly shows lot numbers, boundaries and surveyed area. If a fence, building or boundary is disputed, check with a registered land surveyor. A Road Line Plan is separate road-reserve information and must not be treated as a surveyed title boundary.",
+  [],
+  []
+ ],
+ "0.0@state-tender": [
+  "State land: tenders, sales and different forms of occupation",
+  "SLA state land can be let through designated tender processes, and some selections look at the proposed new use. How it is sold, leased or covered by a short-term licence depends on the project. A Temporary Occupation Licence gives the holder no ownership.",
+  [],
+  []
+ ],
+ "0.0@remnant": [
+  "Selling remnant land",
+  "Small or irregular state land that is hard to develop on its own may be treated as remnant land. If it adjoins only one private lot, a direct sale to that neighbour can be considered; with several eligible neighbours, limited tender may be used. The tenure after sale aligns with the neighbouring lot.",
+  [],
+  []
+ ],
+ "0.0@charge-consent": [
+  "Development approval, land betterment charge and lease premium",
+  "When a chargeable permission raises the value of land, the LBC rules assess it. SLA collects it and URA handles planning. Remaining leasehold years can affect the rate; simply extending the lease of state land depends on a separate land or renewal premium.",
+  [],
+  []
+ ],
+ "0.0@state-renewal": [
+  "State lease renewal is assessed by use",
+  "A State lease is not renewed automatically on expiry. Assessment looks at use, planning, economic and public-interest factors. Past exam questions may list industrial investment, earlier realisation of the plan, conservation or community use as examples. Check SLA's current policy and the lease itself.",
+  [],
+  []
+ ],
+ "3.2@torrens-principles": [
+  "The three Torrens principles",
+  "Mirror: the register reflects title. Curtain: you generally need not trace the full history of transactions. Insurance: a statutory compensation mechanism for errors in the register. The register still has statutory exceptions, and the protection for a volunteer differs from that for a purchaser for value.",
+  [],
+  []
+ ],
+ "3.0@easement-release": [
+  "Varying, releasing and ending an easement",
+  "First identify the dominant land and the land that bears the burden. The burdened owner usually cannot cancel the other side's right just by giving notice. Possible routes are a statutory registered release, expiry of an agreed term, or a court order where applicable; long non-use is also judged under the specific statutory procedure.",
+  [],
+  []
+ ],
+ "6.1@repair": [
+  "Repair standard, design defects and successor landlords",
+  "The repair standard depends on the lease and on the age, locality and nature of the property when let. Repairing actual damage is different from renewing the whole building or correcting an original design. When the property is sold with the lease, check the provisions on successor obligations.",
+  [],
+  []
+ ],
+ "6.2@repair-remedies": [
+  "Remedies for breach of a repair covenant",
+  "Give notice and keep records first, then check damages, the time allowed to remedy and any termination right under the lease. Waiver of rights is not a remedy. Rent usually stays payable; withholding, set-off or reducing rent needs a separate contract term or legal basis.",
+  [],
+  []
+ ],
+ "6.1@transfer-tenancy": [
+  "Assigning a lease, subletting and the new landlord",
+  "Assignment transfers the tenancy interest, subletting creates a sub-tenancy, and novation replaces the old contract with a new one with everyone's consent. Whether a clause that restricts only assignment also bars subletting depends on its full wording. When a property is sold subject to the tenancy, the buyer steps into the landlord's position.",
+  [],
+  []
+ ],
+ "6.1@term-rent-clauses": [
+  "Renewal, habendum and reddendum",
+  "The habendum covers the start date and term; the reddendum covers the rent amount, when it starts, how often it is paid and rent review. Escalation is a rent adjustment. A renewal option is a contract right and usually must be exercised by notice before expiry, as the contract says.",
+  [],
+  []
+ ],
+ "6.0@lease-formation": [
+  "Exclusive possession, term and temporary occupation",
+  "First ask whether there is exclusive possession, a certain term and a reversion. Being allowed in during negotiations without a fixed term or payment period may be a tenancy at will; rent collected and possession by period may form a periodic tenancy. Not agreeing a renewal does not automatically create a new fixed term.",
+  [],
+  []
+ ],
+ "6.1@access-quiet": [
+  "Landlord's right of entry and quiet enjoyment",
+  "The tenant has exclusive possession and the landlord may enter only to a limited extent as agreed, for example emergency repairs. A quiet enjoyment covenant usually concerns interference by the landlord or those claiming through him; noise from another owner's tenant needs a different complaint or remedy route.",
+  [],
+  []
+ ],
+ "6.1@waste-fixtures": [
+  "Alterations, waste and reinstatement",
+  "Permissive waste is about neglect; voluntary waste is about deliberate change. Even approved installations are subject to the reinstatement and removal clauses; items installed without approval do not automatically become a gift. On handing back, inspect together and confirm the keys and the inventory.",
+  [],
+  []
+ ],
+ "6.2@ending": [
+  "Ending a lease: forfeiture and abatement",
+  "A lease can end by expiry, acceptance of surrender by both sides, merger where applicable, or early termination under the contract. Forfeiture is recovering possession for a specified breach and differs from deducting the deposit. Abatement is usually about reducing rent, not ending the lease; fire, bankruptcy and collective sale are analysed on the facts and the contract.",
+  [],
+  []
+ ],
+ "3.2@lease-priority": [
+  "The seven-year registration threshold and the mortgagee's rights",
+  "A lease of more than seven years on registered land can be registered in the approved form; count contractual renewal options when judging the term. Whether a mortgagee is bound by a lease depends on the priority of the mortgage and the lease and on the bank's authority. An unregistered lease is not unlawful. Stamp duty and registration are judged separately.",
+  [],
+  []
+ ],
+ "10.1@rental-roles": [
+  "The rental agent's role and service delivery",
+  "Help check the landlord, tenant, lease, inventory and handover. Repair works, moving and routine rent collection are not an agent's duty in every deal. Before helping with any money, check the regulatory ban and the contract authority.",
+  [],
+  []
+ ],
+ "18.0@rent-limits": [
+  "Private home lease terms and number of occupants",
+  "An ordinary private home must be let for at least three months continuously. For an applicable private home of 90 sqm or more, once the URA registration is done in advance and conditions are met, an interim measure allows up to eight persons who are not one household, until the end of 2028.",
+  [],
+  []
+ ],
+ "15.2@first-refusal": [
+  "Industrial leases and the right of first refusal",
+  "A right of first refusal gives the holder the chance to take up the property on the terms before it is transferred. The trigger and the consent to transfer under a JTC lease follow the individual lease; do not confuse it with reversion at expiry.",
+  [],
+  []
+ ],
+ "7.2@duty": [
+  "Duty of care, reasonable professional standard and vulnerable clients",
+  "Under Singapore case law, ask whether the harm was reasonably foreseeable, whether there was legal proximity, and whether policy considerations apply. An agent must reach a reasonably competent standard; where a client truly has difficulty with language, understanding or capacity, adjust how you explain and confirm.",
+  [],
+  []
+ ],
+ "7.2@misstatement": [
+  "Checking facts: negligent, innocent and fraudulent",
+  "First decide whether the agent stated a verifiable fact or a judgement. Guaranteeing approval or 'no upgrading' without basis may lack reasonable care. Honesty and having reasonable grounds are judged separately; deliberate or reckless statements raise the different threshold for fraud.",
+  [],
+  []
+ ],
+ "7.2@market-advice": [
+  "Market opinion, professional valuation and causation",
+  "A later market change does not prove the earlier judgement was negligent. Establish what information existed then, whether the agent took on a professional judgement, whether the statement implied a clear fact, and whether the client relied on it and lost out.",
+  [],
+  []
+ ],
+ "7.2@defences": [
+  "Contributory negligence and volenti",
+  "Not using the handrail and so making the harm worse may be contributory negligence and affect the split. Voluntary assumption of risk needs the person to understand and accept the danger, so the bar is higher. Reasonable checking is used first to decide whether the agent himself was in breach.",
+  [],
+  []
+ ],
+ "7.2@premises-liability": [
+  "Viewing safety and disclaimer notices",
+  "Check who controls the premises, whether the danger was foreseeable, whether a reasonable inspection would find it, and whether the harm came from that danger. A notice does not guarantee immunity; where UCTA applies, a notice cannot exclude liability for death or personal injury caused by negligence.",
+  [],
+  []
+ ],
+ "7.2@vicarious": [
+  "Employees, independent contractors and vicarious liability",
+  "The usual vicarious liability is the employer's for an employee's tort within the course of work. Hiring an independent contractor does not normally create vicarious liability just by the hiring; check the hirer's own fault and non-delegable duties separately.",
+  [],
+  []
+ ],
+ "3.0@trespass": [
+  "Trespass to land, encroachment and remedies",
+  "Ask whether there was entry, continued occupation or physical intrusion without consent or right. Lawful execution of authority or use of a right of way can lead to a different result. Branches growing over may also involve nuisance; the main remedies are damages, an injunction and recovery of possession by law.",
+  [],
+  []
+ ],
+ "5.2@disclosure-defects": [
+  "Title defects, patent defects and concealment",
+  "Distinguish obvious from hidden physical defects; title defects have their own disclosure issues. A buyer's duty to inspect does not protect deceit, concealment or false assurances. Check whether the question asks about the seller's liability or the agent's duty of care.",
+  [],
+  []
+ ],
+ "13.0@pressure": [
+  "Misleading advertising and consumer protection",
+  "Vague five-minute statements, scarcity discounts without evidence or price-rise pressure can create a false impression. The CPFTA enforcement body is the CCS; a complaint-coordination service for individuals is different from statutory enforcement.",
+  [],
+  []
+ ],
+ "2.0@land-rights": [
+  "Rights in rem, personal rights and the extent of land",
+  "A right in rem can be enforced against certain third parties if conditions are met; a contractual licence usually binds only the contracting parties. Land also includes the air space, surface and subsoil needed for reasonable use; the normal usable extent is not measured by a person's height.",
+  [],
+  []
+ ],
+ "1.2@fixtures": [
+  "Degree and purpose of annexation",
+  "First see how the item is fixed, then judge objectively why it was fixed. Fixing it to improve the property permanently leans towards a fixture; fixing it only to use the item better may still leave it a chattel. On handover check the contract and the schedule.",
+  [],
+  []
+ ],
+ "3.0@easement-creation": [
+  "Legal and equitable easements, and party walls",
+  "An easement can be a legal or equitable interest depending on how and with what formalities it was created. Support or maintenance beside a party wall is governed by the deed, the boundary and the applicable rules; you usually cannot unilaterally remove a structure that supports the neighbouring house.",
+  [],
+  []
+ ],
+ "0.1@landed-plot": [
+  "Plot thresholds for GCB, semi-detached and terrace",
+  "An ordinary detached house is generally 400 sqm and 10 m wide; a GCB is usually 1,400 sqm, 18.5 m wide and 30 m deep. Type I intermediate terrace is 150 sqm and 6 m; Type II intermediate terrace is 80 sqm and 6 m. Semi-detached is commonly 200 sqm and 8 m, and a Type I corner terrace can also be 200 sqm and 8 m. Check which house type the planning rules allow.",
+  [],
+  []
+ ],
+ "0.1@coverage-envelope": [
+  "Site coverage, height limits and attics",
+  "For a GCB the overall site coverage cap is 45%, with a separate 35% sub-control. The building envelope is 12 m in a two-storey zone and 15.5 m in a three-storey zone, measured from the applicable MPL. An attic counts within the envelope; check plot size, zoning layers and height controls separately.",
+  [],
+  []
+ ],
+ "0.1@reconstruction": [
+  "A&A versus reconstruction",
+  "Adding storeys or changing the form of a landed house can amount to reconstruction. For a typical A&A, also check the proportions of new floor area, external wall replacement and structural works; keeping part of the old house can still be reconstruction.",
+  [],
+  []
+ ],
+ "0.1@strata-homes": [
+  "Strata landed homes, common facilities and titles",
+  "Strata landed keeps the building form of a detached, semi-detached or terrace house, while ownership is divided into strata units and common property. Ordinary landed titles are by lot; strata titles are by individual unit. Shared facilities are not an equal share per household, and must not be mixed up with URA's communal open space definition.",
+  [],
+  []
+ ],
+ "0.0@master-plan": [
+  "Master Plan: legal status, cycle and portal",
+  "The Master Plan is the statutory land-use plan that guides development over roughly 10 to 15 years and is reviewed every five years. URA SPACE is the lookup portal; White, B1 and Commercial are use groups, and a condominium is a type of residential development.",
+  [],
+  []
+ ],
+ "0.0@planning-act": [
+  "What counts as development, change of use and temporary permission",
+  "The Planning Act deals with material change of use, works and conservation, among other planning matters. For a shophouse, first check the approved use, the Use Class and any site-specific conditions; lodgement applies only if requirements are met. A TP is a time-limited Temporary Permission, and for State property the applicable grant conditions also matter.",
+  [],
+  []
+ ],
+ "0.0@conservation": [
+  "Conservation principles: Retain, Restore, Repair",
+  "The conservation 3Rs mean keeping as much as possible, restoring with care and repairing properly. The category of works and the permission for a conserved building must be checked separately; conservation status does not mean any kind of renovation can be done directly.",
+  [],
+  []
+ ],
+ "0.0@lbc-exam": [
+  "When LBC applies, valuation and the half-yearly rates",
+  "Check whether a chargeable permission has raised the value of the land. Rezoning on the map or a higher plot ratio does not by itself mean a charge has been collected. Rates are usually set in half-yearly rounds; the methods include the rate table or a specified valuation. Simply extending a State lease needs a separate look at the renewal premium.",
+  [],
+  []
+ ],
+ "0.0@wall-centre": [
+  "Measuring floor area: wall centre line and each agency's basis",
+  "Applicable coordinated walls are measured at the wall centre line. URA's GFA is used for planning intensity and SLA's strata area defines title; even after the same wall is coordinated, the use and what each calculation covers can still differ.",
+  [],
+  []
+ ],
+ "0.2@foreign-person": [
+  "Who is a foreign person under the RPA",
+  "A PR is still a foreign person. Citizens, and Singapore companies, LLPs or societies as defined in the Act, have their own conditions. Local registration, length of stay or the manager's nationality cannot alone decide a company's status.",
+  [],
+  []
+ ],
+ "0.2@restricted-property": [
+  "Foreign buyers: which property types need approval",
+  "Ordinary apartments, and qualifying strata landed homes within approved condo projects, can fall in the no-approval category. Ordinary terrace houses, semi-detached houses, GCBs, vacant residential land and non-commercial shophouses need approval. A purely office or commercial project depends on its approved use; HDB and EC eligibility must be checked separately.",
+  [],
+  []
+ ],
+ "0.2@sentosa": [
+  "Buying and swapping on the mainland and Sentosa Cove",
+  "Both need LDAU approval and owner occupation. General foreign approval separately lists a five-year no-disposal condition; the Sentosa Cove description lists owner occupation but not the same five-year limit. For a swap, deal with the existing restricted property, and read the validity period of the approval letter and the starting point of disposal item by item.",
+  [],
+  []
+ ],
+ "0.2@inherited-restriction": [
+  "Foreign beneficiaries inheriting restricted homes",
+  "Inheritance does not automatically let a foreign beneficiary keep a restricted residential property. Approval is needed, or the estate representative must dispose of the interest within the statutory period. This period, counted from death, differs from the no-disposal condition after an ordinary purchase.",
+  [],
+  []
+ ],
+ "0.2@qc": [
+  "Qualifying Certificate for foreign developers",
+  "A foreign developer's QC and an individual foreigner's purchase approval are two separate regimes. A developer that meets conditions such as a substantial link with Singapore can apply for an exemption; whether a related wholly-owned entity got an exemption still depends on the application conditions.",
+  [],
+  []
+ ],
+ "4.0@bankruptcy-hdb": [
+  "Bankruptcy and HDB: selling, buying and searches",
+  "On a sale, first check whether there is a citizen owner, which decides the protection and the Assignee's powers. On a purchase, also check the flat type and net price; one trigger for approval in the OA notice is a net price of $500,000 or more. Bankruptcy records can be found through MinLaw's Insolvency Search.",
+  [],
+  []
+ ],
+ "18.1@worker-housing": [
+  "Foreign worker housing and permitted uses",
+  "First check the work pass category, the industry and the accommodation available. Ordinary homes must follow the occupancy limit per household; using an industrial or warehouse space as a temporary dormitory needs the applicable approval and compliance with fire, accommodation and headcount rules.",
+  [],
+  []
+ ],
+ "16.2@acquisition": [
+  "Scope of land acquisition, valuation and appeals",
+  "SLA administers land acquisition. The interests that can be acquired by law are not only freehold; compensation follows the statutory valuation basis. The specialised appeal body for a Collector's Award is the Appeals Board.",
+  [],
+  []
+ ],
+ "10.0@moneylenders": [
+  "Agents, moneylending and referrals",
+  "An agent cannot use moneylending to win an exclusive appointment, and must observe the rule against referring clients to moneylenders and receiving benefits for it. Distinguish moneylending under the Moneylenders Act from the practice limits under the agents' code.",
+  [],
+  []
+ ],
+ "3.2@sla-registration": [
+  "What the SLA title registration covers",
+  "The registration system handles all kinds of land and strata titles, including HDB, private, commercial and industrial properties. HDB can deal with sale administration and eligibility, while SLA handles land registration; they are different functions.",
+  [],
+  []
+ ],
+ "1.0@strata-levies": [
+  "Share value, management fees and arrears on completion",
+  "If the fee is based on share value, first find the share value from the applicable table or approved schedule, then multiply by the amount per share. In the question's example a residential unit of 151 to 200 sqm has a share value of 8. On completion check separately for arrears already due, resolved future levies and unconfirmed works.",
+  [],
+  []
+ ],
+ "11.2@developer-cdd": [
+  "Customer due diligence in developer sales",
+  "Residential and commercial projects can each be subject to the CDD rules for developer sales. Match the applicable law to the project type and size, verify the parties and beneficial owners, and deal with any risks found.",
+  [],
+  []
+ ],
+ "20.0@hdb-security": [
+  "HDB protected property and purchase mortgages",
+  "Mortgage finance for buying an HDB flat can be set up under the statutory conditions. Securing a general debt, pledging sale proceeds and an owner creating a trust himself are different questions; check HDB's statutory protection.",
+  [],
+  []
+ ],
+ "16.0@developer-licence": [
+  "Developer sale licence and track record",
+  "To judge whether a Sale Licence can be obtained, check the size of the new project, the developer's record and the regulatory table used at the time of application. A 'fewer than a certain number of units' point in an old question applies only to the historical condition it refers to.",
+  [],
+  []
+ ],
+ "9.1@keo": [
+  "KEO duties and managing a licensed agency",
+  "A KEO manages the agency business and supervises salespersons, helping to ensure written processes and complaint oversight are in place. Selling properties personally is not a statutory KEO duty.",
+  [],
+  []
+ ],
+ "10.1@client-care": [
+  "Confidentiality, conveying offers and professional advice",
+  "An agent must exercise due diligence, convey offers, and advise the client to seek independent professional advice when beyond his expertise. Keep client information confidential; verification and necessary disclosure under the law follow the applicable conditions.",
+  [],
+  []
+ ],
+ "11.1@discipline": [
+  "CEA enforcement, disciplinary action and civil claims",
+  "The disciplinary process can involve demerit points, fines, suspension or revocation; a consumer's civil claim is handled through a separate process on contract or tort grounds.",
+  [],
+  []
+ ],
+ "11.0@dispute-resolution": [
+  "Negotiation, mediation and litigation",
+  "In negotiation the parties talk it out themselves; in mediation a third party helps them reach agreement; in litigation a court gives a binding decision. First check which process the agency agreement specifies.",
+  [],
+  []
+ ],
+ "12.0@marketing-tools": [
+  "Marketing tools: 4Ps, AIDA and SWOT",
+  "The standard 4Ps are Product, Price, Place and Promotion; a service can itself be the product. AIDA is Attention, Interest, Desire, Action. In SWOT, S and W are internal strengths and weaknesses, O and T are external opportunities and threats; competition is an example of a threat.",
+  [],
+  []
+ ],
+ "10.0@review-j1": [
+  "Dual representation: knowing the maximum fine",
+  "C. The question asks for the maximum criminal fine for dual representation. First identify the offence, then recall the amount.",
+  [
+   [
+    "$75,000",
+    "The higher figure in the options is usually a distractor; it is common in questions about unlicensed estate agency companies."
+   ],
+   [
+    "$50,000",
+    "Not the maximum shown for dual representation."
+   ],
+   [
+    "$25,000",
+    "This is the maximum fine the question tests; the provision also lists imprisonment or both."
+   ],
+   [
+    "$10,000",
+    "Below this offence's maximum fine."
+   ]
+  ],
+  []
+ ],
+ "9.1@review-j2": [
+  "KEO duties: management, supervision and complaints",
+  "B. The question asks which is not among the Key Executive Officer's duties.",
+  [
+   [
+    "Proper administration",
+    "The KEO is responsible for the proper administration and overall management of the company's business."
+   ],
+   [
+    "Selling properties personally",
+    "Not a required duty of a KEO. Managing the business and personally closing deals are different things."
+   ],
+   [
+    "Supervising salespersons",
+    "An express duty, including supervising the agency's salespersons."
+   ],
+   [
+    "Handling complaints",
+    "A licensed company must set up a complaints procedure; the KEO's supervision covers carrying it out."
+   ]
+  ],
+  []
+ ],
+ "9.1@review-j3": [
+  "What goes on an Estate Agent Card",
+  "D, choosing (iii) and (v). What is printed on the card differs from what the company keeps in its records.",
+  [
+   [
+    "(i) Name and (ii) registration number",
+    "These must be shown so the cardholder's identity can be checked."
+   ],
+   [
+    "(iii) The salesperson's personal phone number",
+    "A personal number is not compulsory; the card must carry a company phone or email for enquiries or complaints."
+   ],
+   [
+    "(iv) Company licence number",
+    "The agency's name and licence number must be shown."
+   ],
+   [
+    "(v) Card expiry date",
+    "Not required on the card. The company must still keep records of the card issue and the registration or licence expiry."
+   ]
+  ],
+  []
+ ],
+ "10.0@review-j4": [
+  "Penalty for referring clients to moneylenders",
+  "C. Referring clients to a moneylender and taking a referral benefit are both regulatory focus points.",
+  [
+   [
+    "$10,000, 6 months",
+    "Neither figure matches the maximum in the question."
+   ],
+   [
+    "$25,000, 6 months",
+    "The fine fits but the imprisonment limit is wrong."
+   ],
+   [
+    "$25,000, 12 months",
+    "Both limits fit; the two can also be imposed together."
+   ],
+   [
+    "$75,000, 12 months",
+    "The imprisonment fits, but the fine borrows the figure from the unlicensed-operation questions."
+   ]
+  ],
+  []
+ ],
+ "9.2@review-j5": [
+  "Maximum fine for an unlicensed agency company",
+  "A. Keep a company without a licence apart from an individual who is not registered.",
+  [
+   [
+    "$75,000",
+    "The maximum fine shown for unlicensed estate agency. Other penalties and the extra penalty for continuing offences are in the provision."
+   ],
+   [
+    "$50,000",
+    "Not the maximum for this offence."
+   ],
+   [
+    "$25,000",
+    "A common distractor for an individual who is unregistered."
+   ],
+   [
+    "$10,000",
+    "Below this question's maximum."
+   ]
+  ],
+  []
+ ],
+ "9.1@review-j6": [
+  "Registration eligibility: bankruptcy, character and other appointments",
+  "D is the answer on file. A discharged bankrupt may apply but must still pass the other registration and fit-and-proper checks.",
+  [
+   [
+    "Three O-level passes",
+    "The general basic condition is at least four passes or an approved equivalent."
+   ],
+   [
+    "A criminal record",
+    "It depends on the nature of the offence and CEA's fit-and-proper review; this sentence alone cannot decide whether he will always or never be approved."
+   ],
+   [
+    "A current KEO of another agency",
+    "Existing appointments and registration limits apply; do not assume he can be attached to another agency too."
+   ],
+   [
+    "A discharged bankrupt",
+    "Discharged and undischarged are different, but discharge does not mean automatic approval."
+   ]
+  ],
+  []
+ ],
+ "9.2@review-j7": [
+  "Maximum fine for an unregistered individual",
+  "C. The question is about a salesperson who does estate agency work without being registered.",
+  [
+   [
+    "$75,000",
+    "Common in questions about companies operating without a licence; a different party."
+   ],
+   [
+    "$50,000",
+    "Not the maximum shown for this offence."
+   ],
+   [
+    "$25,000",
+    "The maximum fine; imprisonment and other consequences are in the provision."
+   ],
+   [
+    "$10,000",
+    "Below the maximum shown."
+   ]
+  ],
+  []
+ ],
+ "10.1@review-j8": [
+  "An agent's legal knowledge, confidentiality and conveying offers",
+  "B. The question asks which is not a general duty.",
+  [
+   [
+    "Knowing the relevant laws and procedures",
+    "A professional competence an agent should have."
+   ],
+   [
+    "Disclosing the client's identity",
+    "There is no basis for disclosing it at will; verification, authorised disclosure or applicable exceptions are handled separately under the law."
+   ],
+   [
+    "Conveying all offers and counter-offers",
+    "Pass them to the client promptly and objectively and keep proper records."
+   ],
+   [
+    "Recommending independent professional advice",
+    "When something goes beyond the agent's expertise, refer the client to lawyers, valuers and the like."
+   ]
+  ],
+  []
+ ],
+ "11.1@review-j9": [
+  "Disciplinary action versus civil suits",
+  "D. The question asks about disciplinary handling after a breach of the professional code.",
+  [
+   [
+    "Demerit points",
+    "A regulatory measure where applicable."
+   ],
+   [
+    "Suspending the licence or registration",
+    "Can be imposed under the statutory disciplinary process."
+   ],
+   [
+    "Starting disciplinary proceedings",
+    "Part of CEA's regulatory mechanism."
+   ],
+   [
+    "A civil claim in court",
+    "A different process from disciplinary action. 'Choosing D' must not be read as CEA never being able to refer suspected criminal matters for enforcement or to the courts."
+   ]
+  ],
+  []
+ ],
+ "10.0@review-j10": [
+  "How to recognise dual representation",
+  "D is the answer on file. First check whether both sides are clients of the same agent, then check fee conflicts separately.",
+  [
+   [
+    "The seller's agent does paperwork for both sides",
+    "If it is only procedural help, that alone does not show he accepted the buyer's appointment; if he in fact gave the buyer agency services, the conclusion could differ."
+   ],
+   [
+    "Tenant and landlord each have an agent who share commission",
+    "Each agent still represents only his own client; the co-broking arrangement must comply with the rules."
+   ],
+   [
+    "The buyer's agent is paid by the developer",
+    "Who pays does not by itself show both sides are clients, though charging the other side may still breach the separate-fee limits or create a conflict."
+   ],
+   [
+    "None of the above",
+    "On the wording, the first three facts are not enough alone to show the same agent was appointed by both sides."
+   ]
+  ],
+  []
+ ],
+ "10.2@review-j11": [
+  "Maximum period of an exclusive agency",
+  "C. Under the CEA prescribed form, a single exclusive appointment lasts at most three months.",
+  [
+   [
+    "One month",
+    "Can be agreed shorter, but it is not the maximum."
+   ],
+   [
+    "Two months",
+    "Also possible, still below the cap."
+   ],
+   [
+    "Three months",
+    "The cap the question asks about. After it ends, a new appointment follows the applicable documents if both sides agree."
+   ],
+   [
+    "Six months",
+    "Above the single-term cap of the prescribed form."
+   ]
+  ],
+  []
+ ],
+ "9.1@review-j12": [
+  "Transaction documents: originals, paper and electronic copies",
+  "C is the option in the file. The standard is to keep originals or copies; paper or electronic copies are acceptable if the document can be stored accurately and retrieved.",
+  [
+   [
+    "Must all be originals",
+    "The rules allow copies, so not all originals need to be kept."
+   ],
+   [
+    "Must keep both the original and a paper copy",
+    "There is no general rule requiring both."
+   ],
+   [
+    "Paper or electronic copies",
+    "The question tests that copies may be kept; originals may also be kept."
+   ],
+   [
+    "Only photocopies",
+    "Electronic copies and originals can also meet the requirement."
+   ]
+  ],
+  []
+ ],
+ "9.1@review-j13": [
+  "The five-year retention period for transaction documents",
+  "D. COPEA requires at least five years for the relevant transaction documents.",
+  [
+   [
+    "One year, two years",
+    "Both are below the general minimum retention."
+   ],
+   [
+    "Three years",
+    "May appear in older material; it cannot replace the current five-year requirement here."
+   ],
+   [
+    "Five years",
+    "The minimum retention period the question asks for."
+   ]
+  ],
+  []
+ ],
+ "10.0@review-j14": [
+  "Advancing repair costs and collecting transaction money",
+  "A. Advancing repair costs with written agreement or authority and being reimbursed is different from handling purchase money or HDB rental money.",
+  [
+   [
+    "Advancing the washing-machine repair first",
+    "With a written agreement or authority, the reimbursement rules can apply."
+   ],
+   [
+    "Buyer pays the agency first, then the seller",
+    "Changing the receiving account does not make purchase transaction money collectable."
+   ],
+   [
+    "Collecting a cash HDB rental deposit for the landlord",
+    "This is handling HDB rental transaction money."
+   ],
+   [
+    "Collecting a cash purchase deposit on the seller's instruction",
+    "A client's instruction cannot lift the statutory ban; the buyer should pay the proper payee."
+   ]
+  ],
+  []
+ ],
+ "10.0@review-j15": [
+  "Sale transaction money and private rental deposits",
+  "D. The question is framed on the definition of transaction monies that may not be handled. CEA still advises paying rental money straight to the owner.",
+  [
+   [
+    "Deposit to buy an industrial property",
+    "A Singapore property sale deposit, within the category asked about."
+   ],
+   [
+    "HDB rental deposit",
+    "HDB rental money that may not be handled."
+   ],
+   [
+    "Deposit to buy a shophouse",
+    "A deposit on a commercial property sale also falls in the sale category."
+   ],
+   [
+    "Condominium rental deposit",
+    "Private residential rental, different from the HDB rental ban the question tests."
+   ]
+  ],
+  []
+ ],
+ "10.0@review-j16": [
+  "Classifying tenancy stamp duty and sale deposits",
+  "B, only (iv). The question asks which category of money the regulations bar agents from handling.",
+  [
+   [
+    "(i) GCB and (iii) walk-up apartment purchase deposits",
+    "Both are Singapore property sale deposits."
+   ],
+   [
+    "(ii) HDB shophouse rental deposit",
+    "On the question's wording, rental money for an HDB property."
+   ],
+   [
+    "(iv) Stamp duty on a private condominium tenancy",
+    "Stamp duty on a lease, not a sale. An agent who advances it and is reimbursed must follow the rules and cannot first collect money from the client for stamping."
+   ]
+  ],
+  []
+ ],
+ "10.2@review-j17": [
+  "Where the prescribed agreement applies",
+  "D. The items listed are not within the categories the general prescribed residential agreement forms cover; still check the client and the written contract.",
+  [
+   [
+    "(i) Overseas property, (ii) developer sales",
+    "Differences of territory or type of deal; the general local individual residential form cannot be applied."
+   ],
+   [
+    "(iii) HDB shophouse",
+    "Distinct from purely residential HDB; confirm the written appointment requirement by title and use."
+   ],
+   [
+    "(iv) Industrial, (v) commercial",
+    "Not the same as an ordinary residential sale or rental. The duties and remuneration should still be written down."
+   ]
+  ],
+  []
+ ],
+ "9.2@review-j18": [
+  "Revocation, renewal and no longer meeting requirements",
+  "D is the file's choice. All five relate to compliance or licence eligibility, but each does not automatically lead to the same revocation process.",
+  [
+   [
+    "(i) Breaking the Act, (ii) illegal agreements",
+    "Can trigger regulatory investigation and applicable action, judged on facts and procedure."
+   ],
+   [
+    "(iii) Not paying the renewal fee",
+    "Concerns renewal or expiry of the licence, not necessarily a disciplinary revocation each time."
+   ],
+   [
+    "(iv) No professional indemnity insurance",
+    "Affects whether one may practise and the licence conditions."
+   ],
+   [
+    "(v) Not handling MediSave",
+    "Distinguish the party concerned, the registration or renewal requirement and the actual arrears arrangement."
+   ]
+  ],
+  []
+ ],
+ "10.2@review-j19": [
+  "Disclosing and withdrawing from a conflict of interest",
+  "A. Continuing to act when you cannot disclose a conflict breaches the requirement to deal with conflicts.",
+  [
+   [
+    "Continuing although unable to disclose",
+    "Wrong. If you cannot properly disclose or have not got the applicable consent, stop or decline the appointment."
+   ],
+   [
+    "Telling the buyer to hire another agent",
+    "The seller's agent represents only the seller, avoiding dual representation."
+   ],
+   [
+    "Advising the client to seek professional advice",
+    "The right thing when the matter is beyond your expertise."
+   ],
+   [
+    "Declining to refer a moneylender",
+    "Consistent with the regulatory requirements."
+   ]
+  ],
+  []
+ ],
+ "11.0@review-j20": [
+  "After mediation fails: arbitration",
+  "C. The two methods in the CEA scheme are mediation and arbitration, run by independent centres.",
+  [
+   [
+    "Adjudication",
+    "Not the next method listed in this scheme."
+   ],
+   [
+    "Litigation",
+    "Court proceedings are another route, not the second stage in the scheme."
+   ],
+   [
+    "Arbitration",
+    "When mediation fails the matter can go to arbitration; check whether the client opted out and the time limits."
+   ],
+   [
+    "Negotiation",
+    "The parties can negotiate themselves, but it is not this scheme's adjudicative process."
+   ]
+  ],
+  []
+ ],
+ "11.0@review-j21": [
+  "Sharing the mediation fee 50/50",
+  "A. The question asks what the agency pays in ordinary two-party mediation.",
+  [
+   [
+    "Exactly 50%",
+    "Usually the consumer and the licensed agency each bear half."
+   ],
+   [
+    "No more than, or at least, 50%",
+    "These statements do not accurately express the general mediation rule; do not confuse with arbitration costs."
+   ],
+   [
+    "The full amount",
+    "The agency does not automatically bear it alone."
+   ]
+  ],
+  []
+ ],
+ "11.0@review-j22": [
+  "Arbitration fees: usual split and the abuse exception",
+  "C. Where a client makes an unreasonable, vexatious or abusive claim, the arbitrator may order the client to bear more than half, up to all of it.",
+  [
+   [
+    "The company always pays exactly 50%",
+    "The deposit is usually split equally, but the final arbitration costs follow the award."
+   ],
+   [
+    "The company pays at most 50%",
+    "The general rule is usually that the company pays at least half, with an exception for abuse of process by the client."
+   ],
+   [
+    "The company may pay 0%",
+    "The arbitrator may order the client to bear all of it under the stated exception."
+   ],
+   [
+    "The company always pays everything",
+    "Not in line with the general rule, and ignores the award and exceptions."
+   ]
+  ],
+  []
+ ],
+ "9.1@review-j23": [
+  "Professional indemnity: individual sub-limit and deductible",
+  "A. Do not mix up the individual sub-limit with the agency's overall cover tiers.",
+  [
+   [
+    "$100,000",
+    "The per-salesperson sub-limit in the question."
+   ],
+   [
+    "$5,000",
+    "The maximum deductible the question asks about."
+   ],
+   [
+    "$200,000 or $10,000",
+    "The first can appear as an overall company cover tier; the second is not the individual maximum deductible in this question."
+   ]
+  ],
+  []
+ ],
+ "9.1@review-j24": [
+  "Carrying, showing and noting card details",
+  "C. A salesperson may not hold more than one agent card at a time.",
+  [
+   [
+    "Reasonable request to see it",
+    "The agent should show the card."
+   ],
+   [
+    "Reasonable request to note it down",
+    "The other person should be allowed to note the details on the card."
+   ],
+   [
+    "Several cards at once",
+    "Not allowed. Replacement follows the agency's procedure."
+   ],
+   [
+    "Displaying it while doing estate agency work",
+    "A card-display requirement."
+   ]
+  ],
+  []
+ ],
+ "10.2@review-j25": [
+  "Third-party referral fees and the client's interest",
+  "A. A third-party benefit may affect your recommendation; whether you can take it depends on the statutory ban, disclosure and any written consent required.",
+  [
+   [
+    "Taking a referral fee from a third party",
+    "May put the recommendation in conflict with the client's interest. Referral benefits from moneylenders face a specific ban."
+   ],
+   [
+    "Charging the client the agreed commission",
+    "Normal remuneration under the appointment."
+   ],
+   [
+    "Paying a compliant co-broke commission",
+    "Where each side's agent acts for his own client, they can cooperate under the rules; necessary disclosure is still needed."
+   ],
+   [
+    "Paying a third party a referral fee",
+    "The question focuses on the agent being influenced by an outside benefit; whether the payment itself is lawful still depends on the recipient and the rules."
+   ]
+  ],
+  []
+ ],
+ "10.0@review-j26": [
+  "Whom the agent charges: buyer's agent and a self-selling owner",
+  "C. Peter already represents Mr Y and charges his own client Mr Y the agreed commission.",
+  [
+   [
+    "Both sides agree, so he charges both",
+    "Consent cannot make double charging or dual representation lawful."
+   ],
+   [
+    "He charges the seller if the buyer will not pay",
+    "The representation and the fee ban do not change just because one side will not pay."
+   ],
+   [
+    "Charging Mr Y",
+    "Charging the client who engaged him under the existing agreement."
+   ],
+   [
+    "Quietly swapping in a colleague to represent the buyer",
+    "You cannot rearrange the agency without the client's knowledge to get the other side's commission."
+   ]
+  ],
+  []
+ ],
+ "13.0@review-j27": [
+  "Agency status, co-broking and availability in ads",
+  "D. All three involve misleading or improper restrictions.",
+  [
+   [
+    "Claiming after advertising to represent callers who buy",
+    "You must state the existing representation truthfully; an ad cannot turn you into the caller's buyer's agent."
+   ],
+   [
+    "Using 'already co-broke' to block cooperation",
+    "You should not turn down cooperation through improper ad wording to the client's detriment."
+   ],
+   [
+    "Keeping an ad for a property no longer on the market",
+    "Advertising information must be timely and accurate; unavailable units should not be used to attract enquiries."
+   ]
+  ],
+  []
+ ],
+ "13.0@review-j28": [
+  "Classified ads: the bank's answer and the requirement",
+  "C is on file, meaning (iii), (iv) and (v) are 'not required'. This is how the question bank reads classified ads and cannot be extended to every current advertising medium.",
+  [
+   [
+    "(i) Name and (ii) contact",
+    "The identifying details the bank keeps in the classified-ad options."
+   ],
+   [
+    "(iii) Personal registration number",
+    "Do not use the old question to assume it may be left out. Check the current CEA rules for that medium's identification requirements."
+   ],
+   [
+    "(iv) Company licence number and (v) company name",
+    "Check against the valid rules for the medium; conditions for ordinary ads and historical classified ads may differ."
+   ]
+  ],
+  []
+ ],
+ "0.0@teach-planning-map": [
+  "Reading a piece of land through three layers of information",
+  "First separate what the map tells you, what the written statement says and what extra controls apply at the site.",
+  [
+   [
+    "Layer 1 · Master Plan map",
+    "Check the land-use zoning and the GPR marked on the map. The Master Plan is the statutory land-use plan that guides development for about 10 to 15 years and is reviewed every five years."
+   ],
+   [
+    "Layer 2 · Written Statement",
+    "Read it together with the map. Check which uses the zone can hold, whether there are limits and how development intensity is calculated. Commercial, White and B1 are zones; a condominium is a form of residential development."
+   ],
+   [
+    "Layer 3 · SDCP",
+    "Then open the controls for Good Class Bungalow areas and other landed housing areas, building heights or conservation. SDCP supplements the Master Plan; the Long-Term Plan provides longer-term strategy."
+   ],
+   [
+    "Applying it",
+    "When a client says a plot is Residential so apartments can be built, first check whether it is in a designated landed housing area. Even if residential use is fine, the site's housing-type controls still apply."
+   ],
+   [
+    "What each law covers",
+    "The Planning Act covers land-use planning and development approval, enforced by URA for the planning controls. Acquisition falls under the Land Acquisition Act, and collective sale of strata projects under the Land Titles (Strata) Act. The development guide plan and activity-use map help you look up planning; changing layers does not create a second statutory Master Plan."
+   ]
+  ],
+  [
+   "Singapore Statutes Online · Planning Act"
+  ]
+ ],
+ "0.0@teach-plot-ratio": [
+  "Plot ratio, gross floor area and site coverage",
+  "GPR answers how much floor area is allowed in total; site coverage answers how much of the plot the building takes up seen from above.",
+  [
+   [
+    "First fix the plot area",
+    "Questions usually give the base for the calculation. In practice check the GFA Handbook: the plot area used for GPR may differ from the net site area used for coverage."
+   ],
+   [
+    "Then multiply or divide",
+    "GPR = total GFA ÷ applicable plot area. Use multiplication to find total GFA and division to find GPR. The number of storeys is mainly a height control and cannot stand in for GPR."
+   ],
+   [
+    "Example",
+    "On a 1,500 sqm site, a GPR of 1.8 gives 2,700 sqm of countable GFA. Two buildings with the same GFA may still have different first-floor footprints."
+   ],
+   [
+    "Then check whether it can be achieved",
+    "Setbacks, height and the plot shape can limit the actual design; the total GFA you calculate is only the upper limit given by that GPR."
+   ]
+  ],
+  []
+ ],
+ "0.0@teach-development-use": [
+  "Before changing use, check the approved use and site limits",
+  "To decide whether an application is needed, start from the use that is actually changing and the specific site.",
+  [
+   [
+    "What counts as development",
+    "Under the Planning Act, development can include building, engineering and other operations in, on, over or under land, a material change in the use of a building or land, and applicable conservation works. What counts is the proposed work or use; a tower crane used for works may be covered separately by construction and safety rules."
+   ],
+   [
+    "Check three facts first",
+    "The current approved use, the proposed use and the property address. The Use Class sorts uses; the Master Plan zoning sets the planning use of the site."
+   ],
+   [
+    "Same class, different class and unclassified",
+    "A change within the same Use Class is usually not development, but special conditions need to be checked. Changes between classes, between classified and unclassified, and between two unclassified uses all need a check on planning approval and any exemption or lodgement."
+   ],
+   [
+    "Example · two eating places",
+    "The Restaurant definition in the Planning (Use Classes) Rules includes a coffee shop and an eating house. A premises approved as a coffee shop that becomes a restaurant cannot be treated as a cross-class change just by renaming; check the shophouse's special use conditions, how it really operates and other licences."
+   ]
+  ],
+  [
+   "Singapore Statutes Online · Planning (Use Classes) Rules"
+  ]
+ ],
+ "0.0@teach-land-conservation": [
+  "Conservation area: the 3Rs and judging the works",
+  "First confirm conservation status, then judge which part is to be changed and whether the works need conservation approval.",
+  [
+   [
+    "Retention",
+    "Keep original elements of conservation value as far as possible, such as the doors, windows or streetscape details of a traditional shophouse."
+   ],
+   [
+    "Restoration",
+    "Where there is evidence, carefully restore historical features, in a way that suits the building's original design."
+   ],
+   [
+    "Repair",
+    "See first whether existing elements can be repaired, then consider replacement as required. Saying only 'update' or 'retrofit' does not show compliance with the conservation principles."
+   ],
+   [
+    "Example",
+    "Replacing street-facing windows and repairing plumbing inside affect conservation character differently. First check the protected extent and URA's requirements for each category of works."
+   ]
+  ],
+  []
+ ],
+ "0.0@teach-lbc-check": [
+  "Order of an LBC calculation: permission, uplift, method",
+  "LBC starts from a chargeable permission. A market price rise, a map rezoning and an approval to carry out new development are three different situations.",
+  [
+   [
+    "Step 1 · Is it a chargeable permission",
+    "See first whether the approved project raises the usable use or development intensity, then whether land value rises. Raising the GPR on the map does not make LBC payable at once."
+   ],
+   [
+    "Step 2 · Use the right calculation source",
+    "Use the rate table or a case valuation as applies, and do not add the two results. The rate table is usually set in half-yearly rounds; check the effective date, area and use group."
+   ],
+   [
+    "For leasehold, look at the remaining term",
+    "The calculation adjusts for the applicable lease term. For a State lease extension alone, first look at the renewal land premium; if development is also approved, then assess LBC."
+   ],
+   [
+    "Example · two projects",
+    "An old building approved to go from four storeys to six may trigger LBC if the permission raises land value. A price rise without a relevant permission, or just reducing floor area, cannot alone show that anything is payable."
+   ],
+   [
+    "Who does what",
+    "URA handles planning permission; SLA handles LBC. The valuation and charging authorities' duties are looked at separately too."
+   ],
+   [
+    "Terms and past charges",
+    "LBC is charged on the land value uplift arising from a chargeable permission. From August 2022 it replaced the Development Charge, Differential Premium and Temporary Development Levy. Simply topping up the lease term is a separate question of renewal land premium."
+   ],
+   [
+    "Differences, exemptions and reasons",
+    "Compare land value before and after permission. A rise from being allowed to convert undeveloped land to apartments is assessed for LBC. For conservation repair or adding a room, first check whether any development right is actually added, whether there is a chargeable permission and what relief applies. State land status is not itself a uniform ground for exemption."
+   ]
+  ],
+  [
+   "Singapore Statutes Online · Rate table and valuation methods"
+  ]
+ ],
+ "0.1@teach-landed-control": [
+  "Designated landed housing areas: type, density and conservation together",
+  "For a designated landed housing plot, judge layer by layer by house type, bulk and overlaid controls.",
+  [
+   [
+    "House forms",
+    "A GCBA is one of the protected landed housing areas. A Semi-D area can also consider detached houses; Mixed Landed can include the applicable detached, semi-detached and terrace houses. Terraces cannot go into any designated landed area just because the plot is marked Residential."
+   ],
+   [
+    "How intensity is controlled",
+    "A designated landed plot with no GPR marked must still follow the house form, designated storeys, bulk and setbacks. Do not widen this to say all landed housing never has a GPR."
+   ],
+   [
+    "Overlaid conservation",
+    "The same property can carry both landed housing and conservation requirements, for example Emerald Hill. How much can be built and what can be changed in the existing building are confirmed separately."
+   ],
+   [
+    "Example",
+    "Two plots are both marked Residential; A is in a GCBA, B is in Mixed Landed. A cannot become terraces just because it is residential, and B cannot be built as dense apartments just because no GPR is marked."
+   ],
+   [
+    "Buying an existing property versus building anew",
+    "For example, at a cap of 1,000 sqm, the usual standard for a new plot does not reach the 1,400 sqm for a GCB, so compare the applicable areas outside GCBAs and the ordinary detached thresholds. For an existing exceptional plot, check the history of approval; do not use the general new-build threshold to decide whether the existing sale works."
+   ]
+  ],
+  [
+   "URA · Plot and house type controls for landed housing"
+  ]
+ ],
+ "0.1@teach-lot-sizes": [
+  "Landed sizes: separate the house type, intermediate and corner",
+  "The same minimum area can belong to different house types. Check area and width together, and for a GCB also the depth.",
+  [
+   [
+    "GCB and ordinary detached house",
+    "A GCB is usually at least 1,400 sqm, 18.5 m wide and 30 m deep. An ordinary bungalow is 400 sqm and 10 m wide. Watch whether the question uses sqm or square feet."
+   ],
+   [
+    "Semi-D",
+    "An ordinary side-by-side Semi-D is 200 sqm and 8 m wide; for back-to-back types check the applicable control for width."
+   ],
+   [
+    "Type I terrace",
+    "Intermediate 150 sqm and 6 m wide; corner 200 sqm and 8 m wide."
+   ],
+   [
+    "Type II terrace",
+    "Intermediate and corner are both 80 sqm; the widths are 6 m and 8 m. The two intermediate terraces have the same width but different areas."
+   ],
+   [
+    "Example",
+    "A plot meeting 200 sqm and 8 m may be an ordinary Semi-D or a Type I corner terrace; still check the approved form and the party walls."
+   ]
+  ],
+  []
+ ],
+ "0.1@teach-party-wall": [
+  "Party walls, adjoining plots and conditions for rebuilding",
+  "When a party wall will be taken down or the house form changed, check your own plot and the affected neighbouring plot separately.",
+  [
+   [
+    "Party wall and support",
+    "Two Semi-D houses usually share one party wall which can support both buildings. Repairs involve the rights and duties of both houses, and the cost split follows the deed and applicable rules. Neither side may demolish the wall or damage the other's right of support."
+   ],
+   [
+    "Each plot must qualify on its own",
+    "By the standard for ordinary side-by-side Semi-D, each side generally needs 8 m of width and 200 sqm; an ordinary bungalow generally needs 10 m and 400 sqm. A total area that is enough does not mean each plot after splitting has enough width."
+   ],
+   [
+    "Rebuilding a corner terrace",
+    "Rebuilding a corner terrace plot in a designated landed area as a pair of Semi-Ds requires checking the applicable sizes and rebuilding guidance for the proposed and affected adjoining units. The question's adjoining terrace threshold is 8 m and 200 sqm."
+   ],
+   [
+    "Example",
+    "Splitting a 12 m wide plot into two gives 6 m each, below the 8 m of an ordinary side-by-side Semi-D; if both sides become detached houses, each must be assessed as a detached house."
+   ],
+   [
+    "Neighbour's condition when half is rebuilt as a bungalow",
+    "Following URA's paired-rebuild example in a designated landed area, the plot for the proposed ordinary bungalow must be at least 400 sqm and 10 m wide, and the remaining plot should also be able to become a bungalow of the same threshold in future. The neighbour can keep the Semi-D form originally approved and need not rebuild because the other half is rebuilt."
+   ],
+   [
+    "Check the area before applying the threshold",
+    "This paired example applies in designated landed housing areas. For related retained land outside the designated areas URA sets a separate 1,000 sqm; 'outside the GCBA' must not be taken to mean 'outside the designated landed housing areas'."
+   ]
+  ],
+  [
+   "URA · Rebuilding as a detached house and the remaining neighbouring plot",
+   "URA · Rebuilding as a semi-detached house",
+   "URA · Neighbouring house keeps its approved form"
+  ]
+ ],
+ "0.1@teach-landed-envelope": [
+  "Building envelope, attics and GCB coverage",
+  "First check the designated number of storeys for the plot, then the buildable envelope and footprint; both controls must be met.",
+  [
+   [
+    "Where height is measured from",
+    "Measure from the applicable Minimum Platform Level (MPL) under URA's height guidelines. A designated two-storey zone is 12 m overall and a designated three-storey zone is 15.5 m overall."
+   ],
+   [
+    "Attics and roof profile",
+    "An attic must be counted in the applicable envelope; check front and rear setbacks, the 45-degree profile or the plot requirements. An attic is not extra height on top of 12 m or 15.5 m."
+   ],
+   [
+    "Two GCB coverage limits",
+    "Check the 45% overall and the 35% sub-control separately against the net site area. At 1,400 sqm these are 630 sqm and 490 sqm, each worked out under its own definition."
+   ],
+   [
+    "Example",
+    "An existing two-storey house does not prove the plot lies in a designated two-storey zone; look up URA SPACE, then decide the limit after rebuilding."
+   ],
+   [
+    "Using the 45-degree envelope line",
+    "The number of storeys is still controlled by the designated landed area. In the illustration the top-floor area is pulled in by 45-degree lines from the applicable front and rear elevations, with a common top height band of 3.5 m. When judging 12 m or 15.5 m, count the attic together with the applicable top envelope; do not add another 3.5 m."
+   ]
+  ],
+  []
+ ],
+ "0.1@teach-landed-works": [
+  "A&A, reconstruction and full rebuilding",
+  "Ask how much is kept and what is added, and check storeys, external walls, structural members and floor area separately.",
+  [
+   [
+    "How to see A&A",
+    "For a landed house, check A&A item by item: new GFA usually must not exceed 50% of the approved GFA, and there are proportion requirements for replacing external walls and for replacing or adding structural members. Smaller floor or member changes cannot offset an added storey. Specific attic items need their own conditions."
+   ],
+   [
+    "How to see reconstruction",
+    "Keeping part of the old house can still be classed as reconstruction because of an added storey, a change of house form or going beyond the applicable range."
+   ],
+   [
+    "How to tell demolition and rebuilding",
+    "If the work is to demolish the old house and build anew on the site, check it against the relevant new-build or rebuilding requirements; do not classify by the renovation budget."
+   ],
+   [
+    "Example",
+    "Replacing only some beams and slabs without adding a storey depends on whether the other works together still meet A&A. Adding a storey is first judged as reconstruction and cannot be put back under A&A by a lower beam-replacement ratio."
+   ]
+  ],
+  [
+   "URA · A&A, added storeys and reconstruction"
+  ]
+ ],
+ "0.1@teach-strata-landed": [
+  "Strata landed: house form, title and common property",
+  "'Landed' describes the house form and 'strata' describes the ownership arrangement. Separate the two, then check the project approval.",
+  [
+   [
+    "Which house types",
+    "There can be strata bungalows, strata semi-detached and strata terrace, or a mix. The project must meet the applicable location and approval conditions."
+   ],
+   [
+    "Whole site, individual units and common property",
+    "One site can contain both private strata units and shared parts. Each household holds its strata lot, for example one strata terrace; a pool or access road the residents share can be common property. The exact boundaries and shares follow the strata plan and title documents."
+   ],
+   [
+    "The legal questions",
+    "The RPA concerns whether a buyer may buy, the Land Titles (Strata) Act concerns strata title, and the Building (Strata Management) Act concerns common property and management."
+   ],
+   [
+    "Example · two houses sharing a wall",
+    "An ordinary terrace house can hold its own land title; a strata terrace that looks the same can share the project site and facilities. Check the title and approval category; do not decide ownership by appearance."
+   ],
+   [
+    "Example · houses and a pool in one project",
+    "An approved project with three connected strata terraces, two connected strata semi-detached houses and a shared pool can contain all three elements. The first two are house forms; the pool is a shared facility. 'What does the whole project include' and 'which part is common property' give different answers."
+   ]
+  ],
+  []
+ ],
+ "0.0@teach-serviced-apartments": [
+  "Serviced apartments: definition, location and exclusions",
+  "In siting, check both whether residential use can be approved and the location controls; operating requirements and whether planning allows it are two separate things.",
+  [
+   [
+    "Identify the project first",
+    "A general serviced apartment (SA) is an accommodation unit with services, usually let for at least 7 days and managed as a whole, and cannot be sold by strata. SA2 is a longer-stay type, with a minimum of 3 months; read its specific guidelines."
+   ],
+   [
+    "Which locations can be considered",
+    "Sites at the edge of residential areas fronting applicable major roads, or mixed-use sites suitable for residential use such as commercial centres, some business parks and sites next to medical hubs, can be considered."
+   ],
+   [
+    "Which locations are excluded",
+    "Designated landed housing areas do not allow them. Also check adverse effects on the surroundings and whether the project meets the planning conditions."
+   ],
+   [
+    "Example",
+    "A site near a business park and an old bungalow in a designated landed area are equally convenient for visitors, but the latter is excluded first by the area's house-type controls; the former still needs the land and approval checked."
+   ]
+  ],
+  []
+ ],
+ "0.2@teach-foreign-identity": [
+  "Foreigners buying homes: decide the buyer's status first",
+  "'Foreign person' in the Residential Property Act is a statutory category. Decide the buyer's status first, then whether the property is restricted.",
+  [
+   [
+    "Individuals",
+    "A Singapore citizen is not a foreign person; a PR is a permanent resident but is still caught by the rules on foreigners buying restricted residential property."
+   ],
+   [
+    "Companies and organisations",
+    "Check whether it qualifies as a Singapore company, LLP or society as the Act defines. Local registration, a director's position or the citizen shareholding alone cannot decide."
+   ],
+   [
+    "General approval for restricted homes",
+    "SLA assesses case by case, usually looking at a PR of at least five years and outstanding economic contribution to Singapore, as well as the property's location and plot size. Meeting the reference conditions does not guarantee approval."
+   ],
+   [
+    "Example",
+    "A PR buying an ordinary condominium unit and buying an ordinary terrace house has the same buyer status; the two may differ on whether an application is needed because the property types differ."
+   ],
+   [
+    "Application details and thresholds",
+    "Identity, address and plot area are all general approval information; land tenure is not the same item in this group of general screening conditions, but a real application must still give the title information SLA's form asks for. An ordinary application uses a PR of at least five years and outstanding economic contribution as the reference, decided case by case."
+   ]
+  ],
+  []
+ ],
+ "0.2@teach-foreign-property": [
+  "What foreign buyers can buy and which properties need approval",
+  "First check the property's actual approved use, then whether it is an ordinary unit, a landed title or a strata landed unit within an approved condominium project.",
+  [
+   [
+    "Generally no RPA approval",
+    "An ordinary condominium or flat unit, a shophouse in commercial use, commercial and industrial properties, a qualifying licensed hotel, and strata landed within an approved condominium development. For EC, HDB flats and HDB shophouses, check HDB's eligibility separately."
+   ],
+   [
+    "Generally an LDAU application",
+    "Vacant residential land, ordinary terrace houses, Semi-Ds, detached houses and GCBs, non-commercial shophouses, landed houses in Sentosa Cove, and strata landed not inside an approved condo project, such as a general townhouse or cluster house."
+   ],
+   [
+    "Other restricted uses to check",
+    "SLA also lists club premises, places of worship, workers' dormitories and serviced apartments. For mixed commercial and residential property, check the specific approved use and the RPA classification; do not decide from the word 'commercial' alone."
+   ],
+   [
+    "Two exceptions that are easy to mix up",
+    "A strata title does not by itself exempt approval; the key is that the project is approved as a condominium development. SLA also lists a landed-residential leasehold interest of not more than seven years as an exception, counting any renewal term; this differs from buying the property's title."
+   ],
+   [
+    "Three examples · making the call",
+    "One flat unit in an ordinary walk-up usually needs no RPA approval; a shophouse on the same street approved for residential use needs approval; a strata terrace truly inside an approved condominium development can use the exception. If it belongs to a standalone cluster project, approval is usually still needed. A shared pool or the project's name cannot replace the project approval."
+   ],
+   [
+    "Compare which interest is being sold",
+    "Selling a residential unit in an approved flats project and selling a plot of residential land for a planned apartment block are different transactions. The former is generally an exempt flat unit; the latter is restricted residential land. HDB and EC must also be checked separately for buyer eligibility and the applicable stage."
+   ]
+  ],
+  []
+ ],
+ "0.2@teach-foreign-timelines": [
+  "From application to resale: LDAU, mainland and Sentosa Cove",
+  "Read approval eligibility, owner-occupation, the no-disposal period and the deadline for selling the old home separately.",
+  [
+   [
+    "Approval first",
+    "A foreigner buying ordinary restricted residential property, or landed residential property in Sentosa Cove, must first obtain LDAU approval. Sentosa Cove has its own review arrangements; its published terms do not list the same PR condition as general mainland applications."
+   ],
+   [
+    "Common owner-occupation condition",
+    "After approval the property is for the owner and family to live in, and generally may not be let out in whole or in part. Owner-occupation is a continuing condition about use and is a separate question from whether you can sell."
+   ],
+   [
+    "Five years no disposal on the mainland",
+    "For a completed property this generally runs from legal completion; for a property under construction look at the earlier of TOP or CSC and the case's approval letter. Under the Sentosa Cove-specific conditions SLA lists owner-occupation but not the same five-year restriction."
+   ],
+   [
+    "Replacing the old home",
+    "A holder of restricted property can apply to replace it. The old property usually must be disposed of as the approval requires; for Sentosa Cove, for example, it must be no later than the legal completion date of the new property. The general mainland rules further distinguish completed, under-construction and vacant-possession-returned situations."
+   ],
+   [
+    "Example",
+    "When comparing two approval letters, look for owner-occupation and non-disposal separately. Finding the first does not mean the other must also carry a five-year wording."
+   ],
+   [
+    "Buying land, then building",
+    "General approval to buy land and build carries its own construction deadline; SLA's example is completion within three years of the decision letter. When the sale restriction starts depends on the approval conditions and TOP or CSC. The tender date, the land completion date and the completion date of the home are three different things."
+   ]
+  ],
+  []
+ ],
+ "0.2@teach-foreign-inheritance": [
+  "Foreign beneficiaries inheriting restricted homes",
+  "A will or succession entitlement decides who the beneficiary is; the RPA then decides whether that foreign beneficiary may keep the restricted property.",
+  [
+   [
+    "A will still needs checking against the purchase restrictions",
+    "Being able to take under a will does not automatically lift the approval requirement for restricted homes. A foreign beneficiary who wants to keep the property should follow SLA's procedure for estate beneficiaries."
+   ],
+   [
+    "If not approved",
+    "The estate representative must dispose of the interest as the law requires; SLA states that this should generally be within five years of the deceased's death. Where there is a legal process in the case, read the applicable provision."
+   ],
+   [
+    "Example · two different starting points",
+    "The deadline for disposing of an estate's property runs from the date of death, which differs from an ordinary foreign buyer's five-year no-disposal period after acquiring a home, which depends on completion or TOP or CSC."
+   ]
+  ],
+  []
+ ],
+ "0.2@teach-developer-qc": [
+  "Foreign developers: QC and exemption applications",
+  "The QC concerns developers acquiring and developing residential land. An individual's approval to buy a landed home is a separate matter.",
+  [
+   [
+    "Who can apply",
+    "A qualifying listed developer with a substantial connection to Singapore can apply for QC exemption. SLA looks at place of incorporation, main place of listing, management, shareholding and local track record."
+   ],
+   [
+    "Wholly owned structures",
+    "Wholly owned subsidiaries of an exempted entity, or joint ventures it wholly owns, may also apply. Each assessment follows the specific shareholding structure and eligibility."
+   ],
+   [
+    "Example",
+    "After the parent is approved, if a different legal entity acquires the residential development site, first check whether that entity meets the conditions for its own application; the parent's approval does not automatically replace its application."
+   ]
+  ],
+  []
+ ],
+ "0.2@teach-condo-flat": [
+  "Planning difference between ordinary flats and a condominium",
+  "Put them in one comparison table, but remember site conditions, title and foreign purchase are three different questions.",
+  [
+   [
+    "Flats",
+    "An ordinary flats project generally has a minimum site area of 1,000 sqm; special cases can be checked against URA's exemption conditions."
+   ],
+   [
+    "Condominium",
+    "A condominium project usually has a minimum site area of 4,000 sqm and often expects fuller shared facilities or space; having a swimming pool is not the basis of classification."
+   ],
+   [
+    "When buying one unit",
+    "The site area needed for a development and whether a foreigner may buy an ordinary flat or condo unit are not the same judgement. A foreign purchase depends on SLA's property category."
+   ],
+   [
+    "Example",
+    "1,200 sqm may meet the general area threshold for ordinary flats, but planning a pool does not by itself bring it to the site requirement of a condominium."
+   ]
+  ],
+  []
+ ],
+ "0.0@teach-state-property": [
+  "SLA-leased State property: how use and minor works get authorised",
+  "To decide whether special authorisation applies, check the tenancy, the property's conservation status and the permitted uses or works.",
+  [
+   [
+    "Check the scope first",
+    "URA says to look at the authorisation conditions for State property leased by SLA. An older notice gives conditional authorisation for specified properties, listed uses and minor A&A; only if these are met is a separate application to URA unnecessary."
+   ],
+   [
+    "When a separate application is needed",
+    "Conserved buildings, monuments and sites designated with special planning controls must be checked for exceptions. Being State property is not enough; confirm against the current location guidelines, the lease terms and the proposed use."
+   ],
+   [
+    "Landlord and technical approvals are still needed",
+    "SLA's consent is permission as landlord. Fire, building or other authorities' approvals still apply and cannot be replaced by the landlord's consent."
+   ],
+   [
+    "Example",
+    "If you lease an old SLA State building to turn it into a food outlet, first check the approved scope, then whether it is a conserved building or under special control. If a special authorisation does not cover it, ask URA for the formal application route."
+   ]
+  ],
+  [
+   "URA · Old notice on State property authorisation and its exceptions"
+  ]
+ ],
+ "0.2@teach-rpa-historical": [
+  "Past acquisitions and later changes of status: dates and interests first",
+  "Historical holdings, a new purchase now, and keeping property after losing status each follow their own conditions.",
+  [
+   [
+    "11 September 1973 is a historical date",
+    "The RPA uses this date as the relevant starting point. If an old question gives a home bought before it, the test is the time of acquisition and the existing interest; you cannot work backwards from today's PR years to say that past deal needed approval. A transfer or new purchase is judged separately."
+   ],
+   [
+    "Overseas property, inheritance and family changes",
+    "Buying overseas is not buying restricted residential property in Singapore; local inheritance still follows the rules on foreign beneficiaries. That a family member already holds restricted property does not show you can add or keep one; check the approval terms and the actual interest."
+   ],
+   [
+    "Losing citizen or PR status",
+    "Where section 3A of the RPA applies, a former citizen or PR who qualifies generally must sell to a citizen or approved buyer within two years of losing status, unless an extension is granted before the deadline. Becoming a citizen and giving up PR is not the same situation."
+   ],
+   [
+    "Example",
+    "A foreigner who originally owned property overseas and a landed-home owner who triggers section 3A by giving up PR may both own property, but each must be judged from their own Singapore residential interests and the triggering event."
+   ]
+  ],
+  [
+   "Singapore Statutes Online · RPA section 3A"
+  ]
+ ]
+};
+
+function cPair(zh,en){return en&&en!==zh?pair(en,zh):zh}
+function conceptChecks(checks,echecks){
+  return checks&&h("ul",{class:"concept-checks"},checks.map(([label,explanation],i)=>{
+    const e=echecks&&echecks[i];
+    return h("li",null,h("b",null,e?cPair(label,e[0]):label),h("p",null,e?cPair(explanation,e[1]):explanation));}));
+}
+function conceptBody(key,[title,body,source,checks,related],tag,attrs){
+  const en=LESSON_CONCEPTS_EN[key];
+  const ec=en&&en[2]&&en[2].length===(checks||[]).length?en[2]:null;
+  const er=en&&en[3]&&related&&en[3].length===related.length?en[3]:null;
+  return h(tag,attrs,h("summary",null,cPair(title,en&&en[0])),h("p",null,cPair(body,en&&en[1])),conceptChecks(checks,ec),
+    source&&h("a",{href:source,target:"_blank",rel:"noopener"},en?cPair("查阅依据","Source"):"查阅依据"),
+    related&&h("ul",null,related.map(([label,url],i)=>h("li",null,h("a",{href:url,target:"_blank",rel:"noopener"},er?cPair(label,er[i]):label)))));
 }
 
 function lessonConcepts(unit,focusedKey){
   const l1Keys=new Set([...L1_OWN_NOTE_UNITS,...[...JKL_LESSON_ONE_IDS].map(id=>JKL_NOTE_UNITS[id])]);
   const entries=Object.entries(LESSON_CONCEPTS).filter(([key])=>key.startsWith(unit+"@"));
-  const card=([key,[title,body,source,checks,related]])=>h("details",{
+  const card=([key,c])=>conceptBody(key,c,"details",{
     class:"card"+(key===focusedKey?" reference-group":""),
     open:key===focusedKey
-  },h("summary",null,title),h("p",null,body),conceptChecks(checks),
-  source&&h("a",{href:source,target:"_blank",rel:"noopener"},"查阅依据"),
-  related&&h("ul",null,related.map(([label,url])=>h("li",null,h("a",{href:url,target:"_blank",rel:"noopener"},label)))));
+  });
   if(focusedKey)return entries.filter(([key])=>key===focusedKey).map(card);
   const lessonOne=entries.filter(([key])=>l1Keys.has(key));
   return [entries.filter(([key])=>!l1Keys.has(key)).map(card),
@@ -6100,21 +7739,28 @@ function extraVisuals(key){
     h("p",{class:"mute"},caption)));
 }
 const LESSON_NOTES={"0.0:3":["GPR 与覆盖率怎么一起读",["若适用分母为 1,000 m²，GPR 2.8 对应 2,800 m² 的计入 GFA。退界、限高与地块形状仍会影响实际可实现的面积。","先找准分母。覆盖率按相应控制的净地块面积算，GPR 则按 GFA 手册的适用地块面积算。图里为便于比较，假设两者的分母相同。"],[["URA GFA 手册","https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/gross-floor-area/"]]],"0.1:0":["有地住宅常见易错点",["独立洋房无共墙。普通半独立住宅与邻屋共享侧墙；背靠背型共享后墙。Type I 角头排屋和普通 Semi-D 都可能是 200 m²、宽 8 m，要再看它属于一对房还是一列排屋。","GCB 的三组数字分别是最小面积 1,400 m²、宽 18.5 m、深 30 m。地块尺寸和指定区域的高度控制分开判断。"],[["URA 有地住宅规划控制","https://www.ura.gov.sg/guidelines/property-and-business-owners/property/renovating-private-residential-property/land-titled-residential/prevailing-planning-controls/"]]],"0.1:1":["分层有地住宅的公共空间与退界",["净地块若为 2,000 m²，最低 COS 是 900 m²，其中至少 500 m² 须为地面公共绿化。符合条件的露天泳池可计作 COS。","每个分层有地住宅单位须有至少 50 m² 的建筑接地面积。若 3 层单位与 GCBA 地块共边界，该边界退距为 25 m，包含 2 m 周边绿化带。"],[["URA 公共开放空间","https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/strata-landed-housing/site-coverage/"],["URA 分层住宅退界","https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/strata-landed-housing/setbacks/"],["URA 分层住宅体量","https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/strata-landed-housing/ec/"]]],"0.1:2":["覆盖率双上限与高度基准",["自 2025-03-01 起适用的 GCB 例题：净地块 1,400 m²，整体覆盖率 45% 上限为 630 m²，分项 35% 上限为 490 m²。两项分别核算。普通独立洋房的相应上限为 50% 和 40%。","退界从相关地界或道路预留线量到适用的建筑控制线。Type II 排屋的前退距，建筑墙为 2 m、屋檐为 1 m。高度先查地块所在区域的指定层数，再由适用 MPL 量至建筑顶点。"],[["URA 覆盖率修订通告","https://www.ura.gov.sg/guidelines/circulars/dc24-05/"],["URA 排屋退界","https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/terrace/setbacks-from-boundaries/"],["URA 建筑体量说明","https://www.ura.gov.sg/guidelines/best-practices/clarifications-landed-housing-guidelines/"]]],"9.1":["Hastor Paper 2 Lesson 11 · COPEA",["KEO 负责公司业务的整体管理和监督经纪，并应在合理时间让 CEA 和经纪联系得到。公司要有书面流程，覆盖广告刊登前审查、交易文件保留、投诉接收与调查。","题目问投诉时分清责任主体。COPEA 要求持照公司建立投诉流程；对涉及违反守则的投诉，调查通常须在收到后两周内完成，CEA 可允许延长。"],[["Estate Agents Act 第 38 条","https://sso.agc.gov.sg/Act/EAA2010"],["Estate Agency Work Regulations 第二附表","https://sso.agc.gov.sg/SL/EAA2010-S644-2010?WholeDoc=1"]]],"0.2:3":["本岛与 Sentosa Cove 的自住条件",["两类有地住宅都须经 LDAU 批准。获准后只可供业主与家人自住，不能出租。","一般外籍购买审批另有五年不得处置条件。SLA 的 Sentosa Cove 专门审批说明列出自住条件，未列出相同的五年限制。做 E30 时，把自住和五年不得处置分开判断。"],[["SLA · 外籍购置及 Sentosa Cove 审批问答","https://app.sla.gov.sg/ldau1/Application/FAQs.aspx?ID=c6nEfGCq/R4ULau%2BxteKmg%3D%3D"]]]};
+const LESSON_NOTES_EN={
+"0.0:3":["How to read GPR and site coverage together",["If the applicable denominator is 1,000 sqm, a GPR of 2.8 means 2,800 sqm of countable GFA. Setbacks, height limits and plot shape can still affect the area that can actually be built.","Find the right denominator first. Site coverage uses the net site area for the relevant control, while GPR uses the plot area applicable under the GFA Handbook. The diagram assumes the same denominator for both to make comparison easy."],["URA GFA Handbook"]],
+"0.1:0":["Common mistakes with landed housing",["A detached house has no party wall. An ordinary semi-detached house shares a side wall with its neighbour; back-to-back types share the rear wall. A Type I corner terrace and an ordinary Semi-D can both be 200 sqm and 8 m wide, so check whether it belongs to a pair or a row of terraces.","The three GCB figures are a minimum area of 1,400 sqm, a width of 18.5 m and a depth of 30 m. Plot dimensions and the height control of the designated area are judged separately."],["URA planning controls for landed housing"]],
+"0.1:1":["Common space and setbacks for strata landed housing",["For a net site area of 2,000 sqm, the minimum COS is 900 sqm, of which at least 500 sqm must be communal greenery at ground level. A qualifying open-air swimming pool can count towards COS.","Each strata landed unit needs at least 50 sqm of building footprint at ground level. If a 3-storey unit shares a boundary with a GCBA plot, the setback on that boundary is 25 m, including a 2 m peripheral green buffer."],["URA communal open space","URA setbacks for strata housing","URA building bulk for strata housing"]],
+"0.1:2":["Two coverage caps and the height baseline",["GCB example applying from 1 March 2025: for a net site area of 1,400 sqm, the 45% overall coverage cap is 630 sqm and the 35% sub-cap is 490 sqm. Work out the two separately. The corresponding caps for an ordinary detached house are 50% and 40%.","Setbacks are measured from the relevant boundary or road reserve line to the applicable building control line. For a Type II terrace the front setback is 2 m for the building wall and 1 m for the eaves. For height, first check the designated number of storeys for the area, then measure from the applicable MPL to the highest point of the building."],["URA circular on coverage revisions","URA terrace setbacks","URA clarifications on building bulk"]],
+"9.1":["Hastor Paper 2 Lesson 11 · COPEA",["The KEO is responsible for the overall management of the company's business and for supervising its agents, and should be reachable by CEA and the agents within a reasonable time. The company needs written procedures covering pre-publication review of advertisements, keeping transaction documents, and receiving and investigating complaints.","For complaints, questions ask you to separate who is responsible. COPEA requires a licensed company to set up a complaints procedure; for complaints involving breaches of the code, the investigation should generally be completed within two weeks of receipt, and CEA may allow an extension."],["Estate Agents Act section 38","Estate Agency Work Regulations, Second Schedule"]],
+"0.2:3":["Owner-occupation conditions: mainland and Sentosa Cove",["Both kinds of landed home need LDAU approval. Once approved, the property may only be lived in by the owner and family and may not be let out.","General approvals for foreign buyers carry a separate five-year no-disposal condition. SLA's Sentosa Cove-specific approval notes list owner-occupation but not the same five-year restriction. For E30, judge owner-occupation and the five-year no-disposal condition separately."],["SLA · FAQs on foreign purchase and Sentosa Cove approval"]]
+};
 function lessonNotes(key){
   const note=LESSON_NOTES[key];
   if(!note)return null;
   const [title,paragraphs,links]=note;
-  return h("details",{class:"card"},h("summary",null,title),
-    paragraphs.map(text=>h("p",null,text)),
-    h("ul",null,links.map(([label,url])=>h("li",null,h("a",{href:url,target:"_blank",rel:"noopener"},label)))));
+  const e=LESSON_NOTES_EN[key];
+  const ok=e&&e[1].length===paragraphs.length&&e[2].length===links.length;
+  return h("details",{class:"card"},h("summary",null,ok?cPair(title,e[0]):title),
+    paragraphs.map((text,i)=>h("p",null,ok?cPair(text,e[1][i]):text)),
+    h("ul",null,links.map(([label,url],i)=>h("li",null,h("a",{href:url,target:"_blank",rel:"noopener"},ok?cPair(label,e[2][i]):label)))));
 }
 const TOPICS_ALL={"0.0":[["先认房产和机构","Property types and agencies",[0,1],["Ministries and the other agencies","SLA Ideas Tender Scheme"],["0.0@state-tender","0.0@remnant","0.0@teach-state-property"]],["规划蓝图","Planning layers",[2],["Plans: numbers and layers","SDCP layers: remember CUP CLUB"],["0.0@master-plan","0.0@teach-planning-map"]],["分区 zoning","Zoning",[],["Zoning ① B1 vs B2","Zoning ② Industrial 60:40 details","Zoning ③ Business Park","Zoning ④ Reading the White labels","Zoning ⑤ Mixed residential, commercial, hotel","Zoning ⑥ Civic & Community Institution"],[]],["能盖多大：楼面面积","How big: floor area",[3],["Floor area and LBC details"],["0.0@wall-centre","0.0@teach-plot-ratio"]],["用途与改用途","Uses and change of use",[4],["18 Use Classes ① Selling, eating, office","18 Use Classes ② Leisure and sport","18 Use Classes ③ Industry and storage","18 Use Classes ④ Care, community, school","Change of use: permission or not?","Change of use: how to apply"],["0.0@planning-act","0.0@teach-development-use","0.0@teach-serviced-apartments"]],["钱：LBC 与续地契","LBC and lease renewal",[5],["LBC: two methods and the 70%","State lease renewal and land premium"],["0.0@charge-consent","0.0@state-renewal","0.0@lbc-exam","0.0@teach-lbc-check"]],["保留建筑与保留区","Conservation",[],["Conservation principle and types","Conservation areas: 12 names, 3 groups (4-3-5)"],["0.0@conservation","0.0@teach-land-conservation"]]],"0.1":[["有地住宅：类型与地块","Types and plot sizes",[0],["Minimum plot size and width"],["0.1@landed-plot","0.1@teach-lot-sizes","0.1@teach-landed-control"]],["分层有地住宅","Strata landed",[1],["Strata landed: three forms and mixed","Strata landed"],["0.1@strata-homes","0.1@teach-strata-landed"]],["能怎么盖：覆盖率、高度、重建","What you may build",[2,3],["Site coverage and setbacks","Height, storeys, works"],["0.1@coverage-envelope","0.1@teach-landed-envelope","0.1@reconstruction","0.1@teach-landed-works","0.1@teach-party-wall"]]],"0.2":[["公寓与单位楼","Condos and flats",[0],["Flats vs condominiums: site rules","Unit numbers and mix (private non-landed)","Inside the unit: loft, PES, roof, common property","Redevelopment incentives"],["0.2@teach-condo-flat"]],["出租最短期与人数","Letting limits",[],["How short can you rent?"],[]],["在家办公和小生意","Working from home",[1],["Working from home: two schemes","Home Office: allowed or not"],[]],["外国人能买什么","Foreign ownership",[2],["Foreigners: RESTRICTED (needs approval)","Foreigners: NOT restricted","Foreigners: more conditions","Approval conditions","Foreigners: approval timelines"],["0.2@foreign-person","0.2@teach-foreign-identity","0.2@restricted-property","0.2@teach-foreign-property","0.2@sentosa","0.2@teach-foreign-timelines","0.2@inherited-restriction","0.2@teach-foreign-inheritance","0.2@teach-rpa-historical"]],["外国发展商 QC","Qualifying Certificate",[3],["Qualifying Certificate (foreign developers)"],["0.2@qc","0.2@teach-developer-qc"]]],"4.0":[["信托","Trusts",[],["Trust: parties and creation","Implied trusts and limits","REITs"],[]],["赠与与追回","Gifts and clawback",[],["Gifts","Bankruptcy claw-back"],["4.0@bankruptcy-hdb"]]],"4.1":[["有遗嘱","With a will",[],["Valid will","How many executors?","Administering the estate"],[]],["没有遗嘱与穆斯林继承","No will / Muslim estates",[],["Who gets it without a will (non-Muslim)","Muslim estates"],[]]],"6.2":[["欠租或违约","Default",[],["Writ of distress","Forfeiture"],["6.2@repair-remedies"]],["结束与换人","Ending and changing parties",[],["Ways a tenancy ends","Change of landlord or tenant"],["6.2@ending"]],["争议","Disputes",[],["Disputes"],[]]],"8.0":[["市场怎么运作","How the market works",[],["Demand, supply, players","Cycle"],[]],["房产、价值与买家","Property, value, buyers",[],["Property as an asset","Value and price","Why people buy"],[]]],"9.1":[["个人注册","The salesperson",[],["Salesperson registration","Fit and proper","CPD (from 2026)"],["9.1@review-j6","9.1@review-j3","9.1@review-j24"]],["公司与 KEO","The agency",[],["Estate agent licence","Key Executive Officer"],["9.1@keo","9.1@review-j2","9.1@review-j12","9.1@review-j13","9.1@review-j23"]]],"10.1":[["上架前","Before marketing",[],["Check before you market"],[]],["服务过程中","While serving the client",[],["Care and diligence","Signing and agreements","Offers, experts, secrets","Client care in practice"],["10.1@service-duties","10.1@rental-roles","10.1@client-care","10.1@review-j8"]]],"13.0":[["广告内容","What an ad says",[],["Every advertisement","Content don'ts","Take it down"],["13.0@pressure","13.0@review-j27","13.0@review-j28"]],["传单、看房与户外","Flyers, viewings, outdoor",[],["Flyers, viewings, keys","Outdoor signs"],[]]],"13.2":[["消费者保护","Consumer protection",[],["Unfair practices","Small Claims Tribunals"],[]],["分层管理与 MCST","Strata management",[],["Building (Strata Management) Act","MCST ① Six resolution types","MCST ② Which matter needs which","MCST ④ General meeting rules","MCST ③ Renovating your unit"],[]],["其他法令","Other laws",[],["Residential Property Act","Other Acts"],[]]],"16.0":[["发展商要什么牌照","Developer licensing",[],["Developer licence","Qualifying Certificate"],["16.0@developer-licence"]],["住宅：认购到交房","Buying uncompleted homes",[],["Booking to keys","Breach, defects, sub-sale","Strata area (from 1 Jun 2023)"],[]],["商业未建项目","Commercial projects",[],["Commercial under construction"],[]]],"16.1":[["签约前查清","Before signing",[],["Checks before sale","Requisitions","Defects and misrepresentation"],[]],["合约成立","Forming the contract",[],["Form and formation","Law Society Conditions of Sale 2020"],[]],["成交与毁约","Completion",[],["Completion and repudiation"],[]]],"16.2":[["基本与门槛","Basics and thresholds",[],["En bloc basics","Consent and committee","2026 amendments (passed, check commencement)"],[]],["流程","Process",[],["Collective sale timeline","What counts as a failed attempt"],[]],["批准与拒批","Approval and refusal",[],["Mediation, approval, loss","Refusal and financial loss"],[]],["征地","Land acquisition",[],[],["16.2@acquisition"]]],"17.0":[["谁能买","Eligibility",[],["HDB Act basics","Private owners","PR households"],[]],["买了要住多久","Minimum occupation",[],["MOP"],[]],["EC 与特别房型","EC and special flats",[],["New EC changes (tenders from 8 May 2026)","Special flat types","Community Care Apartment: services","Public Scheme and White Flats"],[]]],"19.1":[["买入时","Buying",[],["Stamp duty basics","BSD","ABSD rates","ABSD relief"],[]],["卖出时","Selling",[],["SSD and share duty"],[]],["租约与抵押","Leases and mortgages",[],["Lease and mortgage duty","Fixed vs ad valorem duty"],[]]],"1.0":[["土地与地段","Land and lots",[],["What counts as land","Lot numbers"],["1.0@survey"]],["地契","Titles",[],["Titles"],["1.0@title-documents"]],["分摊值与管理费","Share value and levies",[],["Share value (residential approved after April 2005)"],["1.0@strata-levies"]]],"1.2":[["附着物","Fixtures",[],["Fixture or fitting: two tests","Tenant's items"],["1.2@fixtures"]]],"2.0":[["地权与土地范围","Land rights",[],["Interest, tenure, estate","State Lands Act","Present and future interests","Estate extras: fee simple, life estate, reversion"],["2.0@land-rights"]]],"2.2":[["Caveat","Caveats",[],["Who can lodge a caveat","Effect and removal"],["2.2@caveat-life"]]],"3.0":[["地役权：条件与产生","Easements: tests and creation",[],["Four conditions of an easement","How easements arise"],["3.0@easement-creation"]],["变更与终止","Release and ending",[],["How easements end"],["3.0@easement-release"]],["谁持有什么；土地侵入","Who holds what; trespass",[],["Who holds what in an easement"],["3.0@trespass"]]],"3.2":[["Torrens 基本原则","Torrens basics",[],["Deeds system vs title system"],["3.2@torrens-principles","3.2@registration","3.2@deeds"]],["读地契","Reading a title",[],[],["3.2@read-title"]],["哪些要注册","What is registered",[],["What is registered"],["3.2@registerable","3.2@lease-priority"]],["查册与适用范围","Searches and scope",[],[],["3.2@registry-search","3.2@sla-registration"]]],"5.2":[["有效性、结束与瑕疵","Validity, ending, defects",[],["Valid, void, voidable, unenforceable","How a contract ends","Legal words that show up in exams"],["5.2@disclosure-defects"]]],"6.0":[["租赁要素","Lease elements",[],["Essentials and kinds of tenancy","What a tenant has and lacks"],["6.0@lease-formation"]]],"6.1":[["默示义务、进入权与修缮","Implied duties, access, repair",[],["Implied covenants","Land Titles Act s93: landlord entry"],["6.1@access-quiet","6.1@repair","6.1@waste-fixtures"]],["明示条款","Express terms",[],["Express clauses"],["6.1@term-rent-clauses"]],["转让、转租与新房东","Transfers",[],[],["6.1@transfer-tenancy"]],["零售租赁守则","Retail code",[],["Code of Conduct for retail leases"],[]]],"7.0":[["代理怎么成立","Creating an agency",[],["How agency is created"],["7.0@creation","7.0@parties"]],["权限：表见、追认、未披露","Authority",[],[],["7.0@apparent","7.0@ratification","7.0@undisclosed","7.0@authority-warranty"]],["委托种类与成交原因","Types and effective cause",[],["Exclusive, sole, non-exclusive","Effective cause of sale"],[]],["代理终止","Termination",[],[],["7.0@termination"]]],"7.1":[["权限","Authority",[],["Authority"],[]],["义务与忠实","Duties",[],["Duties","Uberrimae fidei (utmost good faith)"],["7.1@fiduciary"]],["佣金","Commission",[],[],["7.1@commission"]],["终止","Ending",[],["How agency ends"],[]]],"7.2":[["疏忽的判断","Negligence",[],["Negligence tests"],["7.2@negligence-elements","7.2@duty"]],["事实与意见","Facts and opinions",[],[],["7.2@misstatement","7.2@market-advice"]],["抗辩与免责","Defences",[],["Defences and disclaimers"],["7.2@defences"]],["看房安全与替代责任","Premises and vicarious",[],["Trespass and standard of care"],["7.2@premises-liability","7.2@vicarious"]],["买者自慎与消费者法","Caveat emptor",[],["Caveat emptor and CPFTA"],[]]],"9.2":[["违法与罚则","Offences",[],["Offences and maximum penalties"],["9.2@review-j5","9.2@review-j7"]],["停牌、撤销、续期","Suspension and revocation",[],["Suspend, revoke, inspect"],["9.2@review-j18"]]],"10.0":[["五条法定规定","Five statutory rules",[],["Five statutory rules"],[]],["收费、双边代理","Fees and dual agency",[],["Fees and dual representation"],["10.0@dual-money","10.0@review-j1","10.0@review-j10","10.0@review-j26"]],["金钱处理","Handling money",[],["Handling money"],["10.0@review-j14","10.0@review-j15","10.0@review-j16"]],["经纪证","Agent card",[],["Estate agent card"],[]],["放贷与转介","Moneylenders",[],[],["10.0@moneylenders","10.0@review-j4"]]],"10.2":[["CEA 标准协议","Standard agreements",[],["Prescribed agreement forms"],["10.2@agreements","10.2@review-j11","10.2@review-j17"]],["不适用情况","Exceptions",[],["Forms not used for"],[]],["利益冲突","Conflicts",[],["Conflicts of interest"],["10.2@review-j19","10.2@review-j25"]]],"11.0":[["公司投诉处理","Complaints",[],["Agency complaint system"],[]],["谁管什么","Who handles what",[],["Who handles what"],[]],["纠纷解决","Dispute resolution",[],["Dispute Resolution Scheme"],["11.0@dispute-resolution","11.0@review-j20","11.0@review-j21","11.0@review-j22"]]],"11.1":[["两套处分","Two kinds of action",[],["Two disciplinary tracks"],["11.1@discipline","11.1@review-j9"]],["程序与上诉","Procedure and appeal",[],["Process and appeal"],[]]],"11.2":[["主要法律","Main laws",[],["The main laws"],[]],["客户尽职调查","CDD",[],["Customer due diligence"],["11.2@developer-cdd"]],["发现问题与可疑迹象","Red flags",[],["If something is wrong","Red flags"],[]]],"12.0":[["STP","STP",[],["Segment, target, position"],[]],["营销组合与营销工具","Marketing mix and tools",[],["Marketing mix"],["12.0@marketing-tools"]],["消费者行为","Consumer behaviour",[],["Buyer behaviour","Marketing basics and SWOT"],[]]],"15.2":[["B1、B2 与商业园","B1, B2, BP",[],["B1, B2 and Business Park"],[]],["JTC 规定与优先拒绝权","JTC rules",[],["JTC rules"],["15.2@first-refusal"]]],"18.0":[["私宅租赁规定","Private letting rules",[],["Private residential leasing"],["18.0@rent-limits"]],["租赁流程文件","Documents",[],["Leasing paperwork"],[]]],"18.1":[["租客查核与外籍工人住宿","Tenant checks and workers",[],["Tenant due diligence"],["18.1@worker-housing"]]],"20.0":[["HDB 贷款与抵押","HDB loans and security",[],["HDB loan: who qualifies","HDB loan: amount and term"],["20.0@hdb-security"]],["银行 LTV 与现金","Bank LTV",[],["Bank LTV and cash"],[]]]};
 function conceptCard(key,focused){
   const c=LESSON_CONCEPTS[key]; if(!c)return null;
-  const [title,body,source,checks,related]=c;
-  return h("details",{class:"concept"+(key===focused?" reference-group":""),open:key===focused},h("summary",null,title),h("p",null,body),conceptChecks(checks),
-    source&&h("a",{href:source,target:"_blank",rel:"noopener"},"查阅依据"),
-    related&&h("ul",null,related.map(([label,url])=>h("li",null,h("a",{href:url,target:"_blank",rel:"noopener"},label)))));
+  return conceptBody(key,c,"details",{class:"concept"+(key===focused?" reference-group":""),open:key===focused});
 }
 function originalBookView(key,topic,group,concept){
   const T=TOPICS_ALL[key], d=DETAIL[key]||[];
@@ -6129,11 +7775,96 @@ function originalBookView(key,topic,group,concept){
       ...extraVisuals(key+":"+i),
       lessonNotes(key+":"+i),
       deep.length>0&&h("div",{class:"layer"},h("h4",null,"读懂"),deep.flatMap(a=>deepBody(key,a))),
-      cons.length>0&&h("div",{class:"layer"},h("h4",null,"深入讲解"),cons.map(c=>conceptCard(c,concept))),
+      cons.length>0&&h("div",{class:"layer"},h("h4",null,pair("In-depth notes","深入讲解")),cons.map(c=>conceptCard(c,concept))),
       (titles.length>0||i===T.length-1)&&h("div",{class:"layer detail"},h("h4",null,"记细节"),titles.map(t=>d.find(g=>g.t[0]===t)).filter(Boolean).map(g=>groupView(g,g.t[0]===group)),
         i===T.length-1&&d.filter(g=>!T.some(t=>t[3].includes(g.t[0]))).map(g=>groupView(g))));}));
 }
 function bookView(key,topic,group,concept){return h("div",null,...extraVisuals(key),lessonNotes(key),originalBookView(key,topic,group,concept))}
+/* ---------- interactive practice for "看懂": small games instead of long reading ---------- */
+const IA={"0.1":[
+{id:"steps",type:"steps",title:["Reading a landed plot: five questions, in order","拿到一块有地住宅地，按这个顺序问"],done:["That is the whole routine.","顺序记住了：房型 → 区域 → 高度 → 覆盖率 → 工程。"],
+ steps:[["Which house type? Match area and width to the staircase.","是哪种房？用面积和宽度对上“楼梯”。"],
+ ["Is it in a designated landed housing area? If so: no GPR, controlled by storeys, no apartments.","在不在指定有地住宅区？在的话没有容积率，按层数控制，不能盖公寓。"],
+ ["How tall? Two storeys 12 m, three storeys 15.5 m overall.","多高？两层屋总高 12 m，三层屋总高 15.5 m。"],
+ ["Coverage and setbacks: only detached houses and GCBs have coverage caps; read setbacks as front / side / rear.","覆盖率与退缩：只有独立洋房和 GCB 限覆盖率；退缩按 前／侧／后 读。"],
+ ["What kind of works? Renovation, then A&A (structure ≤ 50%, floor area ≤ 50%, no extra storey), then reconstruction, then full rebuild.","什么工程？装修 → A&A（结构 ≤50%、增加楼面 ≤50%、不加层）→ 重建（部分保留）→ 全拆重建。"]]},
+{id:"ladder",type:"ladder",title:["Number staircase: minimum plot area","数字下楼梯：最小地块面积"],unit:"m²",
+ rows:[["Good Class Bungalow","优质洋房 GCB","1,400"],["Detached (bungalow)","独立洋房","400"],["Semi-D and Type I corner terrace","半独立、排屋一型角头","200"],["Type I intermediate terrace","排屋一型中间","150"],["Type II terrace","排屋二型","80"]],
+ chips:["200","80","1,400","150","400"],
+ after:["Staircase: 1400 → 400 → 200 → 150 → 80. A GCB also needs width 18.5 m and depth 30 m.","楼梯：1400 → 400 → 200 → 150 → 80。GCB 另要宽 18.5 m、深 30 m。"]},
+{id:"sort",type:"sort",title:["Sort it: coverage and setbacks","点选分类：覆盖率与退缩"],
+ cats:[["Detached bungalow","独立洋房"],["GCB","GCB"],["Neither","都不是"]],
+ items:[["Total coverage cap 45% (sub-cap 35%)","总覆盖率上限 45%（分项 35%）",1,["GCB: 45% overall, 35% sub-cap.","GCB 是 45%，分项 35%。"]],
+ ["Total coverage cap 50% (sub-cap 40%)","总覆盖率上限 50%（分项 40%）",0,["Detached bungalow: 50% overall, 40% sub-cap.","独立洋房是 50%，分项 40%。"]],
+ ["Setbacks front / side / rear 7.5 / 3 / 3 m","退缩 前／侧／后 7.5／3／3 m",1,["GCB has 3 m on the sides and rear.","GCB 的侧、后退缩是 3 m。"]],
+ ["Setbacks front / side / rear 7.5 / 2 / 2 m","退缩 前／侧／后 7.5／2／2 m",0,["Detached bungalow has 2 m on the sides and rear.","独立洋房的侧、后退缩是 2 m。"]],
+ ["Coverage cap for a terrace house","排屋的覆盖率上限",2,["Only detached houses and GCBs have a coverage cap.","只有独立洋房和 GCB 限覆盖率。"]]]},
+{id:"scn",type:"mc",title:["What would you tell the client?","情景小判断：你会怎么答客户？"],qs:[
+ {q:["A client wants to buy a 1,500 m² plot that is 18 m wide and says it is a GCB plot.","客户想买一块 1,500 m²、宽 18 m 的地，说是 GCB 地块。"],
+  o:[["Qualifies: 1,500 m² is above 1,400 m²","符合：1,500 m² 超过 1,400 m²",0],["Not enough: a GCB also needs width 18.5 m (and depth 30 m)","不够：GCB 还要宽 18.5 m（深 30 m）",1],["Qualifies if it is a corner plot","如果是角头地就符合",0]],
+  w:["Area, width and depth are separate tests, and all must be met.","面积、宽度、深度是分开的三关，要同时满足。"]},
+ {q:["The owner of a two-storey house wants to add one more storey and calls it an A&A.","两层屋业主想再加一层，还说这是加建改建（A&A）。"],
+  o:[["Still A&A if floor area grows by no more than 50%","只要增加楼面不超过 50%，仍是 A&A",0],["Not A&A: adding a storey makes it reconstruction (partial retention)","不是 A&A：加层就属于重建（部分保留）",1],["It must be a full demolition and rebuild","必须全拆重建",0]],
+  w:["A&A has three gates: structure ≤ 50%, floor area ≤ 50%, no extra storey.","A&A 有三关：结构 ≤50%、增加楼面 ≤50%、不加层。"]},
+ {q:["A plot sits in a designated landed housing area. The client asks for the GPR and whether apartments can be built.","地块在指定有地住宅区，客户问容积率是多少、能不能盖公寓。"],
+  o:[["GPR is 1.4 and apartments are allowed","容积率 1.4，可以盖公寓",0],["No GPR there; storeys control it, and apartments cannot be built","那里没有容积率，按层数控制，不能盖公寓",1],["No GPR, but low-rise apartments are fine","没有容积率，但低层公寓可以",0]],
+  w:["Designated landed housing areas have no GPR and are not for apartments.","指定有地住宅区没有容积率，也不是用来盖公寓的。"]},
+ {q:["Residents of a strata landed project share the access road and facilities. Who looks after the common parts?","分层有地住宅项目的住户共用车道和设施，公共部分谁管？"],
+  o:[["The MCST","管理委员会 MCST",1],["URA","URA",0],["Each owner, for the part in front of their house","每位业主管自家门前那一段",0]],
+  w:["Like a condominium, common property is run by the MCST.","产权像公寓，公共部分由 MCST 管。"]}]},
+{id:"num",type:"mc",title:["Number drill","数字小测"],qs:[
+ {q:["Overall height of a two-storey house","两层屋的总高"],o:[["10 m","10 m",0],["12 m","12 m",1],["15.5 m","15.5 m",0]],w:["Two storeys 12 m, three storeys 15.5 m.","两层 12 m，三层 15.5 m。"]},
+ {q:["Overall height of a three-storey house","三层屋的总高"],o:[["12 m","12 m",0],["15.5 m","15.5 m",1],["18 m","18 m",0]],w:["Two storeys 12 m, three storeys 15.5 m.","两层 12 m，三层 15.5 m。"]},
+ {q:["Total coverage cap of a detached bungalow","独立洋房的总覆盖率上限"],o:[["40%","40%",0],["45%","45%",0],["50%","50%",1]],w:["50% overall; 40% is its sub-cap.","总上限 50%；40% 是分项。"]},
+ {q:["Total coverage cap of a GCB","GCB 的总覆盖率上限"],o:[["35%","35%",0],["45%","45%",1],["50%","50%",0]],w:["45% overall; 35% is its sub-cap.","总上限 45%；35% 是分项。"]},
+ {q:["Minimum communal open space in strata landed housing (share of the site)","分层有地住宅最少公共空地（占地段）"],o:[["25%","25%",0],["45%","45%",1],["50%","50%",0]],w:["45% of the site; of that, greenery is at least 25% of the net site area.","地段的 45%；其中绿化至少占净地块面积 25%。"]},
+ {q:["Minimum number of units in one row of strata terraces","分层排屋一排至少几户"],o:[["2","2",0],["3","3",1],["4","4",0]],w:["A row of strata terraces has at least 3 units.","分层排屋一排至少 3 户。"]},
+ {q:["Front setback of 7.5 m applies to roads of category…","前退缩 7.5 m 适用于第几类道路"],o:[["1–2","第 1–2 类",0],["3–5","第 3–5 类",1],["all","所有道路",0]],w:["7.5 m front setback: category 3 to 5 roads.","前退缩 7.5 m 适用于第 3–5 类道路。"]}]}
+]};
+const L=(en,zh)=>h('span',null,...pair(en,zh));
+function iaBox(c,def,build){
+  c.ia=c.ia||{};const st=c.ia[def.id]=c.ia[def.id]||{};
+  const box=h("div",{class:"card ia"});
+  const draw=()=>box.replaceChildren(h("h4",null,...pair(def.title[0],def.title[1])),...[].concat(build(st,draw)).filter(Boolean));
+  draw();return box;
+}
+function iaRetry(st,draw,label){return h("button",{class:"btn",onclick:()=>{for(const k in st)delete st[k];draw()}},label||L("Play again","再玩一遍"))}
+function iaView(c,key){
+  return (IA[key]||[]).map(def=>iaBox(c,def,(st,draw)=>{
+    if(def.type==="steps"){
+      st.n=st.n||1;const last=st.n>=def.steps.length;
+      return [h("ol",{class:"ia-steps"},def.steps.slice(0,st.n).map(s=>h("li",null,...pair(s[0],s[1])))),
+        last?h("div",{class:"answer"},...pair(def.done[0],def.done[1])):h("button",{class:"btn pri",onclick:()=>{st.n++;draw()}},L("Next step →","下一步 →")),
+        last&&iaRetry(st,draw,L("Replay","重看一遍"))];
+    }
+    if(def.type==="ladder"){
+      st.n=st.n||0;st.used=st.used||[];st.miss=st.miss||0;const done=st.n>=def.rows.length;
+      return [h("div",{class:"ia-rows"},def.rows.map((r,i)=>h("div",{class:"ia-row"+(i===st.n?" now":"")+(i<st.n?" got":"")},
+          h("span",{class:"ia-lab"},...pair(r[0],r[1])),h("b",{class:"ia-val"},i<st.n?r[2]+" "+def.unit:"?")))),
+        !done&&h("div",{class:"chips"},def.chips.map((v,i)=>h("button",{class:"chip",disabled:st.used.includes(i)||null,onclick:()=>{
+          if(v===def.rows[st.n][2]){st.used.push(i);st.n++}else st.miss++;draw()}},v))),
+        !done&&st.miss>0&&h("p",{class:"mute"},L("Not quite, try another. Misses: "+st.miss,"还没对，再想想。已试错 "+st.miss+" 次。")),
+        done&&h("div",{class:"answer"},...pair(def.after[0],def.after[1])),
+        done&&h("p",{class:"mute"},st.miss?L("Misses: "+st.miss,"试错 "+st.miss+" 次"):L("All correct first time","一次全对")),done&&iaRetry(st,draw)];
+    }
+    if(def.type==="sort"){
+      st.i=st.i||0;st.right=st.right||0;
+      if(st.i>=def.items.length)return [h("div",{class:"answer"},"✓ "+st.right+" / "+def.items.length),iaRetry(st,draw)];
+      const it=def.items[st.i],done=st.pick!=null,ok=st.pick===it[2];
+      return [h("small",{class:"mute"},(st.i+1)+" / "+def.items.length),h("p",{class:"iaq"},...pair(it[0],it[1])),
+        h("div",{class:"chips"},def.cats.map((cat,k)=>h("button",{class:"chip"+(done&&k===it[2]?" right":done&&k===st.pick?" miss":""),disabled:done||null,onclick:()=>{st.pick=k;if(k===it[2])st.right++;draw()}},...both(cat[0],cat[1])))),
+        done&&h("div",{class:"fb "+(ok?"ok":"no"),role:"status"},h("b",null,ok?"✓":"✗"),h("p",null,...pair(it[3][0],it[3][1]))),
+        done&&h("button",{class:"btn pri",onclick:()=>{st.i++;st.pick=null;draw()}},st.i+1<def.items.length?L("Next","下一个"):L("See result","看结果"))];
+    }
+    st.i=st.i||0;st.right=st.right||0;
+    if(st.i>=def.qs.length)return [h("div",{class:"answer"},"✓ "+st.right+" / "+def.qs.length),iaRetry(st,draw)];
+    const q=def.qs[st.i],done=st.pick!=null,ok=done&&q.o[st.pick][2]===1;
+    return [h("small",{class:"mute"},(st.i+1)+" / "+def.qs.length),h("p",{class:"iaq"},...pair(q.q[0],q.q[1])),
+      h("div",{class:"opts"},q.o.map((o,k)=>h("button",{class:"opt"+(done&&o[2]?" right":done&&k===st.pick?" miss":""),disabled:done||null,onclick:()=>{st.pick=k;if(o[2])st.right++;draw()}},h("span",{class:"tx"},...both(o[0],o[1]))))),
+      done&&h("div",{class:"fb "+(ok?"ok":"no"),role:"status"},h("b",null,ok?"✓":"✗"),h("p",null,...pair(q.w[0],q.w[1]))),
+      done&&h("button",{class:"btn pri",onclick:()=>{st.i++;st.pick=null;draw()}},st.i+1<def.qs.length?L("Next","下一个"):L("See result","看结果"))];
+  }));
+}
 function caseView(key){
   const d=CASE[key]; if(!d)return null;
   const tags=[["Now","现状"],["Goal","想做"],["Catch","卡点"]];
@@ -6234,7 +7965,12 @@ function path(){
   if(c.step===0) body=[h("div",{class:"guess"},emoji(ICON[c.l]),h("h3",null,...pair(E.g[0],x.g[0])),h("p",{class:"mute"},"先在心里给个答案，猜错也没关系。"),
     c.shown.g?h("p",{class:"answer"},...pair(E.g[1],x.g[1])):h("button",{class:"btn pri",onclick:()=>{c.shown.g=1;render()}},"看答案")),
     c.shown.g&&h("button",{class:"btn pri act",onclick:next},"为什么？看讲解 →")];
-  else if(c.step===1) body=[...sharedUnitNotes(c.l,c.u),caseView(c.l+"."+c.u),h("button",{class:"btn pri act",onclick:next},"合上讲解，考考自己 →")];
+  else if(c.step===1){const ck=c.l+"."+c.u;
+    body=IA[ck]?[...x.p.map((text,i)=>h("div",{class:"point"},h("i",null,String(i+1)),h("p",null,...pair(E.p[i],text)))),
+      h("p",{class:"mute"},L("Play first; it sticks better than reading a page.","先动手玩几下，比读一页字更容易记住。")),...iaView(c,ck),
+      h("details",{class:"card"},h("summary",null,L("Full notes (for reference, no need to read it all)","完整讲解（查阅用，不用一次读完）")),bookView(ck)),caseView(ck),
+      h("button",{class:"btn pri act",onclick:next},"合上讲解，考考自己 →")]
+    :[...sharedUnitNotes(c.l,c.u),caseView(ck),h("button",{class:"btn pri act",onclick:next},"合上讲解，考考自己 →")];}
   else body=[h("p",{class:"mute"},"别往回翻。先说出答案，再点开核对。"),
     ...x.r.map(([q,a],i)=>h("div",{class:"recall"},h("b",null,...pair(E.r[i][0],q)),c.shown[i]?h("p",{class:"answer"},...pair(E.r[i][1],a)):h("button",{class:"btn",onclick:()=>{c.shown[i]=1;render()}},"核对"))),
     h("button",{class:"btn pri act",onclick:()=>{c.step=3;start(x.q.map(i=>qid(c.l,i)));view.quiz.unit=[c.l,c.u];go("quiz")}},"做小测（"+x.q.length+" 题）→")];
