@@ -175,6 +175,8 @@ details.lesson .bar{background:rgba(0,0,0,.25);height:9px}details.lesson .bar i{
 .ia-rows{display:grid;gap:8px;margin:8px 0}.ia-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border:2px dashed var(--line);border-radius:14px;padding:10px 14px}
 .ia-row.now{border-style:solid;border-color:var(--ink)}.ia-row.got{border-style:solid;border-color:var(--ok);background:var(--okbg)}.ia-val{white-space:nowrap;font-size:18px}
 .ia .btn .zh,.ia .btn .en,.ia .chip .zh,.ia .chip .en{color:inherit}
+.ia-card{border:2px solid var(--ink);border-radius:14px;padding:14px;margin:8px 0;font-weight:700;font-size:17px}
+.ia-step{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}.ia-step p{margin:6px 0 0}.ia-conc{font-weight:700}
 .ia-steps{padding-left:22px;margin:0 0 12px}.ia-steps li{margin-bottom:10px}
 
 .result{text-align:center;padding:28px 18px}
@@ -7782,23 +7784,25 @@ function originalBookView(key,topic,group,concept){
 function bookView(key,topic,group,concept){return h("div",null,...extraVisuals(key),lessonNotes(key),originalBookView(key,topic,group,concept))}
 /* ---------- interactive practice for "看懂": small games instead of long reading ---------- */
 const IA={"0.1":[
-{id:"steps",type:"steps",title:["Reading a landed plot: five questions, in order","拿到一块有地住宅地，按这个顺序问"],done:["That is the whole routine.","顺序记住了：房型 → 区域 → 高度 → 覆盖率 → 工程。"],
- steps:[["Which house type? Match area and width to the staircase.","是哪种房？用面积和宽度对上“楼梯”。"],
- ["Is it in a designated landed housing area? If so: no GPR, controlled by storeys, no apartments.","在不在指定有地住宅区？在的话没有容积率，按层数控制，不能盖公寓。"],
- ["How tall? Two storeys 12 m, three storeys 15.5 m overall.","多高？两层屋总高 12 m，三层屋总高 15.5 m。"],
- ["Coverage and setbacks: only detached houses and GCBs have coverage caps; read setbacks as front / side / rear.","覆盖率与退缩：只有独立洋房和 GCB 限覆盖率；退缩按 前／侧／后 读。"],
- ["What kind of works? Renovation, then A&A (structure ≤ 50%, floor area ≤ 50%, no extra storey), then reconstruction, then full rebuild.","什么工程？装修 → A&A（结构 ≤50%、增加楼面 ≤50%、不加层）→ 重建（部分保留）→ 全拆重建。"]]},
-{id:"ladder",type:"ladder",title:["Number staircase: minimum plot area","数字下楼梯：最小地块面积"],unit:"m²",
+{id:"steps",type:"steps",title:["Worked example: one plot, five checks","跟着一块地走一遍：五关检查"],
+ intro:["Example plot: 1,400 m², 18.5 m wide, 30 m deep, in a Good Class Bungalow area. The owner has a two-storey house and wants to add a storey. Tap through the five checks.","例子：一块 1,400 m²、宽 18.5 m、深 30 m 的地，在 GCB 区，业主有一栋两层屋，想再加一层。点“下一关”，看每一关怎么判断。"],
+ takeaway:["Take-away: a landed-housing question usually tests only ONE of these five checks. First work out which check it is asking, then recall only that check's numbers.","重点：有地住宅的题，通常只考这五关里的其中一关。先判断题目在问哪一关，再只回想那一关的数字，不用整单元一起背。"],
+ steps:[[["Check 1 · House type","第 1 关 · 房型"],["1,400 m², width 18.5 m, depth 30 m: this matches the GCB line of the staircase.","1,400 m²、宽 18.5 m、深 30 m：对上“楼梯”最上面的 GCB。"],["→ It is a GCB plot.","→ 这是 GCB 地块。"]],
+ [["Check 2 · Which area","第 2 关 · 什么区域"],["It is in a designated landed housing area, which has no GPR and is controlled by storeys.","它在指定有地住宅区，那里没有容积率，按层数控制。"],["→ No GPR, and no apartments.","→ 没有容积率，不能盖公寓。"]],
+ [["Check 3 · Height","第 3 关 · 高度"],["Two storeys are 12 m overall; three storeys are 15.5 m. First confirm how many storeys the area allows.","两层总高 12 m，三层 15.5 m。先确认这个区指定可以盖几层。"],["→ Adding a storey means a 15.5 m limit, if three storeys are allowed.","→ 加到三层，高度上限 15.5 m（前提是该区允许三层）。"]],
+ [["Check 4 · Coverage and setbacks","第 4 关 · 覆盖率与退缩"],["A GCB has a 45% total coverage cap (35% sub-cap) and setbacks of 7.5 / 3 / 3 m (front / side / rear).","GCB 总覆盖率上限 45%（分项 35%），退缩 前／侧／后 7.5／3／3 m。"],["→ On 1,400 m² the 45% cap is 630 m².","→ 1,400 m² 的 45% 是 630 m²。"]],
+ [["Check 5 · Type of works","第 5 关 · 工程类别"],["A&A must keep structure ≤ 50%, floor area ≤ 50% and add no storey.","A&A 要同时满足：结构 ≤50%、增加楼面 ≤50%、不加层。"],["→ Adding a storey is not A&A. It is reconstruction (partial retention).","→ 加一层就不是 A&A，属于重建（部分保留）。"]]]},
+{id:"ladder",type:"ladder",ask:["Tap the number that fits the highlighted house type.","点右边的数字，填进高亮的那一行。"],title:["Number staircase: minimum plot area","数字下楼梯：最小地块面积"],unit:"m²",
  rows:[["Good Class Bungalow","优质洋房 GCB","1,400"],["Detached (bungalow)","独立洋房","400"],["Semi-D and Type I corner terrace","半独立、排屋一型角头","200"],["Type I intermediate terrace","排屋一型中间","150"],["Type II terrace","排屋二型","80"]],
  chips:["200","80","1,400","150","400"],
  after:["Staircase: 1400 → 400 → 200 → 150 → 80. A GCB also needs width 18.5 m and depth 30 m.","楼梯：1400 → 400 → 200 → 150 → 80。GCB 另要宽 18.5 m、深 30 m。"]},
 {id:"sort",type:"sort",title:["Sort it: coverage and setbacks","点选分类：覆盖率与退缩"],
- cats:[["Detached bungalow","独立洋房"],["GCB","GCB"],["Neither","都不是"]],
+ cats:[["Detached bungalow","独立洋房"],["GCB","GCB"],["Not limited (neither)","不受这条限制（两者都不是）"]],ask:["Which one has this rule? Tap an answer.","这条规定属于哪一种？点一个答案。"],
  items:[["Total coverage cap 45% (sub-cap 35%)","总覆盖率上限 45%（分项 35%）",1,["GCB: 45% overall, 35% sub-cap.","GCB 是 45%，分项 35%。"]],
  ["Total coverage cap 50% (sub-cap 40%)","总覆盖率上限 50%（分项 40%）",0,["Detached bungalow: 50% overall, 40% sub-cap.","独立洋房是 50%，分项 40%。"]],
  ["Setbacks front / side / rear 7.5 / 3 / 3 m","退缩 前／侧／后 7.5／3／3 m",1,["GCB has 3 m on the sides and rear.","GCB 的侧、后退缩是 3 m。"]],
  ["Setbacks front / side / rear 7.5 / 2 / 2 m","退缩 前／侧／后 7.5／2／2 m",0,["Detached bungalow has 2 m on the sides and rear.","独立洋房的侧、后退缩是 2 m。"]],
- ["Coverage cap for a terrace house","排屋的覆盖率上限",2,["Only detached houses and GCBs have a coverage cap.","只有独立洋房和 GCB 限覆盖率。"]]]},
+ ["Is there a coverage cap for terrace houses?","排屋有覆盖率上限吗？",2,["No. Only detached houses and GCBs have a coverage cap.","没有。只有独立洋房和 GCB 限覆盖率。"]]]},
 {id:"scn",type:"mc",title:["What would you tell the client?","情景小判断：你会怎么答客户？"],qs:[
  {q:["A client wants to buy a 1,500 m² plot that is 18 m wide and says it is a GCB plot.","客户想买一块 1,500 m²、宽 18 m 的地，说是 GCB 地块。"],
   o:[["Qualifies: 1,500 m² is above 1,400 m²","符合：1,500 m² 超过 1,400 m²",0],["Not enough: a GCB also needs width 18.5 m (and depth 30 m)","不够：GCB 还要宽 18.5 m（深 30 m）",1],["Qualifies if it is a corner plot","如果是角头地就符合",0]],
@@ -7832,14 +7836,15 @@ function iaRetry(st,draw,label){return h("button",{class:"btn",onclick:()=>{for(
 function iaView(c,key){
   return (IA[key]||[]).map(def=>iaBox(c,def,(st,draw)=>{
     if(def.type==="steps"){
-      st.n=st.n||1;const last=st.n>=def.steps.length;
-      return [h("ol",{class:"ia-steps"},def.steps.slice(0,st.n).map(s=>h("li",null,...pair(s[0],s[1])))),
-        last?h("div",{class:"answer"},...pair(def.done[0],def.done[1])):h("button",{class:"btn pri",onclick:()=>{st.n++;draw()}},L("Next step →","下一步 →")),
+      st.n=st.n||0;const last=st.n>=def.steps.length;
+      return [h("p",{class:"mute"},...pair(def.intro[0],def.intro[1])),
+        ...def.steps.slice(0,st.n).map(s=>h("div",{class:"ia-step"},h("b",null,...pair(s[0][0],s[0][1])),h("p",null,...pair(s[1][0],s[1][1])),h("p",{class:"ia-conc"},...pair(s[2][0],s[2][1])))),
+        last?h("div",{class:"answer"},...pair(def.takeaway[0],def.takeaway[1])):h("button",{class:"btn pri",onclick:()=>{st.n++;draw()}},st.n?L("Next check →","下一关 →"):L("Start →","开始 →")),
         last&&iaRetry(st,draw,L("Replay","重看一遍"))];
     }
     if(def.type==="ladder"){
       st.n=st.n||0;st.used=st.used||[];st.miss=st.miss||0;const done=st.n>=def.rows.length;
-      return [h("div",{class:"ia-rows"},def.rows.map((r,i)=>h("div",{class:"ia-row"+(i===st.n?" now":"")+(i<st.n?" got":"")},
+      return [h("p",{class:"mute"},...pair(def.ask[0],def.ask[1])),h("div",{class:"ia-rows"},def.rows.map((r,i)=>h("div",{class:"ia-row"+(i===st.n?" now":"")+(i<st.n?" got":"")},
           h("span",{class:"ia-lab"},...pair(r[0],r[1])),h("b",{class:"ia-val"},i<st.n?r[2]+" "+def.unit:"?")))),
         !done&&h("div",{class:"chips"},def.chips.map((v,i)=>h("button",{class:"chip",disabled:st.used.includes(i)||null,onclick:()=>{
           if(v===def.rows[st.n][2]){st.used.push(i);st.n++}else st.miss++;draw()}},v))),
@@ -7851,7 +7856,7 @@ function iaView(c,key){
       st.i=st.i||0;st.right=st.right||0;
       if(st.i>=def.items.length)return [h("div",{class:"answer"},"✓ "+st.right+" / "+def.items.length),iaRetry(st,draw)];
       const it=def.items[st.i],done=st.pick!=null,ok=st.pick===it[2];
-      return [h("small",{class:"mute"},(st.i+1)+" / "+def.items.length),h("p",{class:"iaq"},...pair(it[0],it[1])),
+      return [h("small",{class:"mute"},(st.i+1)+" / "+def.items.length),h("p",{class:"mute"},...pair(def.ask[0],def.ask[1])),h("div",{class:"ia-card"},...pair(it[0],it[1])),
         h("div",{class:"chips"},def.cats.map((cat,k)=>h("button",{class:"chip"+(done&&k===it[2]?" right":done&&k===st.pick?" miss":""),disabled:done||null,onclick:()=>{st.pick=k;if(k===it[2])st.right++;draw()}},...both(cat[0],cat[1])))),
         done&&h("div",{class:"fb "+(ok?"ok":"no"),role:"status"},h("b",null,ok?"✓":"✗"),h("p",null,...pair(it[3][0],it[3][1]))),
         done&&h("button",{class:"btn pri",onclick:()=>{st.i++;st.pick=null;draw()}},st.i+1<def.items.length?L("Next","下一个"):L("See result","看结果"))];
