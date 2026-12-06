@@ -241,6 +241,9 @@ figure{margin:0 0 14px}figcaption{font-weight:800;margin-bottom:10px}
   .topic > summary { min-height: 44px; }
   .dt th, .dt td { padding-inline: .4rem; overflow-wrap: anywhere; }
 }
+.option-explanations li { margin-block: .65rem; }
+.option-explanations li p { margin: .2rem 0 .5rem; }
+.option-explanations li .zh { display: block; }
 </style>
 <header>
 <div class="brand"><h1>RES 学习室</h1><span id="saveState"></span></div>
@@ -1355,7 +1358,7 @@ function study(){
     h("div",{class:"row"},
       h("button",{class:"btn","aria-pressed":String(!!S.seen[l]),onclick:()=>{S.seen[l]=!S.seen[l];save();render()}},S.seen[l]?"✓ 已读":"标记为已读"),
       h("button",{class:"btn pri",onclick:()=>{start(Q[l].map((_,i)=>qid(l,i)));location.hash="quiz"}},"做本课练习"),
-      h("button",{class:"btn",onclick:()=>{view.source="jkl";view.section="all";view.practice="all";view.quiz=null;location.hash="quiz"}},"JKL 原题 →"),
+      h("button",{class:"btn",onclick:()=>{view.source="jkl";view.section=l===0?"jkl-l1":"all";view.practice="all";view.quiz=null;location.hash="quiz"}},l===0?"JKL 第一课精选 →":"JKL 原题 →"),
       inPaper().includes(l+1)&&h("button",{class:"btn",onclick:()=>{view.lesson=l+1;render();scrollTo(0,0)}},"下一课 →"))];
 }
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1365,9 +1368,9 @@ const JKL_SECTIONS={A:"Land Law Concept · 土地法",B:"Real Estate Market · �
 function jklPool(){return Object.keys(JKL).filter(id=>JKL[id].p===S.paper)}
 function jklSummary(){const ids=jklPool(),a=ids.filter(id=>S.ans[id]),first=a.filter(id=>typeof S.ans[id].first==='boolean');return h('div',null,h('p',{class:'mute'},`JKL Paper ${S.paper} · 已答 ${a.length}/${ids.length} · 最近一次答对 ${a.filter(id=>S.ans[id].ok).length} · 首次正确率 ${first.length?Math.round(100*first.filter(id=>S.ans[id].first).length/first.length)+'%':'—'}`),h('p',{class:'mute'},'原题及存档答案仅供个人复习；涉及政策、税率和时限的答案需另核现行规定。'))}
 function selectField(title,opts,value,change){return h('div',{class:'row'},h('label',null,title),h('select',{'aria-label':title,onchange:e=>{change(e.target.value);render()}},opts.map(([v,t])=>h('option',{value:v,selected:v===value},t))))}
-function quizMenu(){const j=jklPool(),own=paperIds().filter(id=>!JKL[id]);const sections=[['all','全部章节'],...Object.keys(JKL_SECTIONS).filter(s=>j.some(id=>JKL[id].sec===s)).map(s=>[s,s+' · '+JKL_SECTIONS[s]])];if(!sections.some(([v])=>v===view.section)&&!view.section.startsWith('lesson:'))view.section='all';
+function quizMenu(){const j=jklPool(),own=paperIds().filter(id=>!JKL[id]);const sections=[['all','全部章节'],...(S.paper===1?[['jkl-l1','L1 · 房产类型、政府机构与规划']]:[]),...Object.keys(JKL_SECTIONS).filter(s=>j.some(id=>JKL[id].sec===s)).map(s=>[s,s+' · '+JKL_SECTIONS[s]])];if(!sections.some(([v])=>v===view.section)&&!view.section.startsWith('lesson:'))view.section='all';
  let pool=view.source==='jkl'?j:view.source==='own'?own:[...own,...j];
- if(view.section!=='all'){if(view.section.startsWith('lesson:'))pool=pool.filter(id=>!JKL[id]&&id.startsWith(view.section.slice(7)+'-'));else pool=pool.filter(id=>JKL[id]?.sec===view.section)}
+ if(view.section!=='all'){if(view.section==='jkl-l1')pool=pool.filter(id=>JKL_LESSON_ONE_IDS.has(id));else if(view.section.startsWith('lesson:'))pool=pool.filter(id=>!JKL[id]&&id.startsWith(view.section.slice(7)+'-'));else pool=pool.filter(id=>JKL[id]?.sec===view.section)}
  if(view.practice==='new')pool=pool.filter(id=>!S.ans[id]);if(view.practice==='wrong')pool=pool.filter(id=>S.ans[id]&&!S.ans[id].ok);if(view.practice==='due')pool=pool.filter(id=>dueIds().includes(id));
  const n=Object.values(JKL_ONLY).filter(x=>x[0]===S.paper).length;
  const launch=(ids,ordered)=>{if(!ids.length)return;start(ids,ordered);render()};
@@ -1379,7 +1382,357 @@ function quizMenu(){const j=jklPool(),own=paperIds().filter(id=>!JKL[id]);const 
  jklSummary(),h('p',{class:'mute'},`另有 ${n} 个仅有答案、无题干的编号，不计入练习总数。80 题是练习组，不是按官方考试结构生成的限时模拟。`),h('details',null,h('summary',null,'来源与缺题编号'),h('a',{href:'https://www.jkl.com.sg/onlinebook'+S.paper,target:'_blank',rel:'noopener'},'JKL Online Book '+S.paper),h('p',{class:'mute'},'Mdm Celeste Ng @ Copyright · 存档原答案，不等于现行政策校验。'),h('p',{class:'mute'},Object.keys(JKL_ONLY).filter(k=>JKL_ONLY[k][0]===S.paper).join('、')))),
  view.source!=='own'&&h('div',{class:'card'},h('h3',null,'Case Studies 专项'),h('div',{class:'row'},Object.keys(JKL_CASES).filter(c=>c.startsWith(S.paper+'.')).map(c=>h('button',{class:'btn',onclick:()=>launch(j.filter(id=>JKL[id].case===c),true)},'Case '+c))))];}
 function archivedText(s){return h('div',{style:'white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px'},s.replace(/([a-d])\)\s*/g,'\n$1) '))}
-const JKL_EXPLANATIONS={"jkl:A1":["C 把所有土地相关权利都归成物权。合同许可可让一人使用土地，却通常只约束合同双方。B 的关键是「在某些情况下」才可向第三人主张。"],"jkl:A2":["B 把受保护的低层空域一律限到人的身高。题目考的是土地正常使用所需的空域，人的身高并非该范围的计算标准。"],"jkl:A3":["C 说的是附着程度较高时更可能成为 fixture。仍要客观判断安装目的。若安装只是为了更好使用物件本身，它仍可能是 chattel。","https://www.elitigation.sg/gd/s/2019_SGHC_95"],"jkl:A4":["D 地役权的法律或衡平地位取决于设立方式及相关手续。信托受益人的权益属于衡平权益。"],"jkl:A13":["B 涉及共墙的相互支撑、维护和擅自拆除。实际维修费用及允许改动范围还要查契据、相关约定和适用规定。"],"jkl:A234":["B。题设按指定两层有地住宅区推定，12 m 已含阁楼。实务要查地块指定层数和适用的量高基准。","https://www.ura.gov.sg/guidelines/best-practices/clarifications-landed-housing-guidelines/"],"jkl:A235":["D。指定三层区通常采用 15.5 m 的整体高度上限，阁楼也在该体量内。实务先查指定层数。","https://www.ura.gov.sg/guidelines/best-practices/clarifications-landed-housing-guidelines/"],"jkl:A248":["C 对应原题引用的 Master Plan 2019。复习时分开查有地住宅区、GCBA 与保育图层。指定有地住宅区受相关住宅类型及层数控制。"],"jkl:E37":["B。12 m 对应指定两层区，15.5 m 对应指定三层区。45° 控制的是适用的体量轮廓，仍要核对地块适用的前后及侧面要求。","https://www.ura.gov.sg/guidelines/best-practices/clarifications-landed-housing-guidelines/"],"jkl:J2":["B。KEO 的法定职责聚焦整体管理、妥善行政及经纪监督。投诉处理属于持照公司的守则义务，亲自卖房并非法定 KEO 职责。","https://sso.agc.gov.sg/Act/EAA2010"],"jkl:J8":["B。转达出价、熟悉相关法例及在需要时建议独立专业意见都是工作要求。客户资料须按保密义务及适用例外处理。","https://sso.agc.gov.sg/SL/EAA2010-S644-2010?WholeDoc=1"],"jkl:J9":["D。题干问守则违规的纪律处理。扣分、暂停执照或注册等属于监管纪律机制，法庭民事索赔与纪律程序各有用途。","https://sso.agc.gov.sg/SL/EAA2010-S644-2010?WholeDoc=1"],"jkl:M1":["存档选 C，题目把服务作为营销对象。通用 4P 框架写作 Product、Price、Place、Promotion；本题四个选项没有逐字列出通用组合。"],"jkl:M2":["C。从引起注意到激发兴趣，再形成欲望并促成行动，依序是 Attention → Interest → Desire → Action。"],"jkl:M3":["D。Strengths 与 Weaknesses 看内部条件，Opportunities 与 Threats 看外部环境。"],"jkl:M4":["D。双方可以自行协商，也可通过第三方调解。诉讼是由法院处理争议的途径，仍需考虑合同约定和程序。"],"jkl:M5":["D。三项分别考不公平贬损、说明不清和可能误导的广告。声称离 MRT 五分钟时须交代交通方式和依据。","https://sso.agc.gov.sg/SL/EAA2010-S644-2010?WholeDoc=1"],"jkl:M6":["存档选 C，因为竞争是外部威胁的例子。SWOT 中 T 的正式展开是 Threats（威胁）。"]};
+const JKL_EXPLANATIONS={
+  "jkl:A1": [
+    "C 把所有土地相关权利都归成物权。合同许可可让一人使用土地，却通常只约束合同双方。B 的关键是「在某些情况下」才可向第三人主张。"
+  ],
+  "jkl:A2": [
+    "B 把受保护的低层空域一律限到人的身高。题目考的是土地正常使用所需的空域，人的身高并非该范围的计算标准。"
+  ],
+  "jkl:A3": [
+    "C 说的是附着程度较高时更可能成为 fixture。仍要客观判断安装目的。若安装只是为了更好使用物件本身，它仍可能是 chattel。",
+    "https://www.elitigation.sg/gd/s/2019_SGHC_95"
+  ],
+  "jkl:A4": [
+    "D 地役权的法律或衡平地位取决于设立方式及相关手续。信托受益人的权益属于衡平权益。"
+  ],
+  "jkl:A13": [
+    "B 涉及共墙的相互支撑、维护和擅自拆除。实际维修费用及允许改动范围还要查契据、相关约定和适用规定。"
+  ],
+  "jkl:A234": [
+    "B。题设按指定两层有地住宅区推定，12 m 已含阁楼。实务要查地块指定层数和适用的量高基准。",
+    "https://www.ura.gov.sg/guidelines/best-practices/clarifications-landed-housing-guidelines/"
+  ],
+  "jkl:A235": [
+    "D。指定三层区通常采用 15.5 m 的整体高度上限，阁楼也在该体量内。实务先查指定层数。",
+    "https://www.ura.gov.sg/guidelines/best-practices/clarifications-landed-housing-guidelines/"
+  ],
+  "jkl:A248": [
+    "C 对应原题引用的 Master Plan 2019。复习时分开查有地住宅区、GCBA 与保育图层。指定有地住宅区受相关住宅类型及层数控制。"
+  ],
+  "jkl:E37": [
+    "B。12 m 对应指定两层区，15.5 m 对应指定三层区。45° 控制的是适用的体量轮廓，仍要核对地块适用的前后及侧面要求。",
+    "https://www.ura.gov.sg/guidelines/best-practices/clarifications-landed-housing-guidelines/"
+  ],
+  "jkl:J2": [
+    "B。KEO 的法定职责聚焦整体管理、妥善行政及经纪监督。投诉处理属于持照公司的守则义务，亲自卖房并非法定 KEO 职责。",
+    "https://sso.agc.gov.sg/Act/EAA2010"
+  ],
+  "jkl:J8": [
+    "B。转达出价、熟悉相关法例及在需要时建议独立专业意见都是工作要求。客户资料须按保密义务及适用例外处理。",
+    "https://sso.agc.gov.sg/SL/EAA2010-S644-2010?WholeDoc=1"
+  ],
+  "jkl:J9": [
+    "D。题干问守则违规的纪律处理。扣分、暂停执照或注册等属于监管纪律机制，法庭民事索赔与纪律程序各有用途。",
+    "https://sso.agc.gov.sg/SL/EAA2010-S644-2010?WholeDoc=1"
+  ],
+  "jkl:M1": [
+    "存档选 C，题目把服务作为营销对象。通用 4P 框架写作 Product、Price、Place、Promotion；本题四个选项没有逐字列出通用组合。"
+  ],
+  "jkl:M2": [
+    "C。从引起注意到激发兴趣，再形成欲望并促成行动，依序是 Attention → Interest → Desire → Action。"
+  ],
+  "jkl:M3": [
+    "D。Strengths 与 Weaknesses 看内部条件，Opportunities 与 Threats 看外部环境。"
+  ],
+  "jkl:M4": [
+    "D。双方可以自行协商，也可通过第三方调解。诉讼是由法院处理争议的途径，仍需考虑合同约定和程序。"
+  ],
+  "jkl:M5": [
+    "D。三项分别考不公平贬损、说明不清和可能误导的广告。声称离 MRT 五分钟时须交代交通方式和依据。",
+    "https://sso.agc.gov.sg/SL/EAA2010-S644-2010?WholeDoc=1"
+  ],
+  "jkl:M6": [
+    "存档选 C，因为竞争是外部威胁的例子。SWOT 中 T 的正式展开是 Threats（威胁）。"
+  ],
+  "jkl:A134": [
+    "D。单纯补足租期与通过应课费许可提升土地价值是两件事。州地租期延长可能有另外的土地溢价；如同时改用途或增开发强度，另评估 LBC。",
+    "https://www.sla.gov.sg/properties/land-betterment-charge/"
+  ],
+  "jkl:A147": [
+    "B。10–15 年是 Master Plan 指导的发展时间范围。每 5 年检讨一次是另一道题考的更新周期。",
+    "https://www.ura.gov.sg/land-planning/master-plan/"
+  ],
+  "jkl:A148": [
+    "B。每 5 年检讨一次。10–15 年是规划视野，不能当成检讨间隔。",
+    "https://www.ura.gov.sg/land-planning/master-plan/"
+  ],
+  "jkl:A218": [
+    "存档选 B，即公共设施。若把题目理解为「分层项目可包含什么」，现行 URA 明确允许 strata terrace 和 strata semi-detached，并可配公共设施，(i)、(ii)、(iii) 均可出现。这道题的存档答案与广义读法有冲突。",
+    "https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/strata-landed-housing/"
+  ],
+  "jkl:A239": [
+    "A。(i) 普通公寓单位和 (ii) 获批 condominium development 内的分层有地住宅在 SLA 列表内。(iii) 普通排屋须批准，(iv) HDB 单位另受 HDB 购房资格约束。",
+    "https://www.sla.gov.sg/regulatory/foreign-ownership-of-property/"
+  ],
+  "jkl:A241": [
+    "A。典型独立的 townhouse／cluster 项目是分层有地住宅，持有分层单位并共享公共设施，不是各户持独立地块地契。外国人买这类受限物业一般要审批；获批 condo 项目内的情形另查。",
+    "https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/strata-landed-housing/"
+  ],
+  "jkl:A244": [
+    "B。增加一层本身就触发 Reconstruction 分类，新增 GFA 和拆外墙也超过题设比例。题干描述的是保留现屋并作重大工程。",
+    "https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/bungalows/aa-landed-housing/"
+  ],
+  "jkl:B1": [
+    "A。题设上限 1,000 m² 低于新 GCB 的通常最低地块面积 1,400 m²，题目按这个标准排除 (i)。真实交易如涉及既有较小地块，仍要另查地契、地块与批准记录。",
+    "https://www.ura.gov.sg/guidelines/property-and-business-owners/property/renovating-private-residential-property/land-titled-residential/prevailing-planning-controls/"
+  ],
+  "jkl:B3": [
+    "D。最低面积 1,400 m²。400 m² 是普通独立洋房要求，150 m² 和 200 m² 常见于其他有地类型。",
+    "https://www.ura.gov.sg/guidelines/property-and-business-owners/property/renovating-private-residential-property/land-titled-residential/prevailing-planning-controls/"
+  ],
+  "jkl:B6": [
+    "C。两类中间户最低宽度都是 6 m；Type I 最低面积 150 m²，Type II 80 m²。题目问的是这一组地块尺寸区别。",
+    "https://www.ura.gov.sg/guidelines/property-and-business-owners/property/renovating-private-residential-property/land-titled-residential/prevailing-planning-controls/"
+  ],
+  "jkl:B8": [
+    "C。混合有地住宅区是题中能选排屋的组别。GCBA 与半独立住宅区各有住宅形式控制；对实际地址查 URA SPACE 的图层。",
+    "https://www.ura.gov.sg/guidelines/property-and-business-owners/property/renovating-private-residential-property/land-titled-residential/prevailing-planning-controls/"
+  ],
+  "jkl:B12": [
+    "A。Master Plan 是法定土地用途规划。长期蓝图负责更长远的策略，活动用途图则属于进一步的规划资料。",
+    "https://www.ura.gov.sg/land-planning/master-plan/"
+  ],
+  "jkl:B13": [
+    "D。题目把吊车当作施工设备；主要工程、实质用途改变及指定保育工程才是另外三个涉及规划法定义的选项。吊车仍可能受独立的工程或安全要求约束。",
+    "https://sso.agc.gov.sg/Act/PA1998"
+  ],
+  "jkl:B14": [
+    "C。每半年检讨费率表，通常对应 3 月及 9 月两轮。算某宗申请用哪期费率时，仍须核对适用日期。",
+    "https://www.sla.gov.sg/properties/land-betterment-charge/"
+  ],
+  "jkl:B16": [
+    "B。题设的新半独立住宅地块按 8 m 宽、200 m² 面积判断。满足尺寸只是这道题的条件，实际还要核对成对重建与地块控制。",
+    "https://www.ura.gov.sg/guidelines/property-and-business-owners/property/renovating-private-residential-property/land-titled-residential/prevailing-planning-controls/"
+  ],
+  "jkl:B17": [
+    "A。普通独立洋房同时满足 400 m² 和 10 m；200 m² 或 8 m 属于其他住宅形式常见门槛。",
+    "https://www.ura.gov.sg/guidelines/property-and-business-owners/property/renovating-private-residential-property/land-titled-residential/prevailing-planning-controls/"
+  ],
+  "jkl:B18": [
+    "D。题设要把一对 Semi-D 改成两栋洋房，另一侧也要按独立洋房标准查 400 m² 和 10 m。",
+    "https://www.ura.gov.sg/guidelines/property-and-business-owners/property/renovating-private-residential-property/land-titled-residential/prevailing-planning-controls/"
+  ],
+  "jkl:B19": [
+    "D。Type I 中间排屋是 150 m²、6 m。80 m² 对应 Type II；8 m 是角头常见宽度要求。",
+    "https://www.ura.gov.sg/guidelines/property-and-business-owners/property/renovating-private-residential-property/land-titled-residential/prevailing-planning-controls/"
+  ],
+  "jkl:B20": [
+    "D。Type I 角头排屋是 200 m²、8 m。150 m²、6 m 是 Type I 中间户。",
+    "https://www.ura.gov.sg/guidelines/property-and-business-owners/property/renovating-private-residential-property/land-titled-residential/prevailing-planning-controls/"
+  ],
+  "jkl:B23": [
+    "D。不属于 3R 的是 flexible retrofitting。3R 依次看最大程度保留、审慎复原和妥善修缮。",
+    "https://www.ura.gov.sg/guidelines/conservation/additions-alterations/"
+  ],
+  "jkl:B25": [
+    "B。LBC 是针对应课费许可所致土地增值的税。日常可能用 levy 泛指收费，题目问的是官方定义采用的表述。",
+    "https://www.sla.gov.sg/properties/land-betterment-charge/"
+  ],
+  "jkl:B29": [
+    "A 是存档答案，考跨 Use Class 或转到未分类使用的情况。实际店屋先查获批用途、店屋专门控制和豁免或 lodgment 条件；同组转换也要看适用例外。",
+    "https://www.ura.gov.sg/guidelines/property-and-business-owners/business-owners/change-use-lodgment/"
+  ],
+  "jkl:B30": [
+    "D 是题目最明显的扩大发展例子。加两层仍须有应课费许可并带来土地增值才会触发 LBC；单看楼层数或地图改区不能确定应付款。",
+    "https://www.sla.gov.sg/properties/land-betterment-charge/"
+  ],
+  "jkl:B31": [
+    "C。Planning Act 管规划与发展。征地和集体出售由各自的法律制度处理，Master Plan 也只是规划法律框架的一部分。",
+    "https://sso.agc.gov.sg/Act/PA1998"
+  ],
+  "jkl:B32": [
+    "A 是题目考的同一用途类别基本规则。实务仍须核对变化是否属豁免、现有批准条件和特别地点规则；不同 Use Classes 也没有普遍自由转换。",
+    "https://www.ura.gov.sg/guidelines/property-and-business-owners/business-owners/change-use-lodgment/"
+  ],
+  "jkl:B33": [
+    "D。把未开发土地用于公寓开发，是四个选项中典型的权利提升情形。保育翻新、州地开发和住宅小改动也应按具体豁免条件核对。",
+    "https://www.sla.gov.sg/properties/land-betterment-charge/"
+  ],
+  "jkl:B34": [
+    "A。按适用情形用 Table of Rates 或 Spot Valuation。两者不相加，也没有普遍取最高或最低的规则。",
+    "https://www.sla.gov.sg/properties/land-betterment-charge/"
+  ],
+  "jkl:B35": [
+    "B。Condominium 指开发形式。White、Business 1、Commercial 都是 Master Plan 中的土地用途分类。",
+    "https://www.ura.gov.sg/land-planning/master-plan/"
+  ],
+  "jkl:B38": [
+    "C。GCB 的整体覆盖率上限为 45%，另有 35% 的 sub-control。最低地块是 1,400 m²，选项 A 写的是平方英尺。",
+    "https://www.ura.gov.sg/guidelines/circulars/dc24-05/"
+  ],
+  "jkl:B41": [
+    "A。题干是利用更高容积率申请发展。若有关许可应课费且带来土地增值，适用 LBC。单凭 Master Plan 的数字上调，还未必有应付款。",
+    "https://www.sla.gov.sg/properties/land-betterment-charge/"
+  ],
+  "jkl:B45": [
+    "C。按题意把地块分给一对并排 Semi-D，每幅最小宽度 8 m，合计至少 16 m。原地块只有 12 m，仍需另外满足面积等要求。",
+    "https://www.ura.gov.sg/guidelines/property-and-business-owners/property/renovating-private-residential-property/land-titled-residential/prevailing-planning-controls/"
+  ],
+  "jkl:B46": [
+    "A。两类开发都可采用分层产权，单位各有分层地契。共用部分的份额按 share value 等产权资料判断，并非各户必然相等。",
+    "https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/strata-landed-housing/"
+  ],
+  "jkl:C30": [
+    "C。题目要填 Leasehold Table。余下年期影响按费率表计算时的租赁年期调整，先确认题目给的是剩余年期。",
+    "https://www.sla.gov.sg/properties/land-betterment-charge/"
+  ],
+  "jkl:C31": [
+    "C。SLA 负责征管 LBC；URA 处理规划，估值角色也要与收费主管机构分开。",
+    "https://www.sla.gov.sg/properties/land-betterment-charge/"
+  ],
+  "jkl:C32": [
+    "C。提高准许强度或用途可能使土地增值，通过应课费许可实施时用 LBC 制度判断。旧名 Development Charge 与 Differential Premium 是干扰项。",
+    "https://www.sla.gov.sg/properties/land-betterment-charge/"
+  ],
+  "jkl:E1": [
+    "D。空置商业地与空置住宅地是不同类别。题中 GCB 及一般独立的 townhouse 项目属于受限住宅类型；公寓单位与整幅项目地也要分别判断。",
+    "https://www.sla.gov.sg/regulatory/foreign-ownership-of-property/"
+  ],
+  "jkl:E2": [
+    "C 是存档答案。题目强调申请人身份，以及物业地点、地块等审批资料。实际个案应依 SLA 指引及表格完整填报。",
+    "https://www.sla.gov.sg/regulatory/foreign-ownership-of-property/"
+  ],
+  "jkl:E3": [
+    "A。新加坡 PR 仍属本法的 foreign person。公司是否符合法定 Singapore company 定义，需要核对公司条件，不能只看经理国籍。",
+    "https://www.sla.gov.sg/regulatory/foreign-ownership-of-property/"
+  ],
+  "jkl:E5": [
+    "D 是指题目所说的固定最低占用年期。仍须遵守 Sentosa Cove 的批准条件，例如作为本人及家属自住房、不得出租。",
+    "https://app.sla.gov.sg/ldau1/Application/FAQs.aspx?ID=c6nEfGCq%2FR4ULau%2BxteKmg%3D%3D"
+  ],
+  "jkl:E6": [
+    "C。题目按新加坡本岛一般外籍有地住宅批准条件作答。五年约束须按批准条款核对起算日、适用范围及处置限制。",
+    "https://app.sla.gov.sg/ldau1/Application/FAQs.aspx?ID=c6nEfGCq%2FR4ULau%2BxteKmg%3D%3D"
+  ],
+  "jkl:E10": [
+    "存档选 B。SLA 把 EC 单位列在可无须按住宅房地产法申请批准的名单内，但购买 EC 仍须满足其销售阶段和买家资格。",
+    "https://www.sla.gov.sg/regulatory/foreign-ownership-of-property/"
+  ],
+  "jkl:E12": [
+    "C 对应 (i)、(iii)、(iv)。SLA 通常看是否为 PR 至少五年及是否有卓越经济贡献，仍按个案评估。三年与含糊的学历说法不符合题意。",
+    "https://www.sla.gov.sg/regulatory/foreign-ownership-of-property/"
+  ],
+  "jkl:E13": [
+    "D 是题目援用的一般本岛有地住宅批准条件。实际能否出售需查批准条款和占用期从何时起算。",
+    "https://app.sla.gov.sg/ldau1/Application/FAQs.aspx?ID=c6nEfGCq%2FR4ULau%2BxteKmg%3D%3D"
+  ],
+  "jkl:E15": [
+    "D。按题目把四类都当普通有地住宅处理，外国人均须审批。若是获批 condominium development 内获准的 strata landed unit，则要另查 SLA 所列例外。",
+    "https://www.sla.gov.sg/regulatory/foreign-ownership-of-property/"
+  ],
+  "jkl:E19": [
+    "B。住宅用途店屋属受限物业。普通公寓或 flats 的单位通常可无需本法批准，楼层与地区不是这道题的关键。",
+    "https://www.sla.gov.sg/regulatory/foreign-ownership-of-property/"
+  ],
+  "jkl:E22": [
+    "D。先判断买家是否符合本法的 non-foreign person 类别。PR 或本地注册、部分股份由公民持有，都不能直接代替法定身份判断。",
+    "https://www.sla.gov.sg/regulatory/foreign-ownership-of-property/"
+  ],
+  "jkl:E24": [
+    "B 是历史题的存档选项，考购置日期，不是 PR 满五年。今天的购置应按现行法令与申请条件判断。",
+    "https://sso.agc.gov.sg/Act/RPA1976"
+  ],
+  "jkl:E26": [
+    "C。公开上市开发商可按与新加坡的实质联系申请 QC 豁免。符合条件的全资子公司或合资实体也可申请；资格与获批分开判断。",
+    "https://sso.agc.gov.sg/Act/RPA1976"
+  ],
+  "jkl:E27": [
+    "C。题干是买空地后自行建屋，存档以房屋 TOP 日期为起点。买现成房的起算方式要查该批准条款。",
+    "https://app.sla.gov.sg/ldau1/Application/FAQs.aspx?ID=c6nEfGCq%2FR4ULau%2BxteKmg%3D%3D"
+  ],
+  "jkl:E30": [
+    "B。题目比较两地均须审批、持有受限物业的条件及自住要求。Sentosa Cove 对申请人条件和固定年期的规定有其专门安排，不能把本岛的五年条件一并套用。",
+    "https://app.sla.gov.sg/ldau1/Application/FAQs.aspx?ID=c6nEfGCq%2FR4ULau%2BxteKmg%3D%3D"
+  ],
+  "jkl:E32": [
+    "D。题目以一般分层 townhouse 为例，涉及购买资格、分层产权及共有物业管理三方面。题中管理法令是 BMSMA 的存档名称，应以现行法例名称和条文为准。",
+    "https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/strata-landed-housing/"
+  ],
+  "jkl:E33": [
+    "C 对应原题的五年时间窗口。条文的重点是遗产代理人的法定处置期限，以及受益人要保留物业所需的批准；继承本身不会自动解除限制。",
+    "https://sso.agc.gov.sg/Act/RPA1976?ProvIds=pr3-"
+  ],
+  "jkl:E41": [
+    "C 是题目指的由 SLA 出租并符合授权条件的州产。不能把所有州产都自动视为豁免，要查看具体租赁、用途和工程条件。",
+    "https://www.ura.gov.sg/guidelines/property-and-business-owners/business-owners/change-use-of-property-for-business/assessment-criteria/"
+  ],
+  "jkl:E43": [
+    "A。Sentosa Cove 也要按个案申请批准。与新加坡公民结婚不是提交这类申请的先决条件。",
+    "https://app.sla.gov.sg/ldau1/Application/FAQs.aspx?ID=c6nEfGCq%2FR4ULau%2BxteKmg%3D%3D"
+  ],
+  "jkl:E44": [
+    "B 是存档选择，重点在海外物业与新加坡另一项受限物业的区别。若因继承、配偶持有或身份改变而影响已有批准，请以具体条件为准。",
+    "https://app.sla.gov.sg/ldau1/Application/FAQs.aspx?ID=c6nEfGCq%2FR4ULau%2BxteKmg%3D%3D"
+  ],
+  "jkl:E47": [
+    "D。题目排除指定有地住宅区。其余地点均要再查具体用途、分区和项目形式，不能仅凭区域名称断定服务式公寓获准。",
+    "https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/serviced-apartments/"
+  ]
+};
+const JKL_LESSON_ONE_IDS=new Set([
+  "jkl:A13",
+  "jkl:A134",
+  "jkl:A147",
+  "jkl:A148",
+  "jkl:A218",
+  "jkl:A234",
+  "jkl:A235",
+  "jkl:A239",
+  "jkl:A241",
+  "jkl:A244",
+  "jkl:A248",
+  "jkl:B1",
+  "jkl:B12",
+  "jkl:B13",
+  "jkl:B14",
+  "jkl:B16",
+  "jkl:B17",
+  "jkl:B18",
+  "jkl:B19",
+  "jkl:B20",
+  "jkl:B23",
+  "jkl:B25",
+  "jkl:B29",
+  "jkl:B3",
+  "jkl:B30",
+  "jkl:B31",
+  "jkl:B32",
+  "jkl:B33",
+  "jkl:B34",
+  "jkl:B35",
+  "jkl:B38",
+  "jkl:B41",
+  "jkl:B45",
+  "jkl:B46",
+  "jkl:B6",
+  "jkl:B8",
+  "jkl:C30",
+  "jkl:C31",
+  "jkl:C32",
+  "jkl:E1",
+  "jkl:E10",
+  "jkl:E12",
+  "jkl:E13",
+  "jkl:E15",
+  "jkl:E19",
+  "jkl:E2",
+  "jkl:E22",
+  "jkl:E24",
+  "jkl:E26",
+  "jkl:E27",
+  "jkl:E3",
+  "jkl:E30",
+  "jkl:E32",
+  "jkl:E33",
+  "jkl:E37",
+  "jkl:E41",
+  "jkl:E43",
+  "jkl:E44",
+  "jkl:E47",
+  "jkl:E5",
+  "jkl:E6"
+]);
 function jklExplanation(id){
   const note=JKL_EXPLANATIONS[id];
   if(!note)return h("p",{class:"mute"},"本题仍待补充解析。涉及政策时请核对题设日期和现行规定。");
@@ -1393,6 +1746,130 @@ function jklQuestion(z){const id=z.ids[z.k],e=JKL[id],done=z.pick!==null,ok=z.pi
  done&&h('div',{class:'fb '+(ok?'ok':'no'),role:'status'},h('b',null,ok?'✓ 与存档答案一致':'✗ 与存档答案不同'),h('p',null,'JKL 存档答案：'+letters[e.a]+(e.o?' · '+e.o[e.a]:'')),jklExplanation(id),h('a',{href:'https://www.celeste.com.sg/faq',target:'_blank',rel:'noopener'},'JKL FAQ（如有权限）')),
  done&&h('button',{class:'btn pri act',onclick:()=>{z.k++;z.pick=null;z.order=null;render();scrollTo(0,0)}},z.k+1<z.ids.length?'下一题':'看结果')];}
 function jklWrong(id){const e=JKL[id];return h('div',{class:'card'},h('span',{class:'mute'},`JKL Paper ${e.p} · ${e.code} · 做过 ${S.ans[id].n} 次`),h('h3',null,e.q||e.code),h('details',null,h('summary',null,'看原题和存档答案'),archivedText(e.case?JKL_CASES[e.case]:e.raw),h('p',null,'答案：'+'ABCD'[e.a]),jklExplanation(id)),h('button',{class:'btn',onclick:()=>{start([id],true);location.hash='quiz'}},'重练此题'))}
+
+const LESSON_ONE_EXPLANATIONS = [
+  [
+    "https://www.ura.gov.sg/land-planning/master-plan/",
+    [
+      "Master Plan 是法定土地用途规划，指导未来约 10–15 年的发展，每 5 年检讨一次。",
+      "Long-Term Plan 看的是更长远的发展方向。它提供总体策略，本题问的是法定土地用途规划。",
+      "SDCP 用来查保育、建筑高度等额外控制，要和 Master Plan 一起读。",
+      "GLS 是政府推出地块供发展的售地计划。"
+    ]
+  ],
+  [
+    "https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/gross-floor-area/",
+    [
+      "GPR = 总 GFA ÷ 地段面积，所以 2.8 × 2,000 = 5,600 m²。这是按题设算出的规划上限。",
+      "4,800 m² 相当于用 2.4 × 2,000。题设比率是 2.8。",
+      "2,800 m² 相当于把地段面积看成 1,000 m²。题设是 2,000 m²。",
+      "714 m² 约等于 2,000 ÷ 2.8。已知地段面积求 GFA，应乘以 GPR。"
+    ]
+  ],
+  [
+    "https://www.sla.gov.sg/regulatory/foreign-ownership-of-property/",
+    [
+      "PR 是永久居留身份。依据本法，未取得新加坡公民身份的 PR 属于 foreign person。",
+      "公民住在海外，公民身份仍是分类依据。",
+      "本题的 Singapore company 是法令定义的类别。仅在新加坡注册的公司仍需核对法定条件。",
+      "符合法令定义的 Singapore society 属于明确列出的例外。"
+    ]
+  ],
+  [
+    "https://www.sla.gov.sg/regulatory/foreign-ownership-of-property/",
+    [
+      "普通 condominium unit 属 SLA 列出的可无需申请本法批准的物业。",
+      "排屋是有地住宅，外国人购买须申请批准。",
+      "住宅空地本身属于受限类型，即使尚未建屋。",
+      "半独立洋房也是有地住宅，外国人购买须申请批准。"
+    ]
+  ],
+  [
+    "https://www.ura.gov.sg/guidelines/property-and-business-owners/property/renovating-private-residential-property/land-titled-residential/prevailing-planning-controls/",
+    [
+      "GCB 的最低地块面积是 1,400 m²，另有最低宽 18.5 m、深 30 m 的要求。",
+      "400 m² 是这张控制表中普通独立洋房的最低地块面积。",
+      "800 m² 低于 GCB 的 1,400 m² 最低面积。",
+      "即使地块有 1,800 m²，题目问的仍是最低门槛 1,400 m²。"
+    ]
+  ],
+  [
+    "https://www.ura.gov.sg/guidelines/circulars/dc25-05/",
+    [
+      "加建一个楼层超出本题的 A&A 分类。评估时要把「有没有增层」单独核对。",
+      "按题目只给出的改动，更换 30% 的梁未超过相应构件的 50% 判断线。整项工程仍须结合其他改动判断。",
+      "增加 20% 楼面未超过题目采用的新增面积比例判断线，前提是没有同时增加楼层或触发其他条件。",
+      "按题目只给出的改动，更换 40% 楼板未超过相应构件的比例判断线。"
+    ]
+  ],
+  [
+    "https://www.sla.gov.sg/articles/demystifying-the-lbc/",
+    [
+      "LBC 看应课费许可（chargeable consent）带来的土地价值提升，例如获准提高发展强度。",
+      "租金是持有期间的收入。LBC 的判断基准是许可所带来的土地增值。",
+      "转售利润本身并不会触发 LBC。先判断是否有应课费许可。",
+      "贷款金额由融资安排决定。LBC 依据许可及相应土地增值计算。"
+    ]
+  ],
+  [
+    "https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/residential/flats-condominiums/site-area/",
+    [
+      "按 URA 一般标准，condominium development 的最低地段面积是 4,000 m²。",
+      "1,000 m² 是 flats development 的一般最低地段面积。",
+      "600 m² 小于 flats 的一般最低面积，也小于 condominium 的最低面积。",
+      "10,000 m² 超过标准门槛。题目问一般最低值。"
+    ]
+  ],
+  [
+    "https://www.ura.gov.sg/guidelines/development-control/development-control-handbooks/gross-floor-area/",
+    [
+      "案例中地段为 1,000 m²，GPR 为 2.1。按题设 1,000 × 2.1 = 2,100 m²。",
+      "1,000 m² 是题干给的地段面积。总楼面还要乘以 2.1。",
+      "476 m² 约等于 1,000 ÷ 2.1。已知地段面积求 GFA 时要乘。",
+      "3,100 m² 相当于把地段面积又加到 2,100 m² 上，重复计入。"
+    ]
+  ],
+  [
+    "https://www.ura.gov.sg/guidelines/property-and-business-owners/property/renovating-private-residential-property/land-titled-residential/prevailing-planning-controls/",
+    [
+      "按题目指定的一般最低面积，普通独立洋房需 400 m²。380 m² 少了 20 m²。",
+      "200 m² 是普通半独立住宅等类型的最低地块面积。这里拟建的是独立洋房。",
+      "公民身份影响购置限制。地块能盖什么仍按适用的规划控制判断。",
+      "1,400 m² 是 GCB 的最低面积。题目问的是普通独立洋房。"
+    ]
+  ],
+  [
+    "https://www.sla.gov.sg/regulatory/foreign-ownership-of-property/",
+    [
+      "PR 在本法下属 foreign person。(i) 普通公寓单位及 (iii) 作商业用途的店屋可购买。(ii) 排屋及 (iv) 住宅空地须获批准。",
+      "这个组合误把 (ii) 排屋列入，并漏了 (iii) 商业店屋。",
+      "(ii) 排屋与 (iv) 住宅空地都是受限物业。",
+      "虽然 (i) 和 (iii) 合适，加入 (ii) 排屋就使组合错误。"
+    ]
+  ],
+  [
+    "https://www.ura.gov.sg/land-planning/master-plan/",
+    [
+      "两个空格须同时答对：Master Plan 具法定地位，且每 5 年检讨。",
+      "两个空格都不符。Master Plan 具法定地位，检讨周期是 5 年。",
+      "第一空对。第二空把 5 年写成 10 年。",
+      "第二空对。第一空应填 statutory，因为 Master Plan 是法定规划。"
+    ]
+  ]
+];
+
+function ownQuizExplanation(lesson, index, opts, why, order, pick){
+  const note=lesson===0&&LESSON_ONE_EXPLANATIONS[index];
+  if(!note)return h("p",null,why);
+  const [url,reasons]=note;
+  return h("div",{class:"option-explanations"},
+    h("p",null,h("b",null,"逐项解析")),
+    h("ul",null,order.map(o=>h("li",null,
+      h("b",null,...bi(opts[o])),
+      h("small",{class:"mute"},o===0?" · 正确答案":o===pick?" · 你的选择":""),
+      h("p",null,reasons[o])))),
+    h("a",{href:url,target:"_blank",rel:"noopener"},"查阅官方依据"));
+}
 
 function quiz(){
   const z=view.quiz;
@@ -1416,7 +1893,7 @@ function quiz(){
       h("div",{class:"opts"},z.order.map(o=>h("button",{class:"opt"+(done&&o===0?" right":done&&o===z.pick?" miss":""),disabled:done,onclick:()=>{
         z.pick=o;const good=o===0;if(good)z.right++;
         record(id,good);save();render()}},h("span",{class:"tx"},...bi(opts[o]),done&&o===z.pick&&o!==0&&h("small",{class:"sub"},"你的选择"))))),
-      done&&h("div",{class:"fb "+(ok?"ok":"no"),role:"status"},h("b",null,ok?"✓ 答对了":"✗ 答错了"),h("p",null,why)),
+      done&&h("div",{class:"fb "+(ok?"ok":"no"),role:"status"},h("b",null,ok?"✓ 答对了":"✗ 答错了"),ownQuizExplanation(l,i,opts,why,z.order,z.pick)),
       done&&h("button",{class:"btn pri act",onclick:()=>{z.k++;z.pick=null;z.order=null;render();scrollTo(0,0)}},z.k+1<z.ids.length?"下一题":"看结果"))];
 }
 function wrong(){
