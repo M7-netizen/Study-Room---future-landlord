@@ -178,6 +178,13 @@ details.lesson .bar{background:rgba(0,0,0,.25);height:9px}details.lesson .bar i{
 .chip{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.35}.chip>span{display:block;min-width:0;white-space:normal;overflow-wrap:anywhere}
 .act.flow{position:static}.fold .teaching-image{display:none}
 .chips.col{flex-direction:column}.chips.col .chip{width:100%;align-items:flex-start;text-align:left}
+.ia-note{background:#fff4c2;border:2px solid #e3c34a;border-radius:6px;padding:14px;margin:8px 0;font-weight:700;font-size:17px;box-shadow:2px 3px 0 rgba(0,0,0,.12)}.ia-note.placed{opacity:.6}
+.ia-arrow{text-align:center;font-size:22px;color:var(--mute);line-height:1;margin:2px 0}
+.ia-bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.ia-bin{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:6px;background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:8px;min-height:120px;cursor:pointer;color:var(--ink);font:inherit}
+.ia-bin:disabled{cursor:default;color:var(--ink)}.ia-bin.right{border-style:solid;border-color:var(--ok);background:var(--okbg)}.ia-bin.miss{border-style:solid;border-color:var(--bad);background:var(--badbg)}
+.ia-bin-h{display:block;font-size:14px;line-height:1.25;overflow-wrap:anywhere}.ia-bin-h>span{display:block}
+.ia-bin-body{display:flex;flex-direction:column;gap:4px}.ia-tag{font-size:11px;line-height:1.25;border-radius:6px;padding:4px 6px;background:#fff4c2;border:1px solid #e3c34a;overflow-wrap:anywhere}.ia-tag.bad{background:var(--badbg);border-color:var(--bad)}
 .ia-card{border:2px solid var(--ink);border-radius:14px;padding:14px;margin:8px 0;font-weight:700;font-size:17px}
 .ia-step{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}.ia-step p{margin:6px 0 0}.ia-conc{font-weight:700}
 .ia-steps{padding-left:22px;margin:0 0 12px}.ia-steps li{margin-bottom:10px}
@@ -7773,7 +7780,7 @@ function originalBookView(key,topic,group,concept){
   const holds=t=>concept&&t[4].includes(concept);
   return h("div",{class:"book"},h("h3",null,...pair("By topic","按主题一层层展开")),
     h("p",{class:"mute"},"按顺序点开：看图 → 读懂 → 记细节。一次只开一个主题。"),
-    T.map((t,i)=>{const [zh,en,deep,titles,cons]=t;return h("details",{class:"topic",open:topic===String(i)||holds(t)},
+    T.map((t,i)=>{const [zh,en,deep,titles,cons]=t;return h("details",{class:"topic",open:topic===String(i)||holds(t)||(i===0&&!!IA[key])},
       h("summary",null,h("i",{class:"num"},String(i+1)),h("span",null,...both(en,zh))),
       figView(key+":"+i),
       photoView(key+":"+i),
@@ -7782,53 +7789,574 @@ function originalBookView(key,topic,group,concept){
       deep.length>0&&h("div",{class:"layer"},h("h4",null,"读懂"),deep.flatMap(a=>deepBody(key,a))),
       cons.length>0&&h("div",{class:"layer"},h("h4",null,pair("In-depth notes","深入讲解")),cons.map(c=>conceptCard(c,concept))),
       (titles.length>0||i===T.length-1)&&h("div",{class:"layer detail"},h("h4",null,"记细节"),titles.map(t=>d.find(g=>g.t[0]===t)).filter(Boolean).map(g=>groupView(g,g.t[0]===group)),
-        i===T.length-1&&d.filter(g=>!T.some(t=>t[3].includes(g.t[0]))).map(g=>groupView(g))));}));
+        i===T.length-1&&d.filter(g=>!T.some(t=>t[3].includes(g.t[0]))).map(g=>groupView(g))),
+      IA[key]&&iaView(iaState(),key,i).length>0&&h("div",{class:"layer"},h("h4",null,pair("Try it","动手练一练")),...iaView(iaState(),key,i)));}),
+    IA[key]&&iaView(iaState(),key,"end"));
 }
 function bookView(key,topic,group,concept){return h("div",null,...extraVisuals(key),lessonNotes(key),originalBookView(key,topic,group,concept))}
 /* ---------- interactive practice for "看懂": small games instead of long reading ---------- */
 const IA={"0.1":[
-{id:"steps",type:"steps",title:["Worked example: one plot, five checks","跟着一块地走一遍：五关检查"],
- intro:["Example plot: 1,400 m², 18.5 m wide, 30 m deep, in a Good Class Bungalow area. The owner has a two-storey house and wants to add a storey. Tap through the five checks.","例子：一块 1,400 m²、宽 18.5 m、深 30 m 的地，在 GCB 区，业主有一栋两层屋，想再加一层。点“下一关”，看每一关怎么判断。"],
- takeaway:["Take-away: a landed-housing question usually tests only ONE of these five checks. First work out which check it is asking, then recall only that check's numbers.","重点：有地住宅的题，通常只考这五关里的其中一关。先判断题目在问哪一关，再只回想那一关的数字，不用整单元一起背。"],
- steps:[[["Check 1 · House type","第 1 关 · 房型"],["1,400 m², width 18.5 m, depth 30 m: this matches the GCB line of the staircase.","1,400 m²、宽 18.5 m、深 30 m：对上“楼梯”最上面的 GCB。"],["→ It is a GCB plot.","→ 这是 GCB 地块。"]],
- [["Check 2 · Which area","第 2 关 · 什么区域"],["It is in a designated landed housing area, which has no GPR and is controlled by storeys.","它在指定有地住宅区，那里没有容积率，按层数控制。"],["→ No GPR, and no apartments.","→ 没有容积率，不能盖公寓。"]],
- [["Check 3 · Height","第 3 关 · 高度"],["Two storeys are 12 m overall; three storeys are 15.5 m. First confirm how many storeys the area allows.","两层总高 12 m，三层 15.5 m。先确认这个区指定可以盖几层。"],["→ Adding a storey means a 15.5 m limit, if three storeys are allowed.","→ 加到三层，高度上限 15.5 m（前提是该区允许三层）。"]],
- [["Check 4 · Coverage and setbacks","第 4 关 · 覆盖率与退缩"],["A GCB has a 45% total coverage cap (35% sub-cap) and setbacks of 7.5 / 3 / 3 m (front / side / rear).","GCB 总覆盖率上限 45%（分项 35%），退缩 前／侧／后 7.5／3／3 m。"],["→ On 1,400 m² the 45% cap is 630 m².","→ 1,400 m² 的 45% 是 630 m²。"]],
- [["Check 5 · Type of works","第 5 关 · 工程类别"],["A&A must keep structure ≤ 50%, floor area ≤ 50% and add no storey.","A&A 要同时满足：结构 ≤50%、增加楼面 ≤50%、不加层。"],["→ Adding a storey is not A&A. It is reconstruction (partial retention).","→ 加一层就不是 A&A，属于重建（部分保留）。"]]]},
-{id:"ladder",type:"ladder",ask:["Tap the number that fits the highlighted house type.","点右边的数字，填进高亮的那一行。"],title:["Number staircase: minimum plot area","数字下楼梯：最小地块面积"],unit:"m²",
- rows:[["Good Class Bungalow","优质洋房 GCB","1,400"],["Detached (bungalow)","独立洋房","400"],["Semi-D and Type I corner terrace","半独立、排屋一型角头","200"],["Type I intermediate terrace","排屋一型中间","150"],["Type II terrace","排屋二型","80"]],
- chips:["200","80","1,400","150","400"],
- after:["Staircase: 1400 → 400 → 200 → 150 → 80. A GCB also needs width 18.5 m and depth 30 m.","楼梯：1400 → 400 → 200 → 150 → 80。GCB 另要宽 18.5 m、深 30 m。"]},
-{id:"sort",type:"sort",title:["Sort it: coverage and setbacks","点选分类：覆盖率与退缩"],
- cats:[["Detached bungalow","独立洋房"],["GCB","GCB"],["Not limited (neither)","不受这条限制（两者都不是）"]],ask:["Which one has this rule? Tap an answer.","这条规定属于哪一种？点一个答案。"],
- items:[["Total coverage cap 45% (sub-cap 35%)","总覆盖率上限 45%（分项 35%）",1,["GCB: 45% overall, 35% sub-cap.","GCB 是 45%，分项 35%。"]],
- ["Total coverage cap 50% (sub-cap 40%)","总覆盖率上限 50%（分项 40%）",0,["Detached bungalow: 50% overall, 40% sub-cap.","独立洋房是 50%，分项 40%。"]],
- ["Setbacks front / side / rear 7.5 / 3 / 3 m","退缩 前／侧／后 7.5／3／3 m",1,["GCB has 3 m on the sides and rear.","GCB 的侧、后退缩是 3 m。"]],
- ["Setbacks front / side / rear 7.5 / 2 / 2 m","退缩 前／侧／后 7.5／2／2 m",0,["Detached bungalow has 2 m on the sides and rear.","独立洋房的侧、后退缩是 2 m。"]],
- ["Is there a coverage cap for terrace houses?","排屋有覆盖率上限吗？",2,["No. Only detached houses and GCBs have a coverage cap.","没有。只有独立洋房和 GCB 限覆盖率。"]]]},
-{id:"scn",type:"mc",title:["What would you tell the client?","情景小判断：你会怎么答客户？"],qs:[
- {q:["A client wants to buy a 1,500 m² plot that is 18 m wide and says it is a GCB plot.","客户想买一块 1,500 m²、宽 18 m 的地，说是 GCB 地块。"],
-  o:[["Qualifies: 1,500 m² is above 1,400 m²","符合：1,500 m² 超过 1,400 m²",0],["Not enough: a GCB also needs width 18.5 m (and depth 30 m)","不够：GCB 还要宽 18.5 m（深 30 m）",1],["Qualifies if it is a corner plot","如果是角头地就符合",0]],
-  w:["Area, width and depth are separate tests, and all must be met.","面积、宽度、深度是分开的三关，要同时满足。"]},
- {q:["The owner of a two-storey house wants to add one more storey and calls it an A&A.","两层屋业主想再加一层，还说这是加建改建（A&A）。"],
-  o:[["Still A&A if floor area grows by no more than 50%","只要增加楼面不超过 50%，仍是 A&A",0],["Not A&A: adding a storey makes it reconstruction (partial retention)","不是 A&A：加层就属于重建（部分保留）",1],["It must be a full demolition and rebuild","必须全拆重建",0]],
-  w:["A&A has three gates: structure ≤ 50%, floor area ≤ 50%, no extra storey.","A&A 有三关：结构 ≤50%、增加楼面 ≤50%、不加层。"]},
- {q:["A plot sits in a designated landed housing area. The client asks for the GPR and whether apartments can be built.","地块在指定有地住宅区，客户问容积率是多少、能不能盖公寓。"],
-  o:[["GPR is 1.4 and apartments are allowed","容积率 1.4，可以盖公寓",0],["No GPR there; storeys control it, and apartments cannot be built","那里没有容积率，按层数控制，不能盖公寓",1],["No GPR, but low-rise apartments are fine","没有容积率，但低层公寓可以",0]],
-  w:["Designated landed housing areas have no GPR and are not for apartments.","指定有地住宅区没有容积率，也不是用来盖公寓的。"]},
- {q:["Residents of a strata landed project share the access road and facilities. Who looks after the common parts?","分层有地住宅项目的住户共用车道和设施，公共部分谁管？"],
-  o:[["The MCST","管理委员会 MCST",1],["URA","URA",0],["Each owner, for the part in front of their house","每位业主管自家门前那一段",0]],
-  w:["Like a condominium, common property is run by the MCST.","产权像公寓，公共部分由 MCST 管。"]}]},
-{id:"num",type:"mc",title:["Number drill","数字小测"],qs:[
- {q:["Overall height of a two-storey house","两层屋的总高"],o:[["10 m","10 m",0],["12 m","12 m",1],["15.5 m","15.5 m",0]],w:["Two storeys 12 m, three storeys 15.5 m.","两层 12 m，三层 15.5 m。"]},
- {q:["Overall height of a three-storey house","三层屋的总高"],o:[["12 m","12 m",0],["15.5 m","15.5 m",1],["18 m","18 m",0]],w:["Two storeys 12 m, three storeys 15.5 m.","两层 12 m，三层 15.5 m。"]},
- {q:["Total coverage cap of a detached bungalow","独立洋房的总覆盖率上限"],o:[["40%","40%",0],["45%","45%",0],["50%","50%",1]],w:["50% overall; 40% is its sub-cap.","总上限 50%；40% 是分项。"]},
- {q:["Total coverage cap of a GCB","GCB 的总覆盖率上限"],o:[["35%","35%",0],["45%","45%",1],["50%","50%",0]],w:["45% overall; 35% is its sub-cap.","总上限 45%；35% 是分项。"]},
- {q:["Minimum communal open space in strata landed housing (share of the site)","分层有地住宅最少公共空地（占地段）"],o:[["25%","25%",0],["45%","45%",1],["50%","50%",0]],w:["45% of the site; of that, greenery is at least 25% of the net site area.","地段的 45%；其中绿化至少占净地块面积 25%。"]},
- {q:["Minimum number of units in one row of strata terraces","分层排屋一排至少几户"],o:[["2","2",0],["3","3",1],["4","4",0]],w:["A row of strata terraces has at least 3 units.","分层排屋一排至少 3 户。"]},
- {q:["Front setback of 7.5 m applies to roads of category…","前退缩 7.5 m 适用于第几类道路"],o:[["1–2","第 1–2 类",0],["3–5","第 3–5 类",1],["all","所有道路",0]],w:["7.5 m front setback: category 3 to 5 roads.","前退缩 7.5 m 适用于第 3–5 类道路。"]}]}
+ {
+  "id": "ladder",
+  "type": "ladder",
+  "ask": [
+   "Tap the number that fits the highlighted house type.",
+   "点右边的数字，填进高亮的那一行。"
+  ],
+  "title": [
+   "Number staircase: minimum plot area",
+   "数字下楼梯：最小地块面积"
+  ],
+  "unit": "m²",
+  "rows": [
+   [
+    "Good Class Bungalow",
+    "优质洋房 GCB",
+    "1,400"
+   ],
+   [
+    "Detached (bungalow)",
+    "独立洋房",
+    "400"
+   ],
+   [
+    "Semi-D and Type I corner terrace",
+    "半独立、排屋一型角头",
+    "200"
+   ],
+   [
+    "Type I intermediate terrace",
+    "排屋一型中间",
+    "150"
+   ],
+   [
+    "Type II terrace",
+    "排屋二型",
+    "80"
+   ]
+  ],
+  "chips": [
+   "200",
+   "80",
+   "1,400",
+   "150",
+   "400"
+  ],
+  "after": [
+   "Staircase: 1400 → 400 → 200 → 150 → 80. A GCB also needs width 18.5 m and depth 30 m.",
+   "楼梯：1400 → 400 → 200 → 150 → 80。GCB 另要宽 18.5 m、深 30 m。"
+  ],
+  "at": 0
+ },
+ {
+  "id": "scnA",
+  "type": "mc",
+  "at": 0,
+  "title": [
+   "What would you tell the client?",
+   "情景小判断：你会怎么答客户？"
+  ],
+  "qs": [
+   {
+    "q": [
+     "A client wants to buy a 1,500 m² plot that is 18 m wide and says it is a GCB plot.",
+     "客户想买一块 1,500 m²、宽 18 m 的地，说是 GCB 地块。"
+    ],
+    "o": [
+     [
+      "Qualifies: 1,500 m² is above 1,400 m²",
+      "符合：1,500 m² 超过 1,400 m²",
+      0
+     ],
+     [
+      "Not enough: a GCB also needs width 18.5 m (and depth 30 m)",
+      "不够：GCB 还要宽 18.5 m（深 30 m）",
+      1
+     ],
+     [
+      "Qualifies if it is a corner plot",
+      "如果是角头地就符合",
+      0
+     ]
+    ],
+    "w": [
+     "Area, width and depth are separate tests, and all must be met.",
+     "面积、宽度、深度是分开的三关，要同时满足。"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "strata",
+  "type": "mc",
+  "at": 1,
+  "title": [
+   "Strata landed quick check",
+   "分层有地住宅小测"
+  ],
+  "qs": [
+   {
+    "q": [
+     "Residents of a strata landed project share the access road and facilities. Who looks after the common parts?",
+     "分层有地住宅项目的住户共用车道和设施，公共部分谁管？"
+    ],
+    "o": [
+     [
+      "The MCST",
+      "管理委员会 MCST",
+      1
+     ],
+     [
+      "URA",
+      "URA",
+      0
+     ],
+     [
+      "Each owner, for the part in front of their house",
+      "每位业主管自家门前那一段",
+      0
+     ]
+    ],
+    "w": [
+     "Like a condominium, common property is run by the MCST.",
+     "产权像公寓，公共部分由 MCST 管。"
+    ]
+   },
+   {
+    "q": [
+     "Minimum communal open space in strata landed housing (share of the site)",
+     "分层有地住宅最少公共空地（占地段）"
+    ],
+    "o": [
+     [
+      "25%",
+      "25%",
+      0
+     ],
+     [
+      "45%",
+      "45%",
+      1
+     ],
+     [
+      "50%",
+      "50%",
+      0
+     ]
+    ],
+    "w": [
+     "45% of the site; of that, greenery is at least 25% of the net site area.",
+     "地段的 45%；其中绿化至少占净地块面积 25%。"
+    ]
+   },
+   {
+    "q": [
+     "Minimum number of units in one row of strata terraces",
+     "分层排屋一排至少几户"
+    ],
+    "o": [
+     [
+      "2",
+      "2",
+      0
+     ],
+     [
+      "3",
+      "3",
+      1
+     ],
+     [
+      "4",
+      "4",
+      0
+     ]
+    ],
+    "w": [
+     "A row of strata terraces has at least 3 units.",
+     "分层排屋一排至少 3 户。"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sort",
+  "type": "sort",
+  "title": [
+   "Sort it: coverage and setbacks",
+   "点选分类：覆盖率与退缩"
+  ],
+  "cats": [
+   [
+    "Detached bungalow",
+    "独立洋房"
+   ],
+   [
+    "GCB",
+    "GCB"
+   ],
+   [
+    "No such limit",
+    "没有这条限制"
+   ]
+  ],
+  "ask": [
+   "Which box does this rule belong in? Tap a box.",
+   "这条规定该放进哪个箱子？点下面的箱子。"
+  ],
+  "items": [
+   [
+    "Total coverage cap 45% (sub-cap 35%)",
+    "总覆盖率上限 45%（分项 35%）",
+    1,
+    [
+     "GCB: 45% overall, 35% sub-cap.",
+     "GCB 是 45%，分项 35%。"
+    ]
+   ],
+   [
+    "Total coverage cap 50% (sub-cap 40%)",
+    "总覆盖率上限 50%（分项 40%）",
+    0,
+    [
+     "Detached bungalow: 50% overall, 40% sub-cap.",
+     "独立洋房是 50%，分项 40%。"
+    ]
+   ],
+   [
+    "Setbacks front / side / rear 7.5 / 3 / 3 m",
+    "退缩 前／侧／后 7.5／3／3 m",
+    1,
+    [
+     "GCB has 3 m on the sides and rear.",
+     "GCB 的侧、后退缩是 3 m。"
+    ]
+   ],
+   [
+    "Setbacks front / side / rear 7.5 / 2 / 2 m",
+    "退缩 前／侧／后 7.5／2／2 m",
+    0,
+    [
+     "Detached bungalow has 2 m on the sides and rear.",
+     "独立洋房的侧、后退缩是 2 m。"
+    ]
+   ],
+   [
+    "Is there a coverage cap for terrace houses?",
+    "排屋有覆盖率上限吗？",
+    2,
+    [
+     "No. Only detached houses and GCBs have a coverage cap.",
+     "没有。只有独立洋房和 GCB 限覆盖率。"
+    ]
+   ]
+  ],
+  "at": 2
+ },
+ {
+  "id": "scnB",
+  "type": "mc",
+  "at": 2,
+  "title": [
+   "What would you tell the client?",
+   "情景小判断：你会怎么答客户？"
+  ],
+  "qs": [
+   {
+    "q": [
+     "The owner of a two-storey house wants to add one more storey and calls it an A&A.",
+     "两层屋业主想再加一层，还说这是加建改建（A&A）。"
+    ],
+    "o": [
+     [
+      "Still A&A if floor area grows by no more than 50%",
+      "只要增加楼面不超过 50%，仍是 A&A",
+      0
+     ],
+     [
+      "Not A&A: adding a storey makes it reconstruction (partial retention)",
+      "不是 A&A：加层就属于重建（部分保留）",
+      1
+     ],
+     [
+      "It must be a full demolition and rebuild",
+      "必须全拆重建",
+      0
+     ]
+    ],
+    "w": [
+     "A&A has three gates: structure ≤ 50%, floor area ≤ 50%, no extra storey.",
+     "A&A 有三关：结构 ≤50%、增加楼面 ≤50%、不加层。"
+    ]
+   },
+   {
+    "q": [
+     "A plot sits in a designated landed housing area. The client asks for the GPR and whether apartments can be built.",
+     "地块在指定有地住宅区，客户问容积率是多少、能不能盖公寓。"
+    ],
+    "o": [
+     [
+      "GPR is 1.4 and apartments are allowed",
+      "容积率 1.4，可以盖公寓",
+      0
+     ],
+     [
+      "No GPR there; storeys control it, and apartments cannot be built",
+      "那里没有容积率，按层数控制，不能盖公寓",
+      1
+     ],
+     [
+      "No GPR, but low-rise apartments are fine",
+      "没有容积率，但低层公寓可以",
+      0
+     ]
+    ],
+    "w": [
+     "Designated landed housing areas have no GPR and are not for apartments.",
+     "指定有地住宅区没有容积率，也不是用来盖公寓的。"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "numB",
+  "type": "mc",
+  "at": 2,
+  "title": [
+   "Number drill",
+   "数字小测"
+  ],
+  "qs": [
+   {
+    "q": [
+     "Overall height of a two-storey house",
+     "两层屋的总高"
+    ],
+    "o": [
+     [
+      "10 m",
+      "10 m",
+      0
+     ],
+     [
+      "12 m",
+      "12 m",
+      1
+     ],
+     [
+      "15.5 m",
+      "15.5 m",
+      0
+     ]
+    ],
+    "w": [
+     "Two storeys 12 m, three storeys 15.5 m.",
+     "两层 12 m，三层 15.5 m。"
+    ]
+   },
+   {
+    "q": [
+     "Overall height of a three-storey house",
+     "三层屋的总高"
+    ],
+    "o": [
+     [
+      "12 m",
+      "12 m",
+      0
+     ],
+     [
+      "15.5 m",
+      "15.5 m",
+      1
+     ],
+     [
+      "18 m",
+      "18 m",
+      0
+     ]
+    ],
+    "w": [
+     "Two storeys 12 m, three storeys 15.5 m.",
+     "两层 12 m，三层 15.5 m。"
+    ]
+   },
+   {
+    "q": [
+     "Total coverage cap of a detached bungalow",
+     "独立洋房的总覆盖率上限"
+    ],
+    "o": [
+     [
+      "40%",
+      "40%",
+      0
+     ],
+     [
+      "45%",
+      "45%",
+      0
+     ],
+     [
+      "50%",
+      "50%",
+      1
+     ]
+    ],
+    "w": [
+     "50% overall; 40% is its sub-cap.",
+     "总上限 50%；40% 是分项。"
+    ]
+   },
+   {
+    "q": [
+     "Total coverage cap of a GCB",
+     "GCB 的总覆盖率上限"
+    ],
+    "o": [
+     [
+      "35%",
+      "35%",
+      0
+     ],
+     [
+      "45%",
+      "45%",
+      1
+     ],
+     [
+      "50%",
+      "50%",
+      0
+     ]
+    ],
+    "w": [
+     "45% overall; 35% is its sub-cap.",
+     "总上限 45%；35% 是分项。"
+    ]
+   },
+   {
+    "q": [
+     "Front setback of 7.5 m applies to roads of category…",
+     "前退缩 7.5 m 适用于第几类道路"
+    ],
+    "o": [
+     [
+      "1–2",
+      "第 1–2 类",
+      0
+     ],
+     [
+      "3–5",
+      "第 3–5 类",
+      1
+     ],
+     [
+      "all",
+      "所有道路",
+      0
+     ]
+    ],
+    "w": [
+     "7.5 m front setback: category 3 to 5 roads.",
+     "前退缩 7.5 m 适用于第 3–5 类道路。"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "steps",
+  "type": "steps",
+  "title": [
+   "Putting it together: one plot, five checks",
+   "综合：跟着一块地走一遍五关检查"
+  ],
+  "intro": [
+   "Example plot: 1,400 m², 18.5 m wide, 30 m deep, in a Good Class Bungalow area. The owner has a two-storey house and wants to add a storey. Tap through the five checks.",
+   "例子：一块 1,400 m²、宽 18.5 m、深 30 m 的地，在 GCB 区，业主有一栋两层屋，想再加一层。点“下一关”，看每一关怎么判断。"
+  ],
+  "takeaway": [
+   "Take-away: a landed-housing question usually tests only ONE of these five checks. First work out which check it is asking, then recall only that check's numbers.",
+   "重点：有地住宅的题，通常只考这五关里的其中一关。先判断题目在问哪一关，再只回想那一关的数字，不用整单元一起背。"
+  ],
+  "steps": [
+   [
+    [
+     "Check 1 · House type",
+     "第 1 关 · 房型"
+    ],
+    [
+     "1,400 m², width 18.5 m, depth 30 m: this matches the GCB line of the staircase.",
+     "1,400 m²、宽 18.5 m、深 30 m：对上“楼梯”最上面的 GCB。"
+    ],
+    [
+     "→ It is a GCB plot.",
+     "→ 这是 GCB 地块。"
+    ]
+   ],
+   [
+    [
+     "Check 2 · Which area",
+     "第 2 关 · 什么区域"
+    ],
+    [
+     "It is in a designated landed housing area, which has no GPR and is controlled by storeys.",
+     "它在指定有地住宅区，那里没有容积率，按层数控制。"
+    ],
+    [
+     "→ No GPR, and no apartments.",
+     "→ 没有容积率，不能盖公寓。"
+    ]
+   ],
+   [
+    [
+     "Check 3 · Height",
+     "第 3 关 · 高度"
+    ],
+    [
+     "Two storeys are 12 m overall; three storeys are 15.5 m. First confirm how many storeys the area allows.",
+     "两层总高 12 m，三层 15.5 m。先确认这个区指定可以盖几层。"
+    ],
+    [
+     "→ Adding a storey means a 15.5 m limit, if three storeys are allowed.",
+     "→ 加到三层，高度上限 15.5 m（前提是该区允许三层）。"
+    ]
+   ],
+   [
+    [
+     "Check 4 · Coverage and setbacks",
+     "第 4 关 · 覆盖率与退缩"
+    ],
+    [
+     "A GCB has a 45% total coverage cap (35% sub-cap) and setbacks of 7.5 / 3 / 3 m (front / side / rear).",
+     "GCB 总覆盖率上限 45%（分项 35%），退缩 前／侧／后 7.5／3／3 m。"
+    ],
+    [
+     "→ On 1,400 m² the 45% cap is 630 m².",
+     "→ 1,400 m² 的 45% 是 630 m²。"
+    ]
+   ],
+   [
+    [
+     "Check 5 · Type of works",
+     "第 5 关 · 工程类别"
+    ],
+    [
+     "A&A must keep structure ≤ 50%, floor area ≤ 50% and add no storey.",
+     "A&A 要同时满足：结构 ≤50%、增加楼面 ≤50%、不加层。"
+    ],
+    [
+     "→ Adding a storey is not A&A. It is reconstruction (partial retention).",
+     "→ 加一层就不是 A&A，属于重建（部分保留）。"
+    ]
+   ]
+  ],
+  "at": "end"
+ }
 ]};
+IA["0.0"]=[{"id": "agency", "type": "sort", "at": 0, "title": ["Which ministry is it under?", "机构归哪个部？"], "ask": ["Which ministry does this agency belong to? Tap a box.", "这个机构归哪个部？点下面的箱子。"], "cats": [["MND", "MND 国家发展部"], ["MinLaw", "MinLaw 律政部"], ["MTI", "MTI 贸工部"], ["MSE", "MSE 永续发展与环境部"]], "items": [["URA (planning)", "URA 市区重建局（规划）", 0, ["URA is under MND, together with HDB, BCA, CEA and NParks.", "URA 属 MND，同属 MND 的还有 HDB、BCA、CEA、NParks。"]], ["SLA (land and titles)", "SLA 土地管理局（法律与地契）", 1, ["SLA is under MinLaw.", "SLA 属律政部。"]], ["JTC (industrial)", "JTC 裕廊集团（工业）", 2, ["Industry sits with MTI, so JTC is under MTI.", "工业归贸工部，JTC 属 MTI。"]], ["NEA (environment)", "NEA 国家环境局", 3, ["NEA, SFA and PUB are under MSE.", "NEA、SFA、PUB 都属 MSE。"]], ["CEA (estate agents)", "CEA 房地产中介局", 0, ["CEA is under MND.", "CEA 属 MND。"]], ["PUB (water)", "PUB 水务局", 3, ["PUB is under MSE.", "PUB 属 MSE。"]], ["HDB (public housing)", "HDB 建屋发展局", 0, ["HDB is under MND.", "HDB 属 MND。"]], ["SFA (food)", "SFA 新加坡食品局", 3, ["SFA is under MSE.", "SFA 属 MSE。"]]]}, {"id": "ideas", "type": "mc", "at": 0, "title": ["Quick check: SLA Ideas Tender", "小测：SLA 创意招标"], "qs": [{"q": ["Who runs the Ideas Tender Scheme?", "创意招标计划由谁办？"], "o": [["SLA", "新加坡土地管理局 SLA", 1], ["URA", "URA", 0], ["JTC", "JTC", 0]], "w": ["It is an SLA scheme for state properties.", "这是 SLA 针对国有产业的计划。"]}, {"q": ["What makes it different from an ordinary tender?", "它和一般招标的区别？"], "o": [["Bidders can propose new or alternative uses, not only the preset ones", "可以提出新的或替代的用途，不限于预设用途", 1], ["Only the highest price wins", "只看最高价", 0], ["Only for foreign companies", "只给外国公司", 0]], "w": ["The idea comes first, not a rigid preset use.", "先看创意，而不是死板的用途。"]}]}, {"id": "plans", "type": "mc", "at": 1, "title": ["Number drill: the two plans", "数字小测：两份规划"], "qs": [{"q": ["Long-Term Plan: how far ahead does it look?", "长期蓝图的跨度？"], "o": [["10 years", "10 years", 0], ["50 years", "50 years", 1], ["10–15 years", "10–15 years", 0]], "w": ["Long-Term Plan: 50 years, reviewed every 10 years.", "长期蓝图：50 年，每 10 年检讨。"]}, {"q": ["Master Plan: how often is it reviewed?", "总体规划多久检讨一次？"], "o": [["every 5 years", "every 5 years", 1], ["every 10 years", "every 10 years", 0], ["every 15 years", "every 15 years", 0]], "w": ["Master Plan: 10–15 years ahead, reviewed every 5 years.", "总体规划：10–15 年，每 5 年检讨。"]}, {"q": ["What must you read together with the Master Plan map?", "看总规地图要配什么一起读？"], "o": [["The Written Statement", "书面说明 Written Statement", 1], ["The CUP CLUB table", "CUP CLUB 表", 0], ["The Long-Term Plan", "长期蓝图", 0]], "w": ["The map shows zoning and GPR; the Written Statement gives the rules.", "地图标出分区和容积率，规则在书面说明里。"]}]}, {"id": "cupclub", "type": "mc", "at": 1, "title": ["CUP CLUB: seven SDCP layers", "CUP CLUB：SDCP 的 7 个图层"], "qs": [{"q": ["Which layer does the letter L stand for?", "字母 L 是哪个图层？"], "o": [["Landed housing areas", "有地住宅区", 1], ["Connectivity", "连通性", 0], ["Underground space", "地下空间", 0]], "w": ["C-U-P-C-L-U-B: L is Landed housing areas.", "L 是有地住宅区。"]}, {"q": ["Which layer does the letter B stand for?", "字母 B 是哪个图层？"], "o": [["Building height", "建筑高度", 1], ["Conservation areas and monuments", "保留区与古迹", 0], ["Parks, waterbodies and public space", "公园、水体与公共空间", 0]], "w": ["B is Building height.", "B 是建筑高度。"]}, {"q": ["Which layer does the letter P stand for?", "字母 P 是哪个图层？"], "o": [["Parks, waterbodies and public space", "公园、水体与公共空间", 1], ["Urban design", "城市设计", 0], ["Landed housing areas", "有地住宅区", 0]], "w": ["P is Parks, waterbodies and public space.", "P 是公园、水体与公共空间。"]}]}, {"id": "zoning", "type": "mc", "at": 2, "title": ["Number drill: zoning", "数字小测：分区"], "qs": [{"q": ["Nuisance buffer distance for B2", "B2 的滋扰缓冲距离"], "o": [["50 m", "50 m", 0], ["100 m", "100 m", 1], ["60 m", "60 m", 0]], "w": ["B1 is 50 m, B2 is 100 m.", "B1 50 m，B2 100 m。"]}, {"q": ["Industrial zone split between main and ancillary use", "工业区主要用途和辅助用途的比例"], "o": [["Main ≥ 60%, ancillary ≤ 40%", "主要 ≥60%、辅助 ≤40%", 1], ["Main ≥ 40%, ancillary ≤ 60%", "主要 ≥40%、辅助 ≤60%", 0], ["Main ≥ 85%, ancillary ≤ 15%", "主要 ≥85%、辅助 ≤15%", 0]], "w": ["60:40 of GFA, for both B1 and B2.", "B1 和 B2 都是 GFA 的 60:40。"]}, {"q": ["B1 site, GPR 2.5, 1,000 m². Maximum ancillary GFA?", "B1 地 1,000 m²、容积率 2.5，辅助用途最多多少 GFA？"], "o": [["1,500 m²", "1,500 m²", 0], ["1,000 m²", "1,000 m²", 1], ["2,500 m²", "2,500 m²", 0]], "w": ["GFA is 2,500 m²: industrial ≥ 1,500, ancillary ≤ 1,000.", "GFA 2,500 m²：工业 ≥1,500，辅助 ≤1,000。"]}, {"q": ["Business Park zone, 85% business park part: main use is at least what share of total GFA?", "商业园区里商业园部分占 85%：主要用途至少占总 GFA 的多少？"], "o": [["60%", "60%", 0], ["51%", "51%", 1], ["34%", "34%", 0]], "w": ["85% × 60% = 51%; ancillary ≤ 34%; White ≤ 15%.", "85%×60% = 51%；辅助 ≤34%；White ≤15%。"]}, {"q": ["Plot ratio label 3.0 [B1 - 2.5] W. How much is White?", "容积率标注 3.0 [B1 - 2.5] W，White 部分多少？"], "o": [["0.5", "0.5", 1], ["2.5", "2.5", 0], ["3.0", "3.0", 0]], "w": ["3.0 − 2.5 = 0.5 is White; the B1 part still follows 60:40.", "3.0 − 2.5 = 0.5 是 White；B1 部分仍要 60:40。"]}, {"q": ["Mixed residential and commercial zone: commercial share", "住商混合区的商业比例"], "o": [["at most 40%", "最多 40%", 1], ["at least 60%", "至少 60%", 0], ["at most 60%", "最多 60%", 0]], "w": ["Commercial ≤ 40%, residential ≥ 60%; commercial sits on low floors, not above homes.", "商业 ≤40%、住宅 ≥60%；商业放低楼层，不可在住宅之上。"]}, {"q": ["Hotel zone: hotel use must be at least…", "酒店区的酒店用途至少…"], "o": [["40%", "40%", 0], ["60%", "60%", 1], ["85%", "85%", 0]], "w": ["Hotel ≥ 60%, other commercial ≤ 40%.", "酒店 ≥60%，其他商业 ≤40%。"]}, {"q": ["Where can a childcare centre be an ancillary use?", "托儿中心可作辅助用途的是哪个区？"], "o": [["B1 only", "只限 B1", 1], ["B2 only", "只限 B2", 0], ["B1 and B2", "B1 和 B2 都可以", 0]], "w": ["Childcare centre: B1 only, as an ancillary use.", "托儿中心只限 B1（作辅助用途）。"]}]}, {"id": "civic", "type": "sort", "at": 2, "title": ["Civic, community or cultural?", "民事、社区还是文化？"], "ask": ["Which kind of institution is it? Tap a box.", "这属于哪一类机构？点下面的箱子。"], "cats": [["Civic", "民事机构"], ["Community", "社区机构"], ["Cultural", "文化机构"]], "items": [["Court", "法院", 0, ["Civic: courts, police stations, fire stations, prisons.", "民事：法院、警署、消防局、监狱。"]], ["Clan association", "会馆宗亲会", 1, ["Community: clan associations, community clubs, welfare homes, childcare, funeral parlours.", "社区：会馆宗亲会、民众俱乐部、福利院舍、托儿所、殡仪馆。"]], ["Museum", "博物馆", 2, ["Cultural: performing arts centres, libraries, museums, galleries.", "文化：表演艺术中心、图书馆、博物馆、画廊。"]], ["Fire station", "消防局", 0, ["Civic institution.", "民事机构。"]], ["Funeral parlour", "殡仪馆", 1, ["Community institution.", "社区机构。"]], ["Library", "图书馆", 2, ["Cultural institution.", "文化机构。"]], ["Police station", "警署", 0, ["Civic institution.", "民事机构。"]], ["Childcare centre", "托儿所", 1, ["Community institution.", "社区机构。"]]]}, {"id": "gfa", "type": "mc", "at": 3, "title": ["Number and rule drill: floor area", "数字与规则小测：楼面面积"], "qs": [{"q": ["GPR 2.8, site area 2,000 m². Maximum GFA?", "容积率 2.8、地段 2,000 m²，GFA 上限？"], "o": [["4,800 m²", "4,800 m²", 0], ["5,600 m²", "5,600 m²", 1], ["714 m²", "714 m²", 0]], "w": ["GFA = GPR × site area = 2.8 × 2,000 = 5,600 m².", "GFA = 容积率 × 地段面积 = 2.8 × 2,000 = 5,600 m²。"]}, {"q": ["Walls are measured to…", "墙的面积量到哪里？"], "o": [["the centre line of the wall", "墙的中线", 1], ["the inner face", "墙的内侧", 0], ["the outer face", "墙的外侧", 0]], "w": ["Since 1 June 2023 GFA measurement is harmonised: walls to the centre line.", "2023-06-01 起统一量法：墙量到中线。"]}, {"q": ["Is a void (double-height space) counted as floor area?", "挑空（void）算不算面积？"], "o": [["No", "不算", 1], ["Yes", "算", 0]], "w": ["A void is not counted as floor area; strata area is counted in GFA.", "挑空不算分层面积；分层面积计入 GFA。"]}, {"q": ["NLA counts…", "可出租面积 NLA 只算…"], "o": [["only the part exclusively used by the tenant", "只算租户独占的部分", 1], ["the whole building", "整栋楼", 0], ["common areas too", "连公共区域", 0]], "w": ["NLA is the tenant's exclusive area only.", "NLA 只算租户独占部分。"]}, {"q": ["LBC replaced which three charges?", "LBC 取代了哪三项？"], "o": [["Development charge, differential premium, temporary development levy", "发展费、差额地价、临时发展税", 1], ["Stamp duty, property tax, GST", "印花税、产业税、消费税", 0], ["Land premium, lease top-up, conservation levy", "地价、补地契年期、保留税", 0]], "w": ["LBC replaced the three older charges.", "LBC 取代发展费、差额地价、临时发展税。"]}]}, {"id": "useclass", "type": "sort", "at": 4, "title": ["Sort the 18 Use Classes", "把 18 类用途分组"], "ask": ["Which group does this use belong to? Tap a box.", "这个用途属于哪一组？点下面的箱子。"], "cats": [["Sell · eat · office", "买卖·吃喝·办公"], ["Leisure & sport", "娱乐·运动"], ["Industry & storage", "工业·仓储"], ["Care · community · school", "照护·社区·学校"]], "items": [["Shop (Class 1)", "商店（第 1 类）", 0, ["Class 1, 2, 3, 5 and 16 are everyday shophouse and mall uses.", "第 1、2、3、5、16 类是店屋、商场里天天见的用途。"]], ["Night club (Class 15)", "夜总会（第 15 类）", 1, ["Leisure & sport: 4, 6, 14, 15, 17.", "娱乐·运动：4、6、14、15、17。"]], ["Warehouse (Class 10)", "仓库（第 10 类）", 2, ["Industry & storage: 7, 8, 9, 10 in a row.", "工业·仓储：7、8、9、10 连号。"]], ["Childcare centre (Class 12)", "托儿中心（第 12 类）", 3, ["Care · community · school: 11, 12, 13, 18.", "照护·社区·学校：11、12、13、18。"]], ["Restaurant (Class 3)", "餐馆（第 3 类）", 0, ["Restaurant includes coffee shops and food courts, not bars.", "餐馆含咖啡店、美食阁；不含酒吧、食堂。"]], ["Cinema or theatre (Class 6)", "戏院／剧场（第 6 类）", 1, ["Class 6 is a leisure use.", "第 6 类属娱乐。"]], ["General industrial building (Class 8)", "一般工业建筑（第 8 类）", 2, ["Light → general → special: 7, 8, 9.", "轻 → 一般 → 特殊：7、8、9。"]], ["Commercial school (Class 18)", "商业学校（第 18 类）", 3, ["Class 18 was added in 2016, split from the office class.", "第 18 类 2016 年新增，从办公室类分出来。"]], ["Pet shop (Class 16)", "宠物店（第 16 类）", 0, ["Class 16 is a retail use.", "第 16 类属买卖类。"]], ["Community sports and fitness (Class 17)", "社区体育与健身建筑（第 17 类）", 1, ["Class 17 is a sport use.", "第 17 类属运动。"]]]}, {"id": "change", "type": "mc", "at": 4, "title": ["Change of use: approval or not?", "改用途：要批准吗？"], "qs": [{"q": ["A shop (Class 1) becomes an office (Class 2). Approval needed?", "商店（第 1 类）改成办公室（第 2 类），要批准吗？"], "o": [["Yes, it changes class", "要，换了类别", 1], ["No, both are commercial", "不要，都是商业", 0]], "w": ["Class to a different class needs approval.", "从一类改到另一类要批准。"]}, {"q": ["A shop becomes another shop-type use inside the same class. Approval?", "同一类里换成另一种用途，要批准吗？"], "o": [["No, unless special planning conditions apply", "不用，除非该处另有规划条件", 1], ["Yes, always", "一律要", 0]], "w": ["Same class: no approval, unless there are special planning conditions.", "同一类内不用批准，除非另有规划条件。"]}, {"q": ["An office becomes a commercial school. Approval?", "办公室改成商业学校，要批准吗？"], "o": [["Yes, they are now two classes", "要，已分属两类", 1], ["No, same class", "不用，同一类", 0]], "w": ["Class 18 was split from the office class in 2016, so the change needs approval.", "第 18 类已从办公室类分出，所以要批准。"]}, {"q": ["A massage establishment is…", "按摩场所属于…"], "o": [["Unclassified", "未分类", 1], ["Class 17", "第 17 类", 0], ["Health centre class", "保健中心类", 0]], "w": ["It used to sit under health centres; now it is unclassified. Uses outside the 18 classes are unclassified.", "以前归在保健中心，现在是未分类。18 类以外的用途都算未分类。"]}, {"q": ["When should you check whether a change of use is allowed?", "什么时候要查能不能改用途？"], "o": [["Before signing the lease or sale contract", "签租约或买卖合约之前", 1], ["After the shop opens", "开业之后", 0], ["Only when a neighbour complains", "邻居投诉才查", 0]], "w": ["Check first, then sign. Apply on the GoBusiness Licensing website.", "先查再签。申请在 GoBusiness Licensing 网站。"]}, {"q": ["Putting up a tower crane on a building site is…", "在工地竖起塔吊算…"], "o": [["not development", "不算开发", 1], ["development", "算开发", 0]], "w": ["Development means building, engineering or a real change of use; temporary site equipment does not count.", "开发指建筑、工程或实质改用途；临时工地设备不算。"]}]}, {"id": "lbc", "type": "mc", "at": 5, "title": ["LBC and lease renewal drill", "LBC 与续地契小测"], "qs": [{"q": ["Which LBC method is checked by default?", "LBC 默认先查哪种算法？"], "o": [["Rate table", "费率表", 1], ["Case valuation", "个案估价", 0]], "w": ["Default is the rate table; valuation is used if the table does not fit, or chosen (and then cannot be undone).", "默认费率表；费率表套不上时用估价法，自选估价法后不能反悔。"]}, {"q": ["Usually how much of the land value increase is charged?", "一般收土地增值的几成？"], "o": [["50%", "50%", 0], ["70%", "70%", 1], ["100%", "100%", 0]], "w": ["About 70% in most cases; 100% only in certain cases lifting State title restrictions.", "多数约 70%；只有某些解除国家地契限制的情形收 100%。"]}, {"q": ["Value increase $1,000,000 (ordinary case). LBC about?", "增值 100 万元（一般情形），LBC 约多少？"], "o": [["$500,000", "$500,000", 0], ["$700,000", "$700,000", 1], ["$1,000,000", "$1,000,000", 0]], "w": ["70% × $1,000,000 = $700,000.", "70% × 100 万 = 70 万。"]}, {"q": ["How long to pay after the payment order?", "缴款令发出后多久内缴款？"], "o": [["1 month", "1 month", 1], ["3 months", "3 months", 0], ["6 months", "6 months", 0]], "w": ["Within 1 month of the SLA payment order.", "SLA 缴款令发出后 1 个月内。"]}, {"q": ["When are the rate tables reviewed?", "费率表什么时候检讨？"], "o": [["1 March and 1 September", "3 月 1 日和 9 月 1 日", 1], ["1 January only", "只在 1 月 1 日", 0], ["every 5 years", "每 5 年", 0]], "w": ["Twice a year: 1 March and 1 September.", "每年两次：3 月 1 日、9 月 1 日。"]}, {"q": ["Topping up the lease term of leased land: is LBC charged?", "补足租赁地的年期：要收 LBC 吗？"], "o": [["No, it goes through land premium rules", "不收，走地价规则", 1], ["Yes, 70%", "要，收 70%", 0]], "w": ["Topping up the term is not a value increase for LBC.", "补年期不算 LBC 的增值。"]}, {"q": ["Who sets the land premium for State lease renewal?", "续国有地契的地价谁定？"], "o": [["The Chief Valuer, not the rate table", "首席估价师，不用费率表", 1], ["The rate table", "费率表", 0], ["The landowner", "地主自己", 0]], "w": ["The building premium is waived; you pay for the land and the years.", "建筑溢价免收；买的是土地和年期。"]}, {"q": ["Renewal term is at most…", "续期年期上限？"], "o": [["the original term (or the shorter URA planning term)", "原年期；URA 规划年期较短则取短", 1], ["99 years always", "一律 99 年", 0], ["30 years", "30 年", 0]], "w": ["Cap: the original term, or the shorter URA planned term.", "上限为原年期；URA 规划年期较短则取短。"]}]}, {"id": "cons", "type": "sort", "at": 6, "title": ["Which conservation group?", "属于哪一组保留区？"], "ask": ["Which group does this area belong to? Tap a box.", "这个地方属于哪一组？点下面的箱子。"], "cats": [["Historic districts (4)", "历史街区（4）"], ["Residential historic (3)", "住宅历史区（3）"], ["Secondary settlements", "次级聚落"]], "items": [["Chinatown", "牛车水", 0, ["Historic districts: Boat Quay, Chinatown, Kampong Glam, Little India.", "历史街区：驳船码头、牛车水、甘榜格南、小印度。"]], ["Emerald Hill", "翡翠山", 1, ["Residential historic districts: three, including Emerald Hill and Blair Plain.", "住宅历史区：翡翠山、经禧、Blair Plain。"]], ["Joo Chiat", "如切", 2, ["Secondary settlements: the notes list five, including Joo Chiat and Geylang.", "次级聚落（笔记列 5 个）：惹兰勿刹、美芝路、里峇峇利、芽笼、如切。"]], ["Little India", "小印度", 0, ["Historic district.", "历史街区。"]], ["Blair Plain", "Blair Plain", 1, ["Residential historic district.", "住宅历史区。"]], ["Geylang", "芽笼", 2, ["Secondary settlement.", "次级聚落。"]], ["Boat Quay", "驳船码头", 0, ["Historic district.", "历史街区。"]]]}, {"id": "cons2", "type": "mc", "at": 6, "title": ["Conservation principles", "保留原则小测"], "qs": [{"q": ["What does 3R stand for in conservation?", "保留的 3R 是什么？"], "o": [["Retain, restore, repair", "最大限度保留、审慎修复、细心修缮", 1], ["Rebuild, redevelop, relocate", "重建、再开发、迁移", 0], ["Rent, resell, renovate", "出租、转售、装修", 0]], "w": ["Retain as much as possible, restore carefully, repair with care.", "最大限度保留、审慎修复、细心修缮。"]}, {"q": ["Demolishing the whole building in a conservation area is…", "保留区内整栋拆掉重建…"], "o": [["against conservation principles", "违背保留原则", 1], ["allowed if rebuilt identically", "照原样重建就可以", 0]], "w": ["Whole-building rebuilding goes against the principle.", "整栋重建违背保留原则。"]}]}];
+IA["0.2"]=[{"id": "condo", "type": "mc", "at": 0, "title": ["Number drill: flats, condos and units", "数字小测：公寓、Condo 与单位"], "qs": [{"q": ["Minimum site area for a condominium", "Condominium 的最小地块"], "o": [["1,000 m²", "1,000 m²", 0], ["4,000 m²", "4,000 m²", 1], ["2,000 m²", "2,000 m²", 0]], "w": ["Flats 1,000 m²; condominium 4,000 m².", "Flats 1,000 m²；Condo 4,000 m²。"]}, {"q": ["Maximum site coverage for flats and condominiums", "公寓与 Condo 的最大覆盖率"], "o": [["40%", "40%", 0], ["45%", "45%", 0], ["50%", "50%", 1]], "w": ["50% for both.", "两者都是 50%。"]}, {"q": ["A mixed project includes residential units. How are they approved?", "混合项目里的住宅按什么批？"], "o": [["As flats, with no condominium status", "按 Flats 批，不给 Condo 身份", 1], ["As a condominium", "按 Condo 批", 0]], "w": ["Residential in a mixed project is approved as flats.", "混合项目里的住宅按 Flats 批。"]}, {"q": ["Outside the Central Area (general area): maximum number of units = GPR × site area ÷ ?", "中央区外一般地区，单位数上限 = 容积率 × 地段面积 ÷ 多少？"], "o": [["85 m²", "85 m²", 1], ["100 m²", "100 m²", 0], ["70 m²", "70 m²", 0]], "w": ["General area ÷ 85 m²; designated areas ÷ 100 m².", "一般地区 ÷85 m²；指定地区 ÷100 m²。"]}, {"q": ["Outside the Central Area, units of at least 100 m² must be…", "中央区外，≥100 m² 的单位要占…"], "o": [["at least 20%", "至少 20%", 1], ["at most 20%", "最多 20%", 0], ["at least 70%", "至少 70%", 0]], "w": ["Large units ≥ 100 m²: at least 20%. Small units ≤ 50 m²: at most 20%.", "大户型 ≥100 m² 至少 20%；小户型 ≤50 m² 最多 20%。"]}, {"q": ["Minimum internal net area of a unit (guideline)", "单位最小内部净面积（指引）"], "o": [["30 m²", "30 m²", 0], ["35 m²", "35 m²", 1], ["50 m²", "50 m²", 0]], "w": ["35 m² internal net area.", "内部净面积 35 m²。"]}, {"q": ["A loft that needs no planning permit: size and number", "免规划准证的阁楼：面积与数量"], "o": [["up to 5 m², one per unit", "最多 5 m²，每单位一个", 1], ["up to 10 m², two per unit", "最多 10 m²，每单位两个", 0]], "w": ["Up to 5 m², one per unit.", "最多 5 m²，每单位一个。"]}, {"q": ["SDI redevelopment: the site must be at least…", "SDI 的地块要求至少…"], "o": [["2 adjoining lots", "2 个相邻地段", 1], ["5 adjoining lots", "5 个相邻地段", 0]], "w": ["SDI needs at least 2 adjoining lots; the lecture says the building is at least 20 years old.", "SDI 要至少 2 个相邻地段；讲义写楼龄至少 20 年。"]}]}, {"id": "who", "type": "sort", "at": 0, "title": ["Who approves it?", "谁来批？"], "ask": ["Which party decides this? Tap a box.", "这件事该找谁批？点下面的箱子。"], "cats": [["URA", "URA（用途）"], ["BCA", "BCA（结构）"], ["SLA", "SLA（地契限制）"], ["MCST", "MCST（附例）"]], "items": [["Extending a PES or roof terrace by more than 2 m", "PES／屋顶露台加盖超过 2 m", 0, ["Over 2 m needs URA approval.", "超过 2 m 须 URA 批。"]], ["Structural works on the building", "改动建筑结构", 1, ["Structure: BCA.", "结构找 BCA。"]], ["Lifting a State title restriction", "解除地契限制", 2, ["Title restrictions: SLA.", "地契限制找 SLA。"]], ["Changing the building façade", "改外立面", 3, ["The management corporation approves facade changes (the 90% resolution is only for adding floor area).", "须管理委员会批准（90% 决议只针对增加楼面）。"]], ["Changing the use of the space", "改变空间用途", 0, ["Use: URA.", "用途找 URA。"]]]}, {"id": "let", "type": "mc", "at": 1, "title": ["Letting limits drill", "出租限制小测"], "qs": [{"q": ["Shortest letting of a serviced apartment (SA)", "服务公寓 SA 最短租期"], "o": [["7 days", "7 days", 1], ["3 months", "3 months", 0], ["1 month", "1 month", 0]], "w": ["SA: at least 7 days, single ownership, no strata sale.", "SA：至少 7 天，单一业权，不可分层出售。"]}, {"q": ["Shortest letting of an SA2 (long-stay)", "长住型 SA2 最短租期"], "o": [["7 days", "7 days", 0], ["3 months", "3 months", 1], ["6 months", "6 months", 0]], "w": ["SA2: at least 3 months.", "SA2：至少 3 个月。"]}, {"q": ["Shortest letting of an ordinary private home", "普通私宅最短出租期"], "o": [["7 days", "7 days", 0], ["3 months", "3 months", 1], ["6 months", "6 months", 0]], "w": ["Ordinary private homes: at least 3 months.", "普通私宅：至少 3 个月。"]}, {"q": ["Maximum unrelated occupants in a private home (general rule)", "私宅无亲属关系住户上限（一般）"], "o": [["4", "4", 0], ["6", "6", 1], ["8", "8", 0]], "w": ["6; temporarily 8 for registered homes of ≥ 90 m² until 31 Dec 2028.", "6 人；至 2028-12-31 临时放宽：≥90 m² 且登记的私宅可 8 人。"]}, {"q": ["Co-living is…", "共居 co-living 是…"], "o": [["only a marketing label; the approved use's rules apply", "只是营销叫法，按获批用途的规则", 1], ["a separate legal use", "一种独立的法定用途", 0]], "w": ["The approved use decides the rules.", "按获批用途的规则。"]}]}, {"id": "ho", "type": "sort", "at": 2, "title": ["Home Office: allowed or not", "Home Office：能不能做"], "ask": ["Can this be run as a Home Office? Tap a box.", "这类生意能当 Home Office 吗？点下面的箱子。"], "cats": [["Allowed", "可以"], ["Not allowed", "不可以"]], "items": [["Accounting or consulting", "会计、咨询", 0, ["Desk-based work is allowed.", "案头工作可以。"]], ["Hair, beauty or massage", "美发、美容、按摩", 1, ["Personal care is not allowed.", "个人护理不允许。"]], ["Property agency or insurance", "房产中介、保险理财", 0, ["Desk-based work is allowed.", "案头工作可以。"]], ["A tuition centre or commercial school", "商业学校或补习中心", 1, ["Teaching is not allowed.", "教学不允许。"]], ["Restaurant, retail or clinic", "餐饮、零售、诊所", 1, ["Visitors and goods flow are not allowed.", "上门客流和货物不行。"]], ["Architecture or design", "建筑设计、设计广告", 0, ["Desk-based work is allowed.", "案头工作可以。"]], ["Moneylending", "放贷", 1, ["Not allowed.", "不允许。"]], ["Courier or contractor business", "快递、承包商", 1, ["Not allowed.", "不允许。"]]]}, {"id": "ho2", "type": "mc", "at": 2, "title": ["Home Office rules drill", "在家办公规则小测"], "qs": [{"q": ["A Home Office may have at most how many non-resident people (staff, partners, directors)?", "Home Office 最多可有几个非住户（含员工、合伙人、董事）？"], "o": [["0", "0", 0], ["2", "2", 1], ["5", "5", 0]], "w": ["Up to 2 non-residents.", "最多 2 个非住户。"]}, {"q": ["Who do you apply to for a Home Office in a private home? In an HDB flat?", "私宅的 Home Office 找谁办？组屋呢？"], "o": [["URA for private; HDB for flats", "私宅找 URA，组屋找 HDB", 1], ["HDB for both", "两者都找 HDB", 0], ["URA for both", "两者都找 URA", 0]], "w": ["Private: URA. HDB flats: HDB.", "私宅 URA，组屋 HDB。"]}, {"q": ["A small business at home: is approval needed, and may it hire non-resident staff?", "在家的小生意：要批准吗？能请非住户员工吗？"], "o": [["No approval; no non-resident staff", "不用批；不能请非住户员工", 1], ["Approval needed; up to 2 staff", "要批；最多 2 人", 0]], "w": ["Small business: no approval, no outside staff. Home Office: up to 2 outsiders.", "小生意不用批、不能请外人；Home Office 可请最多 2 个外人。"]}, {"q": ["A tenant wants to run a Home Office. Who must agree?", "租户想做 Home Office，谁要同意？"], "o": [["The owner", "业主", 1], ["The neighbours", "邻居", 0], ["Nobody", "不用谁同意", 0]], "w": ["The tenant needs the owner's consent.", "租户需要业主同意。"]}]}, {"id": "foreign", "type": "sort", "at": 3, "title": ["Restricted or not for a foreigner?", "外国人买这个受限吗？"], "ask": ["Does this need approval for a foreigner? Tap a box.", "外国人买这个要批准吗？点下面的箱子。"], "cats": [["Restricted (needs approval)", "受限（须批准）"], ["Not restricted", "不受限"]], "items": [["Vacant residential land", "住宅空地", 0, ["Anything touching the ground is mostly restricted.", "脚踩到地的，多半受限。"]], ["A condominium unit", "公寓单位", 1, ["Upstairs units are not restricted.", "楼上单位不受限。"]], ["A terrace or detached house", "排屋、洋房", 0, ["Landed houses are restricted.", "有地的房子受限。"]], ["A registered hotel", "注册酒店", 1, ["Commercial, industrial and hotels are not restricted.", "商业、工业、酒店不受限。"]], ["A non-commercial shophouse", "非商业用途店屋", 0, ["Restricted. A commercial shophouse is not.", "非商业用途店屋受限；商业店屋不受限。"]], ["A lease of 7 years or less", "7 年或以下的租约", 1, ["Not restricted; a residential lease over 7 years is.", "不受限；超过 7 年的住宅租约受限。"]], ["Strata landed inside an approved condominium", "获批公寓内的分层有地住宅", 1, ["Not restricted.", "不受限。"]], ["Strata landed not in an approved condominium", "非获批公寓内的分层有地住宅", 0, ["Restricted.", "受限。"]]]}, {"id": "fnum", "type": "mc", "at": 3, "title": ["Four numbers: 1 year, 5 years, 1,800 m², 15,000 sq ft", "四个数：1 年、5 年、1,800 m²、15,000 平方英尺"], "qs": [{"q": ["In-principle approval is valid for…", "原则批准有效期"], "o": [["1 year, no extension", "1 年，不延期", 1], ["2 years, extendable", "2 年，可延期", 0], ["6 months", "6 个月", 0]], "w": ["1 year, not extendable.", "1 年，不延期。"]}, {"q": ["After buying, you cannot sell for…", "买了之后多久不能卖？"], "o": [["1 year", "1 year", 0], ["3 years", "3 years", 0], ["5 years", "5 years", 1]], "w": ["5 years from completion (from TOP/CSC if under construction).", "成交起 5 年（在建的从 TOP／CSC 起）。"]}, {"q": ["Maximum plot size in Sentosa Cove", "圣淘沙湾地块上限"], "o": [["1,800 m²", "1,800 m²", 1], ["1,400 m²", "1,400 m²", 0], ["4,000 m²", "4,000 m²", 0]], "w": ["1,800 m².", "1,800 m²。"]}, {"q": ["A PR generally can buy a landed plot of at most…", "PR 一般可买的有地地块上限"], "o": [["15,000 sq ft and not in a GCB area", "15,000 平方英尺且不在 GCB 区", 1], ["1,400 m² in any area", "任何地区 1,400 m²", 0]], "w": ["15,000 sq ft, and not in a GCB area.", "≤15,000 平方英尺且不在 GCB 区。"]}, {"q": ["Applying to buy landed housing: you must have been a PR for at least…", "申请买有地住宅，须当 PR 至少…"], "o": [["5 years, plus outstanding economic contribution", "5 年，并有杰出经济贡献", 1], ["1 year", "1 年", 0], ["10 years", "10 年", 0]], "w": ["At least 5 years, case by case.", "至少 5 年，逐案审批。"]}]}, {"id": "frules", "type": "mc", "at": 3, "title": ["Who counts and what conditions apply", "谁算外国人、有什么条件"], "qs": [{"q": ["Which of these is NOT treated as a foreigner?", "下面哪个不算外国人？"], "o": [["A Singapore company", "新加坡公司", 1], ["A PR", "PR", 0], ["A foreign company", "外国公司", 0]], "w": ["Not foreigners: citizens, Singapore companies, LLPs, societies. A PR counts as a foreigner.", "不算外国人：公民、新加坡公司、LLP、社团；PR 算外国人。"]}, {"q": ["An approved landed home may be let out…", "获批的有地住宅可以出租吗？"], "o": [["No, not wholly or partly", "不可以，整套或部分都不行", 1], ["Yes, after 5 years", "5 年后可以", 0]], "w": ["Owner-occupation only.", "只能自住。"]}, {"q": ["Inherited a restricted property without approval: sell within…", "未经批准继承到受限房产，要在多久内卖掉？"], "o": [["1 year", "1 year", 0], ["2 years", "2 years", 0], ["5 years", "5 years", 1]], "w": ["Within 5 years.", "5 年内。"]}, {"q": ["Holding a restricted property for a foreigner on trust", "代外国人信托持有受限房产"], "o": [["Invalid", "无效", 1], ["Allowed with a lawyer", "有律师就可以", 0]], "w": ["Trust holding for foreigners is invalid.", "代外国人信托持有无效。"]}, {"q": ["Sentosa Cove: lease, number of units and PR requirement", "圣淘沙湾：地契、可买几套、PR 要求"], "o": [["99 years, one unit, owner-occupied, no PR required", "99 年地契、限一套、自住、不要求 PR", 1], ["999 years, many units, PR required", "999 年、不限套数、要 PR", 0]], "w": ["99-year lease, one unit, owner-occupation, no PR required.", "99 年地契、限一套、自住、不要求 PR。"]}, {"q": ["Buying a whole residential development as a foreigner", "外国人买下整个住宅项目"], "o": [["Needs approval", "须批准", 1], ["Free", "不受限", 0]], "w": ["Needs approval.", "须批准。"]}]}, {"id": "ftime", "type": "mc", "at": 3, "title": ["Timelines: 3 years, 3 months, 2 years", "时间线：3 年、3 个月、2 年"], "qs": [{"q": ["Buying vacant land: build within…", "买空地：多久内建好？"], "o": [["3 years of the approval letter", "批准信起 3 年", 1], ["1 year", "1 年", 0], ["5 years", "5 年", 0]], "w": ["3 years from the approval letter.", "批准信起 3 年。"]}, {"q": ["Replacing a restricted property: the old home must have passed…", "换另一套受限房产：旧房须先满…"], "o": [["its 5-year no-sale period", "5 年不得出售期", 1], ["2 years of ownership", "持有 2 年", 0]], "w": ["The old home must first complete the 5-year no-sale period.", "旧房须先满 5 年不得出售期。"]}, {"q": ["New home already completed: sell the old one by…", "新房已建成：旧房要在何时前卖？"], "o": [["the new home's legal completion date", "新房法律成交日或之前", 1], ["3 months later", "3 个月后", 0]], "w": ["On or before the new home's legal completion.", "新房法律成交日或之前。"]}, {"q": ["New home under construction: sell the old one within…", "新房在建：旧房要在多久内卖？"], "o": [["3 months after TOP or CSC", "TOP 或 CSC 后 3 个月内", 1], ["1 year after TOP", "TOP 后 1 年", 0]], "w": ["Within 3 months after TOP or CSC.", "TOP 或 CSC 后 3 个月内。"]}, {"q": ["You lose citizen or PR status. Dispose of the property within…", "失去公民或 PR 身份，要在多久内处置？"], "o": [["1 year", "1 year", 0], ["2 years", "2 years", 1], ["5 years", "5 years", 0]], "w": ["Within 2 years.", "2 年内。"]}]}, {"id": "qc", "type": "mc", "at": 4, "title": ["QC mnemonic: 5 build, 2 sell, 10 guarantee, 8-16-24", "QC 口诀：5 建、2 卖、10 担保、8-16-24"], "qs": [{"q": ["How long to complete the project (TOP or CSC)?", "多久内建成（TOP 或 CSC）？"], "o": [["2 years", "2 years", 0], ["5 years", "5 years", 1], ["10 years", "10 years", 0]], "w": ["5 years to build.", "5 年建成。"]}, {"q": ["How long afterwards to sell all units?", "建成后多久内卖完？"], "o": [["2 years", "2 years", 1], ["5 years", "5 years", 0], ["1 year", "1 year", 0]], "w": ["2 years to sell.", "其后 2 年卖完。"]}, {"q": ["Banker's guarantee is what share of the land price?", "银行担保占地价多少？"], "o": [["5%", "5%", 0], ["10%", "10%", 1], ["25%", "25%", 0]], "w": ["10% of the land price.", "地价 10%。"]}, {"q": ["Extension charge from the 1st / 2nd / 3rd year", "延期费 第 1／2／3 年起"], "o": [["8% / 16% / 24%", "8% / 16% / 24%", 1], ["5% / 10% / 15%", "5% / 10% / 15%", 0], ["10% / 20% / 30%", "10% / 20% / 30%", 0]], "w": ["8%, 16%, 24%, by the unsold proportion.", "8%／16%／24%，按未售比例。"]}, {"q": ["Without approval a QC holder still cannot…", "未经批准，QC 持有人还不能…"], "o": [["let unsold units, change shareholding or sell the vacant land", "出租未售单位、变更股权、把空地卖掉", 1], ["advertise the project", "做广告", 0]], "w": ["These three need approval.", "这三件都要批准。"]}, {"q": ["Who can be exempted from QC?", "谁可以豁免 QC？"], "o": [["Listed developers with a substantial connection to Singapore", "与新加坡有实质联系的上市发展商", 1], ["Any foreign developer", "任何外国发展商", 0]], "w": ["Listed developers with a substantial Singapore connection.", "与新加坡有实质联系的上市发展商。"]}]}];
 const L=(en,zh)=>h('span',null,...pair(en,zh));
+function iaState(){return view.unit||(view.iaLoose=view.iaLoose||{})}
 function iaBox(c,def,build){
   c.ia=c.ia||{};const st=c.ia[def.id]=c.ia[def.id]||{};
   const box=h("div",{class:"card ia"});
@@ -7836,8 +8364,8 @@ function iaBox(c,def,build){
   draw();return box;
 }
 function iaRetry(st,draw,label){return h("button",{class:"btn",onclick:()=>{for(const k in st)delete st[k];draw()}},label||L("Play again","再玩一遍"))}
-function iaView(c,key){
-  return (IA[key]||[]).map(def=>iaBox(c,def,(st,draw)=>{
+function iaView(c,key,at){
+  return (IA[key]||[]).filter(def=>def.at===at).map(def=>iaBox(c,def,(st,draw)=>{
     if(def.type==="steps"){
       st.n=st.n||0;const last=st.n>=def.steps.length;
       return [h("p",{class:"mute"},...pair(def.intro[0],def.intro[1])),
@@ -7856,13 +8384,19 @@ function iaView(c,key){
         done&&h("p",{class:"mute"},st.miss?L("Misses: "+st.miss,"试错 "+st.miss+" 次"):L("All correct first time","一次全对")),done&&iaRetry(st,draw)];
     }
     if(def.type==="sort"){
-      st.i=st.i||0;st.right=st.right||0;
-      if(st.i>=def.items.length)return [h("div",{class:"answer"},"✓ "+st.right+" / "+def.items.length),iaRetry(st,draw)];
-      const it=def.items[st.i],done=st.pick!=null,ok=st.pick===it[2];
-      return [h("small",{class:"mute"},(st.i+1)+" / "+def.items.length),h("p",{class:"mute"},...pair(def.ask[0],def.ask[1])),h("div",{class:"ia-card"},...pair(it[0],it[1])),
-        h("div",{class:"chips col"},def.cats.map((cat,k)=>h("button",{class:"chip"+(done&&k===it[2]?" right":done&&k===st.pick?" miss":""),disabled:done||null,onclick:()=>{st.pick=k;if(k===it[2])st.right++;draw()}},...both(cat[0],cat[1])))),
-        done&&h("div",{class:"fb "+(ok?"ok":"no"),role:"status"},h("b",null,ok?"✓":"✗"),h("p",null,...pair(it[3][0],it[3][1]))),
-        done&&h("button",{class:"btn pri",onclick:()=>{st.i++;st.pick=null;draw()}},st.i+1<def.items.length?L("Next","下一个"):L("See result","看结果"))];
+      st.i=st.i||0;st.right=st.right||0;st.placed=st.placed||[];
+      const fin=st.i>=def.items.length,it=!fin&&def.items[st.i],done=st.pick!=null,ok=done&&st.pick===it[2];
+      const drop=k=>{if(done||fin)return;st.pick=k;if(k===it[2])st.right++;st.placed.push([st.i,k]);draw()};
+      return [!fin&&h("small",{class:"mute"},(st.i+1)+" / "+def.items.length),
+        !fin&&h("p",{class:"mute"},...pair(def.ask[0],def.ask[1])),
+        !fin&&h("div",{class:"ia-note"+(done?" placed":"")},...pair(it[0],it[1])),
+        !fin&&!done&&h("div",{class:"ia-arrow","aria-hidden":"true"},"↓"),
+        h("div",{class:"ia-bins",style:def.cats.length>3?"grid-template-columns:repeat(2,minmax(0,1fr))":null},def.cats.map((cat,k)=>h("button",{type:"button",class:"ia-bin"+(done&&k===it[2]?" right":done&&k===st.pick?" miss":""),disabled:done||fin||null,onclick:()=>drop(k)},
+          h("b",{class:"ia-bin-h"},...both(cat[0],cat[1])),
+          h("span",{class:"ia-bin-body"},st.placed.filter(p=>p[1]===k).map(p=>h("span",{class:"ia-tag"+(def.items[p[0]][2]===k?" ok":" bad")},def.items[p[0]][0])))))),
+        done&&h("div",{class:"fb "+(ok?"ok":"no"),role:"status"},h("b",null,ok?"✓":"✗ → "+(def.cats[it[2]][0]===def.cats[it[2]][1]?def.cats[it[2]][0]:def.cats[it[2]][0]+" / "+def.cats[it[2]][1])),h("p",null,...pair(it[3][0],it[3][1]))),
+        done&&h("button",{class:"btn pri",onclick:()=>{st.i++;st.pick=null;draw()}},st.i+1<def.items.length?L("Next","下一个"):L("See result","看结果")),
+        fin&&h("div",{class:"answer"},"✓ "+st.right+" / "+def.items.length),fin&&iaRetry(st,draw)];
     }
     st.i=st.i||0;st.right=st.right||0;
     if(st.i>=def.qs.length)return [h("div",{class:"answer"},"✓ "+st.right+" / "+def.qs.length),iaRetry(st,draw)];
@@ -7973,13 +8507,7 @@ function path(){
   if(c.step===0) body=[h("div",{class:"guess"},emoji(ICON[c.l]),h("h3",null,...pair(E.g[0],x.g[0])),h("p",{class:"mute"},"先在心里给个答案，猜错也没关系。"),
     c.shown.g?h("p",{class:"answer"},...pair(E.g[1],x.g[1])):h("button",{class:"btn pri",onclick:()=>{c.shown.g=1;render()}},"看答案")),
     c.shown.g&&h("button",{class:"btn pri act",onclick:next},"为什么？看讲解 →")];
-  else if(c.step===1){const ck=c.l+"."+c.u;
-    body=IA[ck]?[...x.p.map((text,i)=>h("div",{class:"point"},h("i",null,String(i+1)),h("p",null,...pair(E.p[i],text)))),
-      h("p",{class:"mute"},L("Play first; it sticks better than reading a page.","先动手玩几下，比读一页字更容易记住。")),...iaView(c,ck),
-      ...Object.keys(EXTRA_VISUALS).filter(k=>k.startsWith(ck+":")).flatMap(k=>extraVisuals(k)),
-      h("details",{class:"card fold"},h("summary",null,L("Full notes (for reference, no need to read it all)","完整讲解（查阅用，不用一次读完）")),bookView(ck)),caseView(ck),
-      h("button",{class:"btn pri act flow",onclick:next},"合上讲解，考考自己 →")]
-    :[...sharedUnitNotes(c.l,c.u),caseView(ck),h("button",{class:"btn pri act",onclick:next},"合上讲解，考考自己 →")];}
+  else if(c.step===1){const ck=c.l+"."+c.u;body=[...sharedUnitNotes(c.l,c.u),caseView(ck),h("button",{class:"btn pri act"+(IA[ck]?" flow":""),onclick:next},"合上讲解，考考自己 →")];}
   else body=[h("p",{class:"mute"},"别往回翻。先说出答案，再点开核对。"),
     ...x.r.map(([q,a],i)=>h("div",{class:"recall"},h("b",null,...pair(E.r[i][0],q)),c.shown[i]?h("p",{class:"answer"},...pair(E.r[i][1],a)):h("button",{class:"btn",onclick:()=>{c.shown[i]=1;render()}},"核对"))),
     h("button",{class:"btn pri act",onclick:()=>{c.step=3;start(x.q.map(i=>qid(c.l,i)));view.quiz.unit=[c.l,c.u];go("quiz")}},"做小测（"+x.q.length+" 题）→")];
