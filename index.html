@@ -8009,7 +8009,8 @@ function conceptBody(key,[title,body,source,checks,related],tag,attrs){
   const en=LESSON_CONCEPTS_EN[key];
   const ec=en&&en[2]&&en[2].length===(checks||[]).length?en[2]:null;
   const er=en&&en[3]&&related&&en[3].length===related.length?en[3]:null;
-  return h(tag,attrs,h("summary",null,cPair(title,en&&en[0])),h("p",null,cPair(body,en&&en[1])),conceptChecks(checks,ec),
+  const mid="c|"+key;attrs=Object.assign({"data-m":mid},attrs);
+  return h(tag,attrs,h("summary",null,cPair(title,en&&en[0])),h("p",null,cPair(body,en&&en[1])),conceptChecks(checks,ec),mkBar(mid),
     source&&h("a",{href:source,target:"_blank",rel:"noopener"},en?cPair("查阅依据","Source"):"查阅依据"),
     related&&h("ul",null,related.map(([label,url],i)=>h("li",null,h("a",{href:url,target:"_blank",rel:"noopener"},er?cPair(label,er[i]):label)))));
 }
@@ -8512,6 +8513,11 @@ function groupView(g,focused=false){
 }
 function deepBody(key,a){
   const [,items]=DEEP[key][a], e=DEEP_EN[key];
+  const id="d|"+key+"|"+a;
+  return [h("div",{class:"deepc","data-m":id},...deepItems(key,a),mkBar(id))];
+}
+function deepItems(key,a){
+  const [,items]=DEEP[key][a], e=DEEP_EN[key];
   return items.map((x,b)=>Array.isArray(x)
     ?h("div",{class:"tw"},h("table",null,x.map((r,m)=>h("tr",null,r.map((c,n)=>{const en=e[a][1][b][m][n];return h(m?"td":"th",null,...(en===c?[c]:pair(en,c)))})))))
     :h("p",null,...pair(e[a][1][b],x)));
@@ -8860,15 +8866,17 @@ function mkBar(id){
   const cur=()=>(S.marks&&S.marks[id]&&S.marks[id].t)||0;
   const bar=h("div",{class:"mk",role:"group","aria-label":"标记这一条"});
   const paint=()=>{const t=cur();[...bar.children].forEach(b=>{const on=+b.dataset.t===t;b.setAttribute("aria-pressed",String(on));b.textContent=(on?b.dataset.on:b.dataset.off)+" "+b.dataset.n});
-    const r=bar.closest("tr,.point");if(r){r.classList.toggle("m1",t===1);r.classList.toggle("m2",t===2)}};
+    const r=bar.closest("[data-m]");if(r){r.classList.toggle("m1",t===1);r.classList.toggle("m2",t===2)}};
   MKT.forEach(([t,n,off,on])=>bar.appendChild(h("button",{type:"button",class:"mkb k"+t,"data-t":String(t),"data-n":n,"data-on":on,"data-off":off,"aria-pressed":"false",
     onclick:()=>{S.marks=S.marks||{};if(cur()===t){delete S.marks[id];toast("已取消标记")}else{S.marks[id]={t,at:Date.now()};toast(t===1?"★ 已加入「重点」":"？ 已加入「不懂」",true)}save();paint()}})));
   paint();queueMicrotask(paint);
   return bar;
 }
 function markItem(id,m){
-  const p=id.split("|"),type=p[0],k=p[1];
+  const p=id.split("|"),type=p[0],k=p[1].split("@")[0];
   const [l,u]=k.split(".").map(Number);if(!U[l]||!U[l][u])return null;
+  if(type==="c"){const c=LESSON_CONCEPTS[p[1]];if(!c)return null;const en=LESSON_CONCEPTS_EN[p[1]];return {id,t:m.t,at:m.at,type,k,l,u,text:[(en&&en[0])||"",c[0]],body:[(en&&en[1])||"",c[1]],unit:U[l][u].t,n:"深入讲解",group:["In-depth notes","深入讲解"],lab:[(en&&en[0])||"",c[0]],val:[(en&&en[1])||"",c[1]]}}
+  if(type==="d"){const a=+p[2],d=DEEP[k]&&DEEP[k][a];if(!d)return null;const e=DEEP_EN[k]&&DEEP_EN[k][a];const zs=d[1].filter(x=>!Array.isArray(x)),es=e?e[1].filter(x=>!Array.isArray(x)):[];return {id,t:m.t,at:m.at,type,k,l,u,text:[(e&&e[0])||"",d[0]],body:[es.join("\n"),zs.join("\n")+(d[1].some(Array.isArray)?"\n（含表格，点「去看」查看）":"")],unit:U[l][u].t,n:"读懂",group:["Read & understand","读懂"],lab:[(e&&e[0])||"",d[0]],val:[es.join("\n"),zs.join("\n")+(d[1].some(Array.isArray)?"\n（含表格，点「回到原文」查看）":"")]}}
   if(type==="p"){const i=+p[2],en=UEN[k]&&UEN[k].p[i],zh=U[l][u].p[i];if(!zh)return null;return {id,t:m.t,at:m.at,type,k,l,u,text:[en||"",zh],unit:U[l][u].t,n:i+1}}
   const g=(DETAIL[k]||[]).find(x=>x.t[0]===p[2]);const r=g&&g.r.find(x=>x[1]===p[3]);if(!r)return null;
   return {id,t:m.t,at:m.at,type,k,l,u,group:g.t,lab:[r[0],r[1]],val:[r[2],r[3]],unit:U[l][u].t};
@@ -8945,7 +8953,7 @@ function marksView(){
   const items=list.map(x=>{
     const head=x.k!==last?(last=x.k,h("div",{class:"h-sm"},short(x.l)+" · "+x.unit)):null;
     return [head,h("div",{class:"card mk-item t"+x.t},
-      x.type==="r"?[h("h4",null,...both2(x.lab)),h("div",{class:"mute"},...both2(x.group)),h("div",{class:"val"},...both2(x.val))]
+      x.type!=="p"?[h("h4",null,...both2(x.lab)),h("div",{class:"mute"},...both2(x.group)),h("div",{class:"val",style:"white-space:pre-line"},...both2(x.val))]
         :[h("div",{class:"mute"},"要点 "+x.n),h("p",null,...both2(x.text))],
       h("div",{class:"row",style:"margin:8px 0 0"},
         h("button",{class:"btn",onclick:()=>gotoMark(x)},"回到原文"),
@@ -8967,14 +8975,14 @@ function reviewView(mr){
   const id=mr.q[mr.i],m=S.marks&&S.marks[id],x=m&&markItem(id,m);
   const next=ok=>{if(ok){delete S.marks[id];mr.ok++}else mr.hard.push(id);mr.i++;mr.show=false;save();render();scrollTo(0,0)};
   if(!x){mr.i++;return reviewView(mr)}
-  const isRow=x.type==="r";
+  const isRow=x.type!=="p";
   return [h("div",{class:"row",style:"justify-content:space-between"},h("button",{class:"btn",onclick:exit},"✕ 结束复习"),h("span",{class:"mute"},`${mr.i+1} / ${mr.q.length}`)),
     bar(mr.i,mr.q.length),
     h("div",{class:"card fc"},
       h("div",{class:"mute"},short(x.l)+" · "+x.unit+(isRow?" · "+x.group[1]:" · 要点 "+x.n)),
       isRow?h("div",{class:"lab"},x.lab[1],h("small",null,x.lab[0])):h("div",{class:"lab",style:"font-size:18px;font-weight:600;text-align:left"},x.text[1],h("small",null,x.text[0])),
       isRow&&!mr.show?h("p",{class:"mute"},"先在心里想一想答案，再点下面的按钮核对。"):null,
-      isRow&&mr.show?h("div",{class:"ans"},x.val[1],h("div",{class:"mute",style:"margin-top:6px"},x.val[0])):null,
+      isRow&&mr.show?h("div",{class:"ans",style:"white-space:pre-line;text-align:left"},x.val[1],h("div",{class:"mute",style:"margin-top:6px"},x.val[0])):null,
       !isRow?h("p",{class:"mute"},"读一遍，合上，试着用自己的话讲出来。"):null,
       (isRow&&!mr.show)?h("button",{class:"btn pri big",style:"margin-top:12px",onclick:()=>{mr.show=true;render()}},"显示答案")
         :h("div",{class:"fc-row"},h("button",{class:"btn hard",onclick:()=>next(false)},"还不熟 ↻"),h("button",{class:"btn good",onclick:()=>next(true)},"记住了 ✓")),
