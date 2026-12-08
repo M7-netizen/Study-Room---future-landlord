@@ -8640,7 +8640,10 @@ function mergeState(a){
   Object.entries(o.ans||{}).forEach(([id,x])=>{const y=S.ans[id];if(!y||(x.n||0)>(y.n||0))S.ans[id]=x});
   Object.entries(o.bank||{}).forEach(([k,v])=>{if(!(k in S.bank))S.bank[k]=v});
   S.marks=Object.assign({},o.marks||{},S.marks||{});fixMarks();
+  S.resumes=S.resumes||{};Object.entries(o.resumes||{}).forEach(([k,v])=>{if(v&&(!S.resumes[k]||(v.t||0)>(S.resumes[k].t||0)))S.resumes[k]=v});
+  if(o.resume&&(!S.resume||(o.resume.t||0)>(S.resume.t||0)))S.resume=o.resume;
   if(!S.nick&&o.nick)S.nick=o.nick;
+  if(o.lang&&!S.lang)S.lang=o.lang;
   if(!S.exam&&o.exam)S.exam=o.exam;
   save();
 }
