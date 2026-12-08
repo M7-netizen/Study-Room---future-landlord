@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="500" viewBox="0 0 360 500" role="img" aria-labelledby="title desc">
+  <title id="title">外籍购房判断树 · Foreign purchase decision tree</title>
+  <desc id="desc">Check the buyer’s status, then the approved use and property type. For strata landed homes, check whether the home is in an approved condominium development.</desc>
+  <style>
+    text{font:14px system-ui,sans-serif;fill:#143650;text-anchor:middle}
+    .strong{font-weight:750}
+    .secondary{font-size:12px;fill:#355874}
+    .flow{fill:none;stroke:#296289;stroke-width:1.6}
+    .card{fill:#dceffb;stroke:#296289}
+    .yes{fill:#d9edcf;stroke:#527847}
+    .approval{fill:#fbe5bb;stroke:#8b682a}
+  </style>
+  <rect width="360" height="500" rx="14" fill="#f4f9fd"/>
+  <rect class="card" x="26" y="15" width="308" height="64" rx="9"/>
+  <text x="180" y="36" class="strong">先查买家身份</text>
+  <text x="180" y="53" class="secondary">Check the buyer’s status under the RPA</text>
+  <text x="180" y="69" class="secondary">外国人包括 PR · Foreign persons include PRs</text>
+  <path class="flow" d="M180 79V94m-4-5 4 5 4-5"/>
+  <rect class="card" x="26" y="94" width="308" height="52" rx="9"/>
+  <text x="180" y="115" class="strong">再查核准用途和物业类别</text>
+  <text x="180" y="133" class="secondary">Check the approved use and property type</text>
+  <path class="flow" d="M180 146V160M92 160H268M92 160V175m-4-5 4 5 4-5m172-10V175m-4-5 4 5 4-5"/>
+  <rect class="yes" x="13" y="176" width="158" height="88" rx="9"/>
+  <rect class="approval" x="189" y="176" width="158" height="88" rx="9"/>
+  <text x="92" y="197" class="strong">普通公寓单位</text>
+  <text x="92" y="214" class="secondary">Ordinary condo unit</text>
+  <text x="92" y="236">一般无需批准</text>
+  <text x="92" y="252" class="secondary">Usually exempt under RPA</text>
+  <text x="268" y="197" class="strong">普通排屋、半独立</text>
+  <text x="268" y="214" class="secondary">Terrace / semi-D</text>
+  <text x="268" y="236">一般须先获批准</text>
+  <text x="268" y="252" class="secondary">LDAU approval needed</text>
+  <path d="M16 278H344" stroke="#c1d8e7"/>
+  <text x="180" y="301" class="strong">分层有地住宅：再查项目批文</text>
+  <text x="180" y="320" class="secondary">Strata landed: check the project’s approval</text>
+  <path class="flow" d="M180 326V337M92 337H268M92 337V352m-4-5 4 5 4-5m172-10V352m-4-5 4 5 4-5"/>
+  <rect class="yes" x="13" y="353" width="158" height="100" rx="9"/>
+  <rect class="approval" x="189" y="353" width="158" height="100" rx="9"/>
+  <text x="92" y="376" class="strong">获批公寓项目内</text>
+  <text x="92" y="394" class="secondary">In an approved</text>
+  <text x="92" y="409" class="secondary">condo development</text>
+  <text x="92" y="430">可适用免批例外</text>
+  <text x="92" y="445" class="secondary">RPA exemption may apply</text>
+  <text x="268" y="376" class="strong">获批公寓项目外</text>
+  <text x="268" y="394" class="secondary">Outside an approved</text>
+  <text x="268" y="409" class="secondary">condo development</text>
+  <text x="268" y="430">一般须先获批准</text>
+  <text x="268" y="445" class="secondary">LDAU approval needed</text>
+  <text x="180" y="476" class="secondary">RPA · Residential Property Act（住宅房地产法）</text>
+  <text x="180" y="493" class="secondary">LDAU · Land Dealings Approval Unit（土地交易审批组）</text>
+</svg>

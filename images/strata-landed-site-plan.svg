@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="460" viewBox="0 0 360 460" role="img" aria-labelledby="title desc">
+  <title id="title">分层有地住宅项目俯视图 · Strata landed site plan</title>
+  <desc id="desc">Three strata terrace homes, two strata semi-detached homes, communal greenery, an uncovered pool and a shared driveway. Eligible greenery and the pool count towards communal open space; the driveway does not.</desc>
+  <style>
+    text{font:14px system-ui,sans-serif;fill:#143650}
+    .strong{font-weight:750}
+    .secondary{font-size:12px;fill:#355874}
+    .lot{fill:#eaf4fc;stroke:#296289;stroke-width:1.5}
+    .house{fill:#b5d7ef;stroke:#296289;stroke-width:1.4}
+  </style>
+  <rect width="360" height="460" rx="14" fill="#f4f9fd"/>
+  <text x="18" y="25" class="strong">同一分层有地住宅项目</text>
+  <text x="18" y="43" class="secondary">One strata landed development</text>
+  <rect x="18" y="54" width="324" height="248" rx="8" fill="#fff" stroke="#56798f" stroke-dasharray="4 3"/>
+  <text x="30" y="77" class="strong">一排 3 户分层排屋</text>
+  <text x="30" y="93" class="secondary">3 strata terrace homes</text>
+  <path class="lot" d="M30 101H217V150H30Z M92 101V150 M155 101V150"/>
+  <path class="house" d="M42 110H205V137H42Z M92 110V137 M155 110V137"/>
+  <text x="61" y="129" text-anchor="middle">1</text>
+  <text x="122" y="129" text-anchor="middle">2</text>
+  <text x="184" y="129" text-anchor="middle">3</text>
+  <text x="30" y="172" class="strong">一对分层半独立住宅</text>
+  <text x="30" y="188" class="secondary">2 strata semi-detached homes</text>
+  <path class="lot" d="M30 196H217V244H30Z M124 196V244"/>
+  <path class="house" d="M49 204H198V232H49Z M124 204V232"/>
+  <text x="87" y="223" text-anchor="middle">4</text>
+  <text x="162" y="223" text-anchor="middle">5</text>
+  <rect x="232" y="77" width="96" height="167" rx="6" fill="#d5eacb" stroke="#527847"/>
+  <text x="280" y="102" text-anchor="middle">公共绿化</text>
+  <text x="280" y="119" text-anchor="middle" class="secondary">Greenery</text>
+  <rect x="242" y="141" width="76" height="72" rx="10" fill="#9ed5f5" stroke="#296289"/>
+  <text x="280" y="162" text-anchor="middle">共用泳池</text>
+  <text x="280" y="178" text-anchor="middle" class="secondary">露天</text>
+  <text x="280" y="195" text-anchor="middle" class="secondary">Open-air</text><text x="280" y="207" text-anchor="middle" class="secondary">pool</text>
+  <path d="M30 258H329V280H199V302H162V280H30Z" fill="#e4eaf0" stroke="#758d9e"/>
+  <text x="321" y="274" text-anchor="end" class="secondary">共用车道 · Driveway</text>
+  <path d="M181 312V275m-4 5 4-5 4 5" fill="none" stroke="#284962" stroke-width="1.6"/>
+  <text x="203" y="316" class="secondary">车口 · Vehicle access</text>
+  <rect x="19" y="329" width="13" height="13" class="lot"/>
+  <text x="40" y="341">蓝框 · 各户的分层单位</text>
+  <text x="40" y="357" class="secondary">Blue outline · Individual strata lots</text>
+  <rect x="19" y="367" width="13" height="13" fill="#d5eacb" stroke="#527847"/>
+  <text x="40" y="379">符合条件的绿化和泳池 · 计入 COS</text>
+  <text x="40" y="395" class="secondary">Eligible greenery and pool count towards COS</text>
+  <rect x="19" y="405" width="13" height="13" fill="#e4eaf0" stroke="#758d9e"/>
+  <text x="40" y="417">车道 · 属公共财产，不计 COS</text>
+  <text x="40" y="433" class="secondary">Driveway · Common property, excluded from COS</text>
+  <text x="19" y="452" class="secondary">COS = Communal Open Space · 公共开放空间</text>
+</svg>

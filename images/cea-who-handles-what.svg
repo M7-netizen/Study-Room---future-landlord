@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="566" viewBox="0 0 360 566" role="img" aria-labelledby="title desc">
+<title id="title">房产中介纠纷：谁管什么 · Who handles property agency issues?</title>
+<desc id="desc">房产中介服务投诉先联系公司，涉嫌违规可向 CEA 举报。CEA 调查后可启动纪律程序。符合条件的佣金争议由独立中心调解或仲裁。Contact the agency about service, report suspected breaches to CEA, and use independent mediation or arbitration for eligible commission disputes.</desc>
+<style>
+text {font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",Arial,sans-serif;fill:#143650}
+.title {font-size:21px;font-weight:700}
+.heading {font-size:16px;font-weight:700}
+.zh,.status {font-size:12px}
+.status {font-weight:700}
+.en {font-size:11px;fill:#355874}
+.num {font-size:12px;font-weight:700;text-anchor:middle}
+</style>
+<rect x="1" y="1" width="358" height="564" rx="14" fill="#f4f9fd" stroke="#c9deed"/>
+<text x="18" y="30" class="title" data-bounds="16 344 9 38">房产中介纠纷：谁管什么</text>
+<text x="18" y="49" class="en" data-bounds="16 344 35 59">Who handles property agency issues?</text>
+<text x="18" y="67" class="en" data-bounds="16 344 52 76">按情况选择程序 · Pick the route for your issue</text>
+<path d="M27 79 V394" fill="none" stroke="#87acca" stroke-width="2"/>
+<rect x="48" y="80" width="298" height="129" rx="12" fill="#fff" stroke="#a8c5da"/>
+<path d="M27 104 H44 m-4 -4 l4 4 -4 4" fill="none" stroke="#296289" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="27" cy="104" r="4" fill="#e7f2fc" stroke="#296289" stroke-width="1.4"/>
+<text x="61" y="104" class="heading" data-bounds="59 335 88 110">服务投诉与违规举报</text>
+<text x="61" y="122" class="en" data-bounds="59 335 108 127">Service complaint or breach report</text>
+<text x="61" y="143" class="zh" data-bounds="59 335 127 147">服务问题 → 中介公司</text>
+<text x="61" y="159" class="en" data-bounds="59 335 130 165">Service issue → Property agency</text>
+<text x="61" y="179" class="zh" data-bounds="59 335 163 183">疑似违规 → CEA 评估及调查</text>
+<text x="61" y="195" class="en" data-bounds="59 335 166 201">Suspected breach → CEA screening and inquiry</text>
+<rect x="48" y="225" width="298" height="129" rx="12" fill="#fff" stroke="#a8c5da"/>
+<path d="M27 249 H44 m-4 -4 l4 4 -4 4" fill="none" stroke="#296289" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="27" cy="249" r="4" fill="#e7f2fc" stroke="#296289" stroke-width="1.4"/>
+<text x="61" y="249" class="heading" data-bounds="59 335 233 255">纪律处分</text>
+<text x="61" y="267" class="en" data-bounds="59 335 253 272">Disciplinary action</text>
+<text x="61" y="288" class="zh" data-bounds="59 335 272 292">较轻违规 → CEA 警告或谴责信</text>
+<text x="61" y="304" class="en" data-bounds="59 335 275 310">Less serious → CEA warning or censure</text>
+<text x="61" y="324" class="zh" data-bounds="59 335 308 328">严重违规 → 通常由纪律委员会聆讯</text>
+<text x="61" y="340" class="en" data-bounds="59 335 311 346">Serious → Usually a disciplinary hearing</text>
+<rect x="48" y="370" width="298" height="180" rx="12" fill="#fff" stroke="#a8c5da"/>
+<path d="M27 394 H44 m-4 -4 l4 4 -4 4" fill="none" stroke="#296289" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="27" cy="394" r="4" fill="#e7f2fc" stroke="#296289" stroke-width="1.4"/>
+<text x="61" y="394" class="heading" data-bounds="59 335 378 400">佣金或服务合约争议</text>
+<text x="61" y="412" class="en" data-bounds="59 335 398 417">Commission or service contract dispute</text>
+<text x="61" y="433" class="zh" data-bounds="59 335 417 437">先书面联系中介公司 → 核对机制资格</text>
+<text x="61" y="449" class="en" data-bounds="59 335 420 455">Write to the agency → Check scheme eligibility</text>
+<text x="61" y="469" class="zh" data-bounds="59 335 453 473">符合条件 → 独立中心：调解或仲裁</text>
+<text x="61" y="485" class="en" data-bounds="59 335 456 491">Eligible → Independent mediation or arbitration</text>
+<rect x="58" y="501" width="278" height="39" rx="8" fill="#eaf5ef" stroke="#a9cbbb"/>
+<text x="67" y="516" class="status" data-bounds="65 329 502 522">调解靠双方同意；仲裁裁决有约束力</text>
+<text x="67" y="532" class="en" data-bounds="65 329 518 539">Mediation: agreement. Arbitration: binding award.</text>
+</svg>

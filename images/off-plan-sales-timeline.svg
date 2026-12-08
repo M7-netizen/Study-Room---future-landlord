@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="618" viewBox="0 0 360 618" role="img" aria-labelledby="title desc">
+<title id="title">新加坡私宅楼花时间线 · Singapore private homes under construction</title>
+<desc id="desc">认购取得 OTP，按时签约行使时双方受买卖合约约束，按工程通知付款，交房领钥匙及过户。Book and obtain the OTP, exercise it to bind both parties, pay by construction milestone, collect the keys and complete the sale.</desc>
+<style>
+text {font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",Arial,sans-serif;fill:#143650}
+.title {font-size:21px;font-weight:700}
+.heading {font-size:16px;font-weight:700}
+.zh,.status {font-size:12px}
+.status {font-weight:700}
+.en {font-size:11px;fill:#355874}
+.num {font-size:12px;font-weight:700;text-anchor:middle}
+</style>
+<rect x="1" y="1" width="358" height="616" rx="14" fill="#f4f9fd" stroke="#c9deed"/>
+<text x="18" y="30" class="title" data-bounds="16 344 9 38">新加坡私宅楼花时间线</text>
+<text x="18" y="49" class="en" data-bounds="16 344 35 59">Singapore private homes under construction</text>
+<text x="18" y="67" class="en" data-bounds="16 344 52 76">持牌发展商的标准流程 · Standard developer sale</text>
+<path d="M27 102 V533" fill="none" stroke="#87acca" stroke-width="2"/>
+<rect x="48" y="80" width="298" height="144" rx="12" fill="#fff" stroke="#a8c5da"/>
+<circle cx="27" cy="104" r="12" fill="#e7f2fc" stroke="#296289" stroke-width="1.4"/>
+<path d="M23 228 l4 5 4 -5" fill="none" stroke="#296289" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="27" y="108" class="num" data-bounds="17 37 94 114">1</text>
+<text x="61" y="104" class="heading" data-bounds="59 335 88 110">认购 · 取得 OTP</text>
+<text x="61" y="122" class="en" data-bounds="59 335 108 127">Book the unit · Get the OTP</text>
+<text x="61" y="143" class="zh" data-bounds="59 335 127 147">付认购金 → 发展商发 OTP → 送达文件</text>
+<text x="61" y="159" class="en" data-bounds="59 335 130 165">Booking fee → OTP → Documents delivered</text>
+<rect x="58" y="175" width="278" height="39" rx="8" fill="#eef5fc" stroke="#bed4e7"/>
+<text x="67" y="190" class="status" data-bounds="65 329 176 196">发展商受 OTP 约束</text>
+<text x="67" y="206" class="en" data-bounds="65 329 192 213">Developer bound by the OTP</text>
+<rect x="48" y="240" width="298" height="144" rx="12" fill="#fff" stroke="#a8c5da"/>
+<circle cx="27" cy="264" r="12" fill="#e7f2fc" stroke="#296289" stroke-width="1.4"/>
+<path d="M23 388 l4 5 4 -5" fill="none" stroke="#296289" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="27" y="268" class="num" data-bounds="17 37 254 274">2</text>
+<text x="61" y="264" class="heading" data-bounds="59 335 248 270">签约 · 行使 OTP</text>
+<text x="61" y="282" class="en" data-bounds="59 335 268 287">Sign the S&amp;P · Exercise the OTP</text>
+<text x="61" y="303" class="zh" data-bounds="59 335 287 307">签妥并交回协议 → 按约补足首付</text>
+<text x="61" y="319" class="en" data-bounds="59 335 290 325">Return signed S&amp;P → Top up down payment</text>
+<rect x="58" y="335" width="278" height="39" rx="8" fill="#eaf5ef" stroke="#a9cbbb"/>
+<text x="67" y="350" class="status" data-bounds="65 329 336 356">有效行使 → 买卖合约约束双方</text>
+<text x="67" y="366" class="en" data-bounds="65 329 352 373">Valid exercise → Sale contract binds both</text>
+<rect x="48" y="400" width="298" height="93" rx="12" fill="#fff" stroke="#a8c5da"/>
+<circle cx="27" cy="424" r="12" fill="#e7f2fc" stroke="#296289" stroke-width="1.4"/>
+<path d="M23 497 l4 5 4 -5" fill="none" stroke="#296289" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="27" y="428" class="num" data-bounds="17 37 414 434">3</text>
+<text x="61" y="424" class="heading" data-bounds="59 335 408 430">按工程进度付款</text>
+<text x="61" y="442" class="en" data-bounds="59 335 428 447">Pay by construction milestone</text>
+<text x="61" y="463" class="zh" data-bounds="59 335 447 467">工程节点完成 → 收到通知 → 付该期款</text>
+<text x="61" y="479" class="en" data-bounds="59 335 450 485">Milestone → Payment notice → Instalment</text>
+<rect x="48" y="509" width="298" height="93" rx="12" fill="#fff" stroke="#a8c5da"/>
+<circle cx="27" cy="533" r="12" fill="#e7f2fc" stroke="#296289" stroke-width="1.4"/>
+<text x="27" y="537" class="num" data-bounds="17 37 523 543">4</text>
+<text x="61" y="533" class="heading" data-bounds="59 335 517 539">交房与过户</text>
+<text x="61" y="551" class="en" data-bounds="59 335 537 556">Handover and transfer</text>
+<text x="61" y="572" class="zh" data-bounds="59 335 556 576">TOP 或 CSC → 按约付款领钥匙 → 过户</text>
+<text x="61" y="588" class="en" data-bounds="59 335 559 594">TOP or CSC → Payment and keys → Transfer</text>
+</svg>

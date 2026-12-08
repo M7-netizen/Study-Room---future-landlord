@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="712" viewBox="0 0 360 712" role="img" aria-labelledby="title desc">
+<title id="title">交易款怎么付 · How property payments flow</title>
+<desc id="desc">Direct payment paths for Singapore sales, HDB rentals and private rentals. The example below compares holding someone else’s money with paying an eligible cost first and seeking reimbursement.</desc>
+<style>text{font:14px system-ui,sans-serif;fill:#143650}.en{font-size:12px;fill:#355874}.title{font-size:16px;font-weight:750}.head{font-weight:750}.flow{stroke:#296289;stroke-width:2;fill:none}.warn{fill:#822f22}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#296289"/></marker></defs>
+<rect width="360" height="712" rx="14" fill="#f4f9fd"/>
+<text x="17" y="26" class="title" text-anchor="start">交易款怎么付</text>
+<text x="17" y="44" class="en" text-anchor="start">How property payments flow</text>
+<rect x="14" y="56" width="332" height="129" rx="10" fill="#fff" stroke="#a7c4d9"/>
+<text x="25" y="77" class="head" text-anchor="start">买卖 · 新加坡物业</text>
+<text x="25" y="94" class="en" text-anchor="start">Sale and purchase · Singapore property</text>
+<rect x="24" y="102" width="134" height="36" rx="7" fill="#dceffb" stroke="#86aeca"/>
+<text x="91" y="117" class="head" text-anchor="middle">买家</text>
+<text x="91" y="131" class="en" text-anchor="middle">Buyer</text>
+<rect x="202" y="102" width="134" height="36" rx="7" fill="#dceffb" stroke="#86aeca"/>
+<text x="269" y="117" class="head" text-anchor="middle">指定收款方</text>
+<text x="269" y="131" class="en" text-anchor="middle">Designated payee</text>
+<path class="flow" d="M165 120H194" marker-end="url(#arrow)"/>
+<text x="25" y="158" class="" text-anchor="start">订金、房款 · 不经经纪</text>
+<text x="25" y="173" class="en" text-anchor="start">Deposit and price · No agent collection</text>
+<rect x="14" y="194" width="332" height="129" rx="10" fill="#fff" stroke="#a7c4d9"/>
+<text x="25" y="215" class="head" text-anchor="start">HDB 租赁</text>
+<text x="25" y="232" class="en" text-anchor="start">HDB rental</text>
+<rect x="24" y="240" width="134" height="36" rx="7" fill="#dceffb" stroke="#86aeca"/>
+<text x="91" y="255" class="head" text-anchor="middle">租客</text>
+<text x="91" y="269" class="en" text-anchor="middle">Tenant</text>
+<rect x="202" y="240" width="134" height="36" rx="7" fill="#dceffb" stroke="#86aeca"/>
+<text x="269" y="255" class="head" text-anchor="middle">房东</text>
+<text x="269" y="269" class="en" text-anchor="middle">Landlord</text>
+<path class="flow" d="M165 258H194" marker-end="url(#arrow)"/>
+<text x="25" y="296" class="" text-anchor="start">押金、租金 · 不经经纪</text>
+<text x="25" y="311" class="en" text-anchor="start">Deposit and rent · No agent collection</text>
+<rect x="14" y="332" width="332" height="161" rx="10" fill="#fff" stroke="#a7c4d9"/>
+<text x="25" y="353" class="head" text-anchor="start">私宅租赁</text>
+<text x="25" y="370" class="en" text-anchor="start">Private residential rental</text>
+<rect x="24" y="378" width="134" height="36" rx="7" fill="#dceffb" stroke="#86aeca"/>
+<text x="91" y="393" class="head" text-anchor="middle">租客</text>
+<text x="91" y="407" class="en" text-anchor="middle">Tenant</text>
+<rect x="202" y="378" width="134" height="36" rx="7" fill="#dceffb" stroke="#86aeca"/>
+<text x="269" y="393" class="head" text-anchor="middle">房东</text>
+<text x="269" y="407" class="en" text-anchor="middle">Landlord</text>
+<path class="flow" d="M165 396H194" marker-end="url(#arrow)"/>
+<text x="25" y="434" class="" text-anchor="start">押金、租金 · CEA 建议直付</text>
+<text x="25" y="449" class="en" text-anchor="start">Deposit and rent · Direct payment advised</text>
+<text x="25" y="465" class="" text-anchor="start">Reg. 7 禁令范围：参见笔记</text>
+<text x="25" y="480" class="en" text-anchor="start">Reg. 7 scope: see notes</text>
+<rect x="14" y="502" width="332" height="79" rx="10" fill="#faeae4" stroke="#c59887"/>
+<text x="25" y="524" class="head warn" text-anchor="start">不可代收 · Agent must not collect</text>
+<text x="25" y="545" class="" text-anchor="start">买卖、HDB 租赁：客户 → 经纪 → 收款方</text>
+<text x="25" y="562" class="en" text-anchor="start">Sales, HDB leases: Client → Agent → Payee</text>
+<rect x="14" y="590" width="332" height="107" rx="10" fill="#e8f3e4" stroke="#97b58b"/>
+<text x="25" y="612" class="head" text-anchor="start">先垫后报销 · Advance and reimburse</text>
+<text x="25" y="632" class="" text-anchor="start">① 经纪自付 → 收款方</text>
+<text x="25" y="648" class="en" text-anchor="start">Agent → Payee (agent’s own funds)</text>
+<text x="25" y="669" class="" text-anchor="start">② 客户报销 → 经纪</text>
+<text x="25" y="685" class="en" text-anchor="start">Client → Agent (reimbursement afterwards)</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="654" viewBox="0 0 360 654" role="img" aria-labelledby="title desc">
+<title id="title">新加坡私宅二手买卖时间线 · Singapore private residential resale</title>
+<desc id="desc">出价、卖方发出 OTP、买方行使或让其失效、成交与产权登记。有效行使时双方受买卖合约约束。Make an offer, get the OTP, exercise it or let it lapse, then complete and register the transfer if exercised. Valid exercise binds both parties.</desc>
+<style>
+text {font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",Arial,sans-serif;fill:#143650}
+.title {font-size:21px;font-weight:700}
+.heading {font-size:16px;font-weight:700}
+.zh,.status {font-size:12px}
+.status {font-weight:700}
+.en {font-size:11px;fill:#355874}
+.num {font-size:12px;font-weight:700;text-anchor:middle}
+</style>
+<rect x="1" y="1" width="358" height="652" rx="14" fill="#f4f9fd" stroke="#c9deed"/>
+<text x="18" y="30" class="title" data-bounds="16 344 9 38">新加坡私宅二手买卖时间线</text>
+<text x="18" y="49" class="en" data-bounds="16 344 35 59">Singapore private residential resale</text>
+<text x="18" y="67" class="en" data-bounds="16 344 52 76">典型 OTP 流程 · Typical OTP route</text>
+<path d="M27 102 V569" fill="none" stroke="#87acca" stroke-width="2"/>
+<rect x="48" y="80" width="298" height="93" rx="12" fill="#fff" stroke="#a8c5da"/>
+<circle cx="27" cy="104" r="12" fill="#e7f2fc" stroke="#296289" stroke-width="1.4"/>
+<path d="M23 177 l4 5 4 -5" fill="none" stroke="#296289" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="27" y="108" class="num" data-bounds="17 37 94 114">1</text>
+<text x="61" y="104" class="heading" data-bounds="59 335 88 110">出价与议价</text>
+<text x="61" y="122" class="en" data-bounds="59 335 108 127">Make and negotiate an offer</text>
+<text x="61" y="143" class="zh" data-bounds="59 335 127 147">价格与条件 → 协商</text>
+<text x="61" y="159" class="en" data-bounds="59 335 130 165">Price and terms → Negotiation</text>
+<rect x="48" y="189" width="298" height="144" rx="12" fill="#fff" stroke="#a8c5da"/>
+<circle cx="27" cy="213" r="12" fill="#e7f2fc" stroke="#296289" stroke-width="1.4"/>
+<path d="M23 337 l4 5 4 -5" fill="none" stroke="#296289" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="27" y="217" class="num" data-bounds="17 37 203 223">2</text>
+<text x="61" y="213" class="heading" data-bounds="59 335 197 219">卖方发 OTP</text>
+<text x="61" y="231" class="en" data-bounds="59 335 217 236">Seller grants the OTP</text>
+<text x="61" y="252" class="zh" data-bounds="59 335 236 256">买方付选择权费 → 卖方发 OTP</text>
+<text x="61" y="268" class="en" data-bounds="59 335 239 274">Option fee → Seller issues OTP</text>
+<rect x="58" y="284" width="278" height="39" rx="8" fill="#eef5fc" stroke="#bed4e7"/>
+<text x="67" y="299" class="status" data-bounds="65 329 285 305">卖方受 OTP 约束，买方可选择</text>
+<text x="67" y="315" class="en" data-bounds="65 329 301 322">Seller bound by OTP. Buyer has a choice.</text>
+<rect x="48" y="349" width="298" height="180" rx="12" fill="#fff" stroke="#a8c5da"/>
+<circle cx="27" cy="373" r="12" fill="#e7f2fc" stroke="#296289" stroke-width="1.4"/>
+<path d="M23 533 l4 5 4 -5" fill="none" stroke="#296289" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="27" y="377" class="num" data-bounds="17 37 363 383">3</text>
+<text x="61" y="373" class="heading" data-bounds="59 335 357 379">买方决定是否行使</text>
+<text x="61" y="391" class="en" data-bounds="59 335 377 396">Buyer decides whether to exercise</text>
+<text x="61" y="412" class="zh" data-bounds="59 335 396 416">不行使 → 到期失效，交易结束</text>
+<text x="61" y="428" class="en" data-bounds="59 335 399 434">No exercise → OTP lapses, sale stops</text>
+<text x="61" y="448" class="zh" data-bounds="59 335 432 452">有效行使 → 进入成交</text>
+<text x="61" y="464" class="en" data-bounds="59 335 435 470">Valid exercise → Proceed to completion</text>
+<rect x="58" y="480" width="278" height="39" rx="8" fill="#eaf5ef" stroke="#a9cbbb"/>
+<text x="67" y="495" class="status" data-bounds="65 329 481 501">有效行使 → 买卖合约约束双方</text>
+<text x="67" y="511" class="en" data-bounds="65 329 497 518">Valid exercise → Sale contract binds both</text>
+<rect x="48" y="545" width="298" height="93" rx="12" fill="#fff" stroke="#a8c5da"/>
+<circle cx="27" cy="569" r="12" fill="#e7f2fc" stroke="#296289" stroke-width="1.4"/>
+<text x="27" y="573" class="num" data-bounds="17 37 559 579">4</text>
+<text x="61" y="569" class="heading" data-bounds="59 335 553 575">完成交易与登记</text>
+<text x="61" y="587" class="en" data-bounds="59 335 573 592">Complete and register the transfer</text>
+<text x="61" y="608" class="zh" data-bounds="59 335 592 612">付尾款、交接 → 登记后转移法定产权</text>
+<text x="61" y="624" class="en" data-bounds="59 335 595 630">Balance and handover → Registration passes title</text>
+</svg>

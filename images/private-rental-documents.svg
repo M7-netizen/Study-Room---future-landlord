@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="618" viewBox="0 0 360 618" role="img" aria-labelledby="title desc">
+<title id="title">新加坡私宅租赁文件流程 · Singapore private rental documents</title>
+<desc id="desc">意向书、正式租约、盖印花和交接。租约正式签立后约束双方，意向书的个别条款也可能有约束力。Letter of intent, tenancy agreement, stamping and handover. The executed tenancy agreement binds both parties, and individual LOI terms can also bind.</desc>
+<style>
+text {font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",Arial,sans-serif;fill:#143650}
+.title {font-size:21px;font-weight:700}
+.heading {font-size:16px;font-weight:700}
+.zh,.status {font-size:12px}
+.status {font-weight:700}
+.en {font-size:11px;fill:#355874}
+.num {font-size:12px;font-weight:700;text-anchor:middle}
+</style>
+<rect x="1" y="1" width="358" height="616" rx="14" fill="#f4f9fd" stroke="#c9deed"/>
+<text x="18" y="30" class="title" data-bounds="16 344 9 38">新加坡私宅租赁文件流程</text>
+<text x="18" y="49" class="en" data-bounds="16 344 35 59">Singapore private rental documents</text>
+<text x="18" y="67" class="en" data-bounds="16 344 52 76">典型流程 · Typical rental workflow</text>
+<path d="M27 102 V533" fill="none" stroke="#87acca" stroke-width="2"/>
+<rect x="48" y="80" width="298" height="144" rx="12" fill="#fff" stroke="#a8c5da"/>
+<circle cx="27" cy="104" r="12" fill="#e7f2fc" stroke="#296289" stroke-width="1.4"/>
+<path d="M23 228 l4 5 4 -5" fill="none" stroke="#296289" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="27" y="108" class="num" data-bounds="17 37 94 114">1</text>
+<text x="61" y="104" class="heading" data-bounds="59 335 88 110">意向书（LOI，可选）</text>
+<text x="61" y="122" class="en" data-bounds="59 335 108 127">Letter of Intent (LOI, optional)</text>
+<text x="61" y="143" class="zh" data-bounds="59 335 127 147">提出租金、租期等条件</text>
+<text x="61" y="159" class="en" data-bounds="59 335 130 165">Propose rent, term and other key terms</text>
+<rect x="58" y="175" width="278" height="39" rx="8" fill="#eef5fc" stroke="#bed4e7"/>
+<text x="67" y="190" class="status" data-bounds="65 329 176 196">以签约为准 → 通常等租约；个别条款可约束</text>
+<text x="67" y="206" class="en" data-bounds="65 329 192 213">TA pending. Some LOI terms may bind.</text>
+<rect x="48" y="240" width="298" height="144" rx="12" fill="#fff" stroke="#a8c5da"/>
+<circle cx="27" cy="264" r="12" fill="#e7f2fc" stroke="#296289" stroke-width="1.4"/>
+<path d="M23 388 l4 5 4 -5" fill="none" stroke="#296289" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="27" y="268" class="num" data-bounds="17 37 254 274">2</text>
+<text x="61" y="264" class="heading" data-bounds="59 335 248 270">正式租约（TA）</text>
+<text x="61" y="282" class="en" data-bounds="59 335 268 287">Tenancy Agreement (TA)</text>
+<text x="61" y="303" class="zh" data-bounds="59 335 287 307">确认条款 → 双方签立</text>
+<text x="61" y="319" class="en" data-bounds="59 335 290 325">Agree terms → Both parties execute the TA</text>
+<rect x="58" y="335" width="278" height="39" rx="8" fill="#eaf5ef" stroke="#a9cbbb"/>
+<text x="67" y="350" class="status" data-bounds="65 329 336 356">正式签立 → 双方受租约约束</text>
+<text x="67" y="366" class="en" data-bounds="65 329 352 373">Execution → TA binds both parties</text>
+<rect x="48" y="400" width="298" height="93" rx="12" fill="#fff" stroke="#a8c5da"/>
+<circle cx="27" cy="424" r="12" fill="#e7f2fc" stroke="#296289" stroke-width="1.4"/>
+<path d="M23 497 l4 5 4 -5" fill="none" stroke="#296289" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="27" y="428" class="num" data-bounds="17 37 414 434">3</text>
+<text x="61" y="424" class="heading" data-bounds="59 335 408 430">盖印花</text>
+<text x="61" y="442" class="en" data-bounds="59 335 428 447">Stamp the tenancy agreement</text>
+<text x="61" y="463" class="zh" data-bounds="59 335 447 467">签立后 → 向 IRAS 办理 → 留存证明</text>
+<text x="61" y="479" class="en" data-bounds="59 335 450 485">After signing → Stamp via IRAS → Keep certificate</text>
+<rect x="48" y="509" width="298" height="93" rx="12" fill="#fff" stroke="#a8c5da"/>
+<circle cx="27" cy="533" r="12" fill="#e7f2fc" stroke="#296289" stroke-width="1.4"/>
+<text x="27" y="537" class="num" data-bounds="17 37 523 543">4</text>
+<text x="61" y="533" class="heading" data-bounds="59 335 517 539">交接</text>
+<text x="61" y="551" class="en" data-bounds="59 335 537 556">Handover</text>
+<text x="61" y="572" class="zh" data-bounds="59 335 556 576">交钥匙 → 核对清单 → 记录房况</text>
+<text x="61" y="588" class="en" data-bounds="59 335 559 594">Keys → Inventory → Condition record</text>
+</svg>

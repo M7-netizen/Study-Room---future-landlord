@@ -1,1 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 207"><style>text{font-family:system-ui,sans-serif;fill:#143650;font-size:14px} .label{font-weight:700} .note{font-size:12px}</style><rect width="360" height="207" rx="12" fill="#f4f9fd"/><text x="90" y="23" class="label" text-anchor="middle">2 storeys · 两层</text><text x="270" y="23" class="label" text-anchor="middle">3 storeys · 三层</text><path d="M16 155H344" fill="none" stroke="#557a45" stroke-width="2" /><path d="M36 155V83L61 58H119L144 83V155M214 155V59L239 34H301L326 59V155" fill="none" stroke="#2876a3" stroke-width="2" stroke-dasharray="5 3"/><rect x="56" y="97" width="68" height="58" fill="#d7eafb" stroke="#26628c"/><rect x="236" y="74" width="68" height="81" fill="#d7eafb" stroke="#26628c"/><path d="M56 126H124M236 101H304M236 128H304" fill="none" stroke="#26628c" stroke-width="2" /><path d="M60 97L78 76H102L120 97M240 74L258 53H282L300 74" fill="none" stroke="#26628c" stroke-width="2" /><text x="90" y="94" class="note" text-anchor="middle">Attic</text><text x="270" y="71" class="note" text-anchor="middle">Attic</text><path d="M23 58V155M18 58H28M18 155H28M337 34V155M332 34H342M332 155H342" fill="none" stroke="#893a20" stroke-width="2" /><text x="91" y="177" class="label" text-anchor="middle">12 m max</text><text x="269" y="177" class="label" text-anchor="middle">15.5 m max</text><text x="180" y="197" class="note" text-anchor="middle">Measurement reference · 适用的 MPL</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="435" viewBox="0 0 360 435" role="img" aria-labelledby="title desc">
+  <title id="title">建筑体量高度怎样量 · Envelope control</title>
+  <desc id="desc">红色竖直尺寸线下端在适用室外平台标高，上端在允许体量的最高线。两层区 12 米，三层区 15.5 米，都包括阁楼。</desc>
+  <style>
+    text { font: 14px system-ui,sans-serif; fill: #143650; }
+    .title { font-size: 16px; font-weight: 750; }
+    .height { fill: #922716; font-size: 24px; font-weight: 750; }
+    .dimension, .end { fill: none; stroke: #922716; stroke-width: 2; }
+    .end { stroke-dasharray: 4 3; }
+    .floor { stroke: #296289; stroke-width: 1.3; }
+    .platform { stroke: #426748; stroke-width: 2; }
+  </style>
+  <rect width="360" height="435" rx="14" fill="#f4f9fd"/>
+  <g>
+    <text class="title" x="16" y="25">指定两层有地住宅区</text>
+    <text x="257" y="51" text-anchor="middle">最高允许线</text>
+    <path class="end" d="M132 59H330"/>
+    <path class="dimension" d="M132 59V155m-5-88 5-8 5 8m-10 80 5 8 5-8"/>
+    <text class="height" x="104" y="102" text-anchor="end">12 m</text>
+    <text x="104" y="123" text-anchor="end">整体上限</text>
+    <path class="floor" d="M176 92L210 59H281L315 92Z" fill="#ffd997"/>
+    <path class="floor" d="M176 92H315V155H176Z" fill="#dceffb"/>
+    <path class="floor" d="M176 123H315"/>
+    <text x="246" y="83" text-anchor="middle">阁楼 · 计入</text>
+    <text x="246" y="115" text-anchor="middle">2F</text>
+    <text x="246" y="145" text-anchor="middle">1F</text>
+    <path class="platform" d="M117 155H330"/>
+    <circle cx="132" cy="155" r="3" fill="#922716"/>
+    <text x="132" y="179">起点 · 适用室外平台标高</text>
+  </g>
+  <path d="M16 194H344" stroke="#c1d8e7"/>
+  <g>
+    <text class="title" x="16" y="220">指定三层有地住宅区</text>
+    <text x="257" y="245" text-anchor="middle">最高允许线</text>
+    <path class="end" d="M132 253H330"/>
+    <path class="dimension" d="M132 253V377m-5-116 5-8 5 8m-10 108 5 8 5-8"/>
+    <text class="height" x="104" y="307" text-anchor="end">15.5 m</text>
+    <text x="104" y="328" text-anchor="end">整体上限</text>
+    <path class="floor" d="M176 286L210 253H281L315 286Z" fill="#ffd997"/>
+    <path class="floor" d="M176 286H315V377H176Z" fill="#dceffb"/>
+    <path class="floor" d="M176 316H315m-139 30H315"/>
+    <text x="246" y="277" text-anchor="middle">阁楼 · 计入</text>
+    <text x="246" y="307" text-anchor="middle">3F</text>
+    <text x="246" y="337" text-anchor="middle">2F</text>
+    <text x="246" y="368" text-anchor="middle">1F</text>
+    <path class="platform" d="M117 377H330"/>
+    <circle cx="132" cy="377" r="3" fill="#922716"/>
+    <text x="132" y="401">起点 · 适用室外平台标高</text>
+  </g>
+  <text x="16" y="425">剖面示意 · 不作设计尺寸依据</text>
+</svg>
