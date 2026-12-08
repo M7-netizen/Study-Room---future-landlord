@@ -182,6 +182,7 @@ details.lesson .bar{background:rgba(0,0,0,.25);height:9px}details.lesson .bar i{
 .chips.col{flex-direction:column}.chips.col .chip{width:100%;align-items:flex-start;text-align:left}
 .ia-note{background:#fff4c2;border:2px solid #e3c34a;border-radius:6px;padding:14px;margin:8px 0;font-weight:700;font-size:17px;box-shadow:2px 3px 0 rgba(0,0,0,.12)}.ia-note,.ia-note .en,.ia-note .zh,.ia-tag,.ia-tag .en,.ia-tag .zh{color:#2b2208}.ia-note .zh,.ia-tag .zh{color:#7a3b00}.ia-note.placed{border-style:dashed}.ia-tag.bad{color:#2b2208}
 .ia-arrow{text-align:center;font-size:22px;color:var(--mute);line-height:1;margin:2px 0}
+.ia{overflow-anchor:none}
 .ia-bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
 .ia-bin{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:6px;background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:8px;min-height:120px;cursor:pointer;color:var(--ink);font:inherit}
 .ia-bin:disabled{cursor:default;color:var(--ink)}.ia-bin.right{border-style:solid;border-color:var(--ok);background:var(--okbg)}.ia-bin.miss{border-style:solid;border-color:var(--bad);background:var(--badbg)}
@@ -1330,6 +1331,7 @@ function setPaper(p){
 /* ---------- spaced review ---------- */
 const GAPS=[1,3,7,14];
 const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+function markDay(){const t=today();S.days=S.days||{};if(!S.days[t]){S.days[t]=1;save()}}
 function record(id,ok){
   const a=S.ans[id]||{}, t=today();
   let box=a.box||0, due=a.due;
@@ -8513,7 +8515,16 @@ function iaState(){return view.unit||(view.iaLoose=view.iaLoose||{})}
 function iaBox(c,def,build){
   c.ia=c.ia||{};const st=c.ia[def.id]=c.ia[def.id]||{};
   const box=h("div",{class:"card ia"});
-  const draw=()=>box.replaceChildren(h("h4",null,...pair(def.title[0],def.title[1])),...[].concat(build(st,draw)).filter(Boolean));
+  const draw=()=>{
+    const on=box.isConnected,t0=on?box.getBoundingClientRect().top:0;if(on)markDay();
+    box.replaceChildren(h("h4",null,...pair(def.title[0],def.title[1])),...[].concat(build(st,draw)).filter(Boolean));
+    if(on){
+      const d=box.getBoundingClientRect().top-t0;if(Math.abs(d)>1)scrollBy(0,d);
+      const r=box.getBoundingClientRect();
+      if(r.height<innerHeight*.9&&r.bottom>innerHeight-12)scrollBy(0,r.bottom-innerHeight+16);
+      else if(r.top<8&&r.height<innerHeight*.9)scrollBy(0,r.top-8);
+    }
+  };
   draw();return box;
 }
 function iaRetry(st,draw,label){return h("button",{class:"btn",onclick:()=>{for(const k in st)delete st[k];draw()}},label||L("Play again","再玩一遍"))}
@@ -9051,7 +9062,7 @@ function path(){
     resetRow("↺ 重置全部单元的完成记录",inPaper().flatMap(l=>stepsOf(l).map(u=>unitKey(l,u))),"ALL","清掉本卷所有单元的完成标记？答题记录和错题本不受影响。")];
   }
   const x=U[c.l][c.u], E=UEN[c.l+"."+c.u], names=["先猜","看懂","合上回想","小测"];
-  const next=()=>{c.step++;render();scrollTo(0,0)};
+  const next=()=>{markDay();c.step++;render();scrollTo(0,0)};
   const quiz=()=>{c.step=3;start(x.q.map(i=>qid(c.l,i)));view.quiz.unit=[c.l,c.u];go("quiz")};
   const jump=i=>{if(i===3)quiz();else{c.step=i;render();scrollTo(0,0)}};
   const steps=h("ol",{class:"steps"},names.map((t,i)=>h("li",{class:i<c.step?"past":"","aria-current":i===c.step?"step":"false",role:"button",tabindex:"0","aria-label":"跳到："+t,onclick:()=>jump(i),onkeydown:e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();jump(i)}}},t)));
