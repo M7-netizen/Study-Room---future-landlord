@@ -8616,12 +8616,16 @@ async function packState(){
   return "RES0:"+b64u.to(raw);
 }
 async function unpackState(code){
-  code=(code||"").trim().replace(/\s+/g,"");
-  const m=code.match(/^RES([01]):(.+)$/);if(!m)throw new Error("进度码格式不对");
-  let u8=b64u.from(m[2]);
+  code=(code||"").replace(/[\u200b-\u200f\ufeff]/g,"").replace(/\s+/g,"");
+  let m=code.match(/RES([01])[:：]([A-Za-z0-9_\-+\/=]+)/i);
+  if(!m&&/^H4sI[A-Za-z0-9_\-+\/=]+$/.test(code))m=[0,"1",code];
+  if(!m){const j=code.indexOf('{"');if(j>=0){try{const o=JSON.parse(code.slice(j,code.lastIndexOf("}")+1));if(o&&o.ans&&o.units)return o}catch(e){}}}
+  if(!m)throw new Error("进度码格式不对：开头应是 RES1: 或 RES0:。你粘贴的开头是「"+code.slice(0,14)+"」，共 "+code.length+" 个字符；请到旧图标里重新点“复制进度码”，或改用“下载备份文件”");
+  let u8;try{u8=b64u.from(m[2])}catch(e){throw new Error("进度码不完整，像是复制时被截断了（"+code.length+" 个字符）。请重新复制，或改用备份文件")}
   if(m[1]==="1"){
     if(!window.DecompressionStream)throw new Error("这个浏览器不支持解压，请用新版 Safari 或 Chrome 打开");
-    u8=new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+    try{u8=new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer())}
+    catch(e){throw new Error("进度码不完整，像是复制时被截断了（"+code.length+" 个字符）。请重新复制，或改用备份文件")}
   }
   const o=JSON.parse(new TextDecoder().decode(u8));
   if(!o||typeof o!=="object"||!o.ans||!o.units)throw new Error("这不是学习室的进度");
