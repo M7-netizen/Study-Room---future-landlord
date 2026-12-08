@@ -8694,25 +8694,48 @@ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}
 
 /* ---------- resume: remember where you stopped inside a unit (先猜 / 看懂 / 回想), restore on next open ---------- */
 const resumeOk=r=>r&&Date.now()-r.t<14*864e5&&U[r.l]&&U[r.l][r.u]&&!S.units[unitKey(r.l,r.u)];
+const ANCH="#app summary,#app h2,#app h3,#app th,#app td,#app p,#app li,#app .row";
+function anchorNow(){
+  const L=[...document.querySelectorAll(ANCH)];
+  for(let i=0;i<L.length;i++){const e=L[i],r=e.getBoundingClientRect();
+    if(r.height>0&&r.bottom>70)return {i,off:Math.round(r.top),tx:(e.textContent||"").trim().slice(0,30)}}
+  return null;
+}
 function keepPlace(){
+  if(view.restoring)return;
   const c=view.unit;
   if(route()==="path"&&c&&c.step<=2&&U[c.l][c.u]){
     S.resume={l:c.l,u:c.u,step:c.step,shown:c.shown||{},y:Math.round(scrollY),
-      open:[...document.querySelectorAll("details.topic")].map((d,i)=>d.open?i:-1).filter(i=>i>=0),t:Date.now()};
+      open:[...document.querySelectorAll("details.topic")].map((d,i)=>d.open?i:-1).filter(i=>i>=0),
+      od:[...document.querySelectorAll("#app details")].map((d,i)=>d.open?i:-1).filter(i=>i>=0),an:anchorNow(),t:Date.now()};
     S.resumes=S.resumes||{};S.resumes[unitKey(c.l,c.u)]=S.resume;
     local();
   }else if(route()==="path"&&!c&&S.resume){delete S.resume;local()}
 }
 let rsT=0;const planKeep=()=>{clearTimeout(rsT);rsT=setTimeout(keepPlace,300)};
+function placeBack(rs){
+  const D=[...document.querySelectorAll("#app details")];
+  if(rs.od)D.forEach((d,i)=>{if(rs.od.includes(i))d.open=true});
+  else document.querySelectorAll("details.topic").forEach((d,i)=>{if((rs.open||[]).includes(i))d.open=true});
+  const an=rs.an;
+  if(an){
+    const L=[...document.querySelectorAll(ANCH)];
+    let e=L[an.i];
+    if(!e||(e.textContent||"").trim().slice(0,30)!==an.tx)e=L.find(x=>(x.textContent||"").trim().slice(0,30)===an.tx&&x.getBoundingClientRect().height>0)||null;
+    if(e){scrollTo(0,Math.max(0,e.getBoundingClientRect().top+scrollY-an.off));return}
+  }
+  scrollTo(0,rs.y||0);
+}
 {
   const baseRender=render;
   render=function(){
     baseRender();
     const rs=view.restore;
     if(rs&&route()==="path"&&view.unit){
-      view.restore=null;
-      document.querySelectorAll("details.topic").forEach((d,i)=>{if((rs.open||[]).includes(i))d.open=true});
-      requestAnimationFrame(()=>scrollTo(0,rs.y||0));setTimeout(()=>scrollTo(0,rs.y||0),180);
+      view.restore=null;view.restoring=true;
+      placeBack(rs);
+      requestAnimationFrame(()=>placeBack(rs));setTimeout(()=>placeBack(rs),200);setTimeout(()=>placeBack(rs),700);
+      setTimeout(()=>{view.restoring=false;planKeep()},1000);
     }
     planKeep();
   };
