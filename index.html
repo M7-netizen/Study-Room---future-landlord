@@ -67,6 +67,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:8px;border-bottom:2px solid var(--line);vertical-align:top}
 .tag{font-size:12px;border-radius:99px;padding:2px 10px;white-space:nowrap;font-weight:700}
 .tag.ok{background:var(--okbg);color:var(--ok)}.tag.no{background:var(--badbg);color:var(--bad)}
+.today{background:var(--acc);color:var(--onacc);border-radius:24px;padding:18px 20px;margin-bottom:14px;border-bottom:6px solid var(--accd)}
+.today .th{display:flex;justify-content:space-between;align-items:center;gap:8px}.today .th small{opacity:.9}
+.today h2{font-size:22px;margin:6px 0 4px;color:inherit}
+.today .bar{background:rgba(0,0,0,.25)}.today .bar i{background:#fff}
+.today .tl{font-size:14px;margin:3px 0;opacity:.95}.today .tl.more{opacity:.8}
+.today .row{margin-top:12px;gap:8px;flex-wrap:wrap}
+.today .btn{background:#fff;color:var(--accd);border-color:rgba(0,0,0,.28)}
+.today .btn.ghost{background:transparent;color:inherit;border-color:rgba(255,255,255,.7)}
+.hero .btn.soft{background:transparent;color:var(--td);border:2px solid var(--td)}
 .menu{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);border-bottom-width:5px}
 .menu>i{font-style:normal;font-size:28px}
 .menu small{display:block;color:var(--mute)}
@@ -1435,17 +1444,23 @@ const JKL_SECTIONS={A:"Land Law Concept · 土地法",B:"Real Estate Market · �
 function jklPool(){return Object.keys(JKL).filter(id=>JKL[id].p===S.paper)}
 function jklSummary(){const ids=jklPool(),a=ids.filter(id=>S.ans[id]),first=a.filter(id=>typeof S.ans[id].first==='boolean');return h('div',null,h('p',{class:'mute'},`JKL Paper ${S.paper} · 已答 ${a.length}/${ids.length} · 最近一次答对 ${a.filter(id=>S.ans[id].ok).length} · 首次正确率 ${first.length?Math.round(100*first.filter(id=>S.ans[id].first).length/first.length)+'%':'—'}`),h('p',{class:'mute'},'原题及存档答案仅供个人复习；涉及政策、税率和时限的答案需另核现行规定。'))}
 function selectField(title,opts,value,change){return h('div',{class:'row'},h('label',null,title),h('select',{'aria-label':title,onchange:e=>{change(e.target.value);render()}},opts.map(([v,t])=>h('option',{value:v,selected:v===value},t))))}
-function quizMenu(){const j=jklPool(),own=paperIds().filter(id=>!JKL[id]);const sections=[['all','全部章节'],...(S.paper===1?[['jkl-l1','L1 · 房产类型、政府机构与规划']]:[]),...Object.keys(JKL_SECTIONS).filter(s=>j.some(id=>JKL[id].sec===s)).map(s=>[s,s+' · '+JKL_SECTIONS[s]])];if(!sections.some(([v])=>v===view.section)&&!view.section.startsWith('lesson:'))view.section='all';
+function quizMenu(){const j=jklPool(),own=paperIds().filter(id=>!JKL[id]);
+ const nl=id=>parseInt(JKL_NOTE_UNITS[id]),lesIds=(l,src)=>[...(src==='jkl'?[]:(Q[l]||[]).map((_,i)=>qid(l,i))),...(src==='own'?[]:Object.keys(JKL).filter(id=>nl(id)===l))];
+ const lesOpts=inPaper().map(l=>['les:'+l,short(l)+' · '+lesIds(l,view.source).length+' 题']);
+ const letters=Object.keys(JKL_SECTIONS).filter(s=>j.some(id=>JKL[id].sec===s)).map(s=>[s,s+' · '+JKL_SECTIONS[s]]);
+ const secOpts=view.source==='own'?[['all','全部课程'],...lesOpts]:[['all','全部章节'],...lesOpts,...letters];
+ if(!secOpts.some(([v])=>v===view.section))view.section='all';
  let pool=view.source==='jkl'?j:view.source==='own'?own:[...own,...j];
- if(view.section!=='all'){if(view.section==='jkl-l1')pool=pool.filter(id=>JKL_LESSON_ONE_IDS.has(id));else if(view.section.startsWith('lesson:'))pool=pool.filter(id=>!JKL[id]&&id.startsWith(view.section.slice(7)+'-'));else pool=pool.filter(id=>JKL[id]?.sec===view.section)}
+ if(view.section!=='all'){if(view.section.startsWith('les:'))pool=lesIds(+view.section.slice(4),view.source);else pool=pool.filter(id=>JKL[id]?.sec===view.section)}
  if(view.practice==='new')pool=pool.filter(id=>!S.ans[id]);if(view.practice==='wrong')pool=pool.filter(id=>S.ans[id]&&!S.ans[id].ok);if(view.practice==='due')pool=pool.filter(id=>dueIds().includes(id));
- const n=Object.values(JKL_ONLY).filter(x=>x[0]===S.paper).length;
+ const n=Object.values(JKL_ONLY).filter(x=>x[0]===S.paper).length,newN=pool.filter(id=>!S.ans[id]).length;
+ const smart=(ids,k)=>{const t=today(),g=id=>{const a=S.ans[id];if(!a)return 0;if(a.due===undefined?!a.ok:a.due<=t)return 1;return 2+Math.min(a.n||1,9)/10};return shuffle([...ids]).sort((x,y)=>g(x)-g(y)).slice(0,k)};
  const launch=(ids,ordered)=>{if(!ids.length)return;start(ids,ordered);render()};
  return [h('div',{class:'card'},h('h2',null,'Paper '+S.paper+'：选一组练习'),h('div',{class:'row'},[['jkl','JKL 原题'],['own','平台自编题'],['all','混合题库']].map(([v,t])=>h('button',{class:'btn','aria-pressed':String(view.source===v),onclick:()=>{view.source=v;view.section='all';render()}},t))),
- selectField('章节',view.source==='own'?[['all','全部课程'],...inPaper().map(l=>['lesson:'+l,short(l)])]:view.source==='all'?[...sections,...inPaper().map(l=>['lesson:'+l,short(l)+' · 自编'])]:sections,view.section,v=>view.section=v),
+ selectField('章节',secOpts,view.section,v=>view.section=v),
  selectField('练习范围',[['all','全部'],['new','未答题'],['wrong','错题'],['due','到期复习']],view.practice,v=>view.practice=v),
- h('p',{class:'mute'},`可练习 ${pool.length} 题 · JKL ${j.length} / 自编 ${own.length}（本卷）`),
- h('div',{class:'row'},h('button',{class:'btn pri',disabled:!pool.length,onclick:()=>launch(shuffle([...pool]).slice(0,20),true)},'随机 20 题'),h('button',{class:'btn',disabled:!pool.length,onclick:()=>launch(pool,true)},'顺序练习全部'),h('button',{class:'btn',disabled:!pool.length,onclick:()=>launch(shuffle([...pool]).slice(0,80),true)},'随机 80 题')),
+ h('p',{class:'mute'},`可练习 ${pool.length} 题，其中还没做过 ${newN} 题 · JKL ${j.length} / 自编 ${own.length}（本卷）`+(view.section.startsWith('les:')?'。选了某一课：这一课的自编题加上与它相关的 JKL 原题（不分卷）。':'')),
+ h('div',{class:'row'},h('button',{class:'btn pri',disabled:!pool.length,onclick:()=>launch(smart(pool,20),true)},'新题优先 20 题'),h('button',{class:'btn',disabled:!pool.length,onclick:()=>launch(shuffle([...pool]).slice(0,20),true)},'随机 20 题'),h('button',{class:'btn',disabled:!pool.length,onclick:()=>launch(pool,true)},'顺序练习全部'),h('button',{class:'btn',disabled:!pool.length,onclick:()=>launch(shuffle([...pool]).slice(0,80),true)},'随机 80 题')),
  jklSummary(),h('p',{class:'mute'},`另有 ${n} 个仅有答案、无题干的编号，不计入练习总数。80 题是练习组，不是按官方考试结构生成的限时模拟。`),h('details',null,h('summary',null,'来源与缺题编号'),h('a',{href:'https://www.jkl.com.sg/onlinebook'+S.paper,target:'_blank',rel:'noopener'},'JKL Online Book '+S.paper),h('p',{class:'mute'},'Mdm Celeste Ng @ Copyright · 存档原答案，不等于现行政策校验。'),h('p',{class:'mute'},Object.keys(JKL_ONLY).filter(k=>JKL_ONLY[k][0]===S.paper).join('、')))),
  view.source!=='own'&&h('div',{class:'card'},h('h3',null,'Case Studies 专项'),h('div',{class:'row'},Object.keys(JKL_CASES).filter(c=>c.startsWith(S.paper+'.')).map(c=>h('button',{class:'btn',onclick:()=>launch(j.filter(id=>JKL[id].case===c),true)},'Case '+c))))];}
 function archivedText(s){return h('div',{style:'white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px'},s.replace(/([a-d])\)\s*/g,'\n$1) '))}
@@ -8992,7 +9007,7 @@ function planView(){
       h("b",null,"今天 "+md(I.cur)+"（周"+wdOf(I.cur)+"）"+(I.early?"　计划 12/7 开始，可以提前学":"")),
       I.D.find(x=>x.day===I.cur)?.note?h("span",{class:"pl-tag"},I.D.find(x=>x.day===I.cur).note):null,
       I.sun&&!I.todays.length?h("p",{class:"mute"},"周日不排新内容：补上这周落下的，或者做做错题和复习题。"):null,
-      nLate?h("p",{class:"mute"},`之前欠 ${nLate} 小步（红框），先补；补不完也不要紧，周日留给你追进度。`):null,
+      nLate?h("p",{class:"mute"},`红框是之前还没做的，有空先补；补不完也不要紧，周日留给你追进度。`):null,
       ...rows,
       allOk?h("p",null,"✅ 今天的任务都做完了。"):null,
       allOk&&I.next?h("div",null,h("p",{class:"mute"},"想多学一点，可以提前开始下一步："),stepRow(I.next[0],I.next[1],I.cur,false)):null);
@@ -9016,12 +9031,18 @@ function planView(){
 function todayCard(){
   const I=todayInfo();
   if(I.over)return null;
-  const n=I.todays.length,left=I.todayLeft,late=I.late.length;
-  const exam=examNo()-I.t;
-  return h("a",{class:"card menu",href:"#plan"},h("i",{"aria-hidden":"true"},"📅"),
-    h("span",null,h("b",null,"今日学习计划 →"),
-      h("small",null,I.sun&&!n?"周日补进度":!n?"今天没有新课：做错题和混合题":(left?`今天还有 ${left} / ${n} 小步`:"今天的任务做完了 ✓")+(late?`，欠 ${late} 步`:"")),
-      h("small",null,"距考试 "+exam+" 天")));
+  const n=I.todays.length,left=I.todayLeft,late=I.late.length,exam=examNo()-I.t;
+  const todo=[...I.late,...I.todays].find(([l,u])=>!stepDone(l,u));
+  const head=I.sun&&!n?"周日补进度":!n?"今天没有新课：做错题和混合题":left?`今天还有 ${left} 小步`:"今天的任务做完了 ✓";
+  const list=I.todays.slice(0,3).map(([l,u])=>h("div",{class:"tl"},stepDone(l,u)?"✓ ":"○ ",stepName(l,u)[0]));
+  return h("div",{class:"today"},
+    h("div",{class:"th"},h("b",null,"📅 今日学习计划"),h("small",null,"距考试 "+exam+" 天")),
+    h("h2",null,head),
+    n?bar(n-left,n):null,
+    ...list,I.todays.length>3?h("div",{class:"tl more"},"…还有 "+(I.todays.length-3)+" 步"):null,
+    h("div",{class:"row"},
+      todo?h("button",{class:"btn big",onclick:()=>openUnit(todo[0],todo[1])},late&&I.late.some(([l,u])=>l===todo[0]&&u===todo[1])?"继续学习计划 →":"开始今天的任务 →"):null,
+      h("a",{class:"btn "+(todo?"ghost":"big"),href:"#plan"},"看完整计划")));
 }
 function targetCard(){
   const T=S.target,set=T===1||T===2||T==="both";
@@ -9047,7 +9068,7 @@ function home(){
     hero=h("div",{class:"hero "+tone(next)},emoji(ICON[next]),h("small",{class:"cz"},label(next)+" · "+LESSONS[next].t.split("|")[1]),
       h("h2",{class:"cz"},nu==="c"?"综合案例题":U[next][nu].t),h("small",{class:"ce"},nu==="c"?"Case study":UEN[next+"."+nu].t),
       bar(got,st.length),h("small",null,`本课 ${got} / ${st.length} 小步`),
-      h("button",{class:"btn big",onclick:()=>openUnit(next,nu)},"继续学习 →"))}
+      h("button",{class:"btn big soft",onclick:()=>openUnit(next,nu)},"按课程顺序继续 →"))}
   return [
     h("div",{class:"chips"},chip("🔥",streak()+" 天","连续做题"),chip("⭐",done+" / "+total,"Paper "+S.paper+" 小步")),
     targetCard(),
@@ -9063,7 +9084,7 @@ function home(){
     h("div",{class:"card"},h("b",null,`第 ${w.i+1} / ${getPlan().length} 周`),h("span",{class:"mute"},`　${md(w.mon)}–${md(w.mon+6)} · 2 月底学完`),
       bar(w.all-w.left,w.all),
       h("div",{class:"mute"},w.ls.map(short).join("、")),
-      h("div",{class:"mute"},`本周 ${w.all-w.left} / ${w.all} 小步`+(w.late?`，之前还欠 ${w.late}`:"")+(w.early?"（"+md(dayNo(getPlan()[0][0]))+" 开始，可以提前学）":"")+(w.note?"　"+w.note:"")),
+      h("div",{class:"mute"},`本周 ${w.all-w.left} / ${w.all} 小步`+(w.early?"（"+md(dayNo(getPlan()[0][0]))+" 开始，可以提前学）":"")+(w.note?"　"+w.note:"")),
       planTable()),
     h("details",{class:"card",open:!done},h("summary",null,"从零开始：先看这一页"),(S.paper===1?PRIMER:PRIMER2).map((x,i)=>h("p",null,...pair(PRIMER_EN[S.paper-1][i],x)))),
     h("div",{class:"stats"},...[["本卷已做题",paperIds().filter(id=>S.ans[id]).length+" / "+paperIds().length],["隔天仍答对 3 次",mastered],["题库记录",s.bank]].map(([k,v])=>h("div",{class:"card"},h("span",{class:"mute"},k),h("b",null,String(v))))),
