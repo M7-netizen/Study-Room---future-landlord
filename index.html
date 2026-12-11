@@ -244,6 +244,7 @@ figure{margin:0 0 14px}figcaption{font-weight:800;margin-bottom:10px}
 .hero .bar,details.lesson .bar{background:color-mix(in srgb,var(--t) 20%,var(--bg))}
 .hero .bar i,details.lesson .bar i{background:var(--t)}
 .hero .btn{background:var(--t);color:#fff;border-color:var(--td)}
+#paper button.off{opacity:.5}
 @media (max-width:370px){header{padding-left:10px;padding-right:10px;gap:6px}header h1{font-size:17px}.hright{gap:4px}#theme{padding:0 6px;font-size:12px}#paper button{padding:5px 7px;font-size:12px}#saveState{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .topic>summary{display:flex;gap:10px;align-items:center;font-weight:800}.num{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--onacc);font-style:normal;font-size:14px}
@@ -8593,15 +8594,47 @@ function deepView(key){
       :h("p",null,...pair(e[a][1][b],x))))));
 }
 /* ---------- study plan: [monday, lesson indices, note] ---------- */
-const PLAN=[["2026-12-07",[0,1]],["2026-12-14",[2,3]],["2026-12-21",[4,5],"圣诞周"],["2026-12-28",[6,7],"元旦周"],["2027-01-04",[8],"只有一课：另做一轮 Paper 1 混合题"],
+const PLAN_BOTH=[["2026-12-07",[0,1]],["2026-12-14",[2,3]],["2026-12-21",[4,5],"圣诞周"],["2026-12-28",[6,7],"元旦周"],["2027-01-04",[8],"只有一课：另做一轮 Paper 1 混合题"],
 ["2027-01-11",[9,10]],["2027-01-18",[11,12]],["2027-01-25",[13,14]],["2027-02-01",[15],"春节周，只排一课"],["2027-02-08",[16,17]],["2027-02-15",[18,19]],["2027-02-22",[20],"另做两卷总复习"]];
 const dayNo=s=>Date.parse(s)/864e5;
+const TARGETS={1:"只考 Paper 1",2:"只考 Paper 2",both:"两卷都考"};
+const PLAN_HOLI={"2026-12-21":"圣诞周","2026-12-28":"元旦周","2027-02-01":"春节周"};
+let _planKey="",_plan=null;
+function getPlan(){
+  const T=S.target;
+  if(T!==1&&T!==2)return PLAN_BOTH;
+  const key=T+"|"+(S.planStart||"");
+  if(_planKey===key&&_plan)return _plan;
+  const lo=T===1?0:N1,hi=T===1?N1:U.length,L=[];for(let l=lo;l<hi;l++)L.push(l);
+  const first=dayNo("2026-12-07"),endMon=dayNo("2027-02-22");
+  let s0=S.planStart?dayNo(S.planStart):first;if(s0<first)s0=first;if(s0>endMon-14)s0=endMon-14;
+  const W=Math.round((endMon-s0)/7)+1,R=2,Wst=Math.max(1,W-R),n=L.length,plan=[];
+  for(let i=0;i<W;i++){
+    const dn=s0+7*i,ds=new Date(dn*864e5).toISOString().slice(0,10);
+    let ls;
+    if(i>=Wst)ls=[];
+    else if(n<=Wst)ls=i<n?[L[i]]:[];
+    else ls=L.slice(Math.floor(i*n/Wst),Math.floor((i+1)*n/Wst));
+    let note=PLAN_HOLI[ds]||"";
+    if(!ls.length)note=(note?note+"，":"")+"复习周：Paper "+T+" 混合题、错题、重点";
+    if(i===W-1)note=(note?note+"，":"")+"考前最后一周";
+    plan.push([ds,ls,note]);
+  }
+  _planKey=key;_plan=plan;return plan;
+}
+function mondayStr(){const t=today(),dow=new Date(t*864e5).getUTCDay(),m=t-((dow+6)%7);return new Date(m*864e5).toISOString().slice(0,10)}
+function setTarget(v){
+  S.target=v;
+  if(v===1||v===2){S.planStart=mondayStr();S.paper=v;view.lesson=inPaper()[0];view.unit=null;view.quiz=null}
+  else{delete S.planStart}
+  _planKey="";save();render();
+}
 const stepsOf=l=>[...U[l].map((_,u)=>u),"c"];
 const leftIn=l=>stepsOf(l).filter(u=>!S.units[unitKey(l,u)]);
 const md=n=>{const d=new Date(n*864e5);return (d.getUTCMonth()+1)+"/"+d.getUTCDate()};
 const ABOUT=()=>h("p",{class:"mute"},"笔记按课程资料用自己的话整理；练习题和案例由 Claude 新编，并非考题或题库原题。Paper 2 是浓缩版，细节仍要对照讲义。CEA 修订考纲自 2027-01-01 起适用：Paper 2 增加道德、反洗钱、绿色建筑与租约，删去外籍劳工住房；Paper 1 也有小调整（如侵权单元改为 Property torts），考前请对照官方考纲。");
 function weekInfo(){
-  const t=today(), w=PLAN.findIndex(([d])=>t<dayNo(d)+7), i=w<0?PLAN.length-1:w;
+  const PLAN=getPlan(),t=today(), w=PLAN.findIndex(([d])=>t<dayNo(d)+7), i=w<0?PLAN.length-1:w;
   const [d,ls,note]=PLAN[i];
   const all=ls.reduce((k,l)=>k+stepsOf(l).length,0), left=ls.reduce((k,l)=>k+leftIn(l).length,0);
   const late=(w<0?PLAN:PLAN.slice(0,i)).flatMap(p=>p[1]).reduce((k,l)=>k+leftIn(l).length,0);
@@ -8609,8 +8642,8 @@ function weekInfo(){
 }
 const bar=(a,b)=>h("div",{class:"bar",role:"img","aria-label":`完成 ${a} / ${b}`},h("i",{style:`width:${b?100*a/b:0}%`}));
 function planTable(){
-  return h("details",null,h("summary",null,"看 12 周全表"),h("div",{class:"tw"},h("table",null,h("tr",null,h("th",null,"周"),h("th",null,"课程"),h("th",null,"完成")),
-    PLAN.map(([d,ls,n])=>{const all=ls.reduce((k,l)=>k+stepsOf(l).length,0),left=ls.reduce((k,l)=>k+leftIn(l).length,0);
+  return h("details",null,h("summary",null,"看 "+getPlan().length+" 周全表"),h("div",{class:"tw"},h("table",null,h("tr",null,h("th",null,"周"),h("th",null,"课程"),h("th",null,"完成")),
+    getPlan().map(([d,ls,n])=>{const all=ls.reduce((k,l)=>k+stepsOf(l).length,0),left=ls.reduce((k,l)=>k+leftIn(l).length,0);
       return h("tr",null,h("td",null,md(dayNo(d))),h("td",null,ls.map(label).join("、")+(n?"（"+n+"）":"")),h("td",null,(all-left)+"/"+all))}))));
 }
 
@@ -8656,6 +8689,7 @@ function mergeState(a){
   if(!S.nick&&o.nick)S.nick=o.nick;
   if(o.lang&&!S.lang)S.lang=o.lang;
   if(!S.exam&&o.exam)S.exam=o.exam;
+  if(!S.target&&o.target){S.target=o.target;if(o.planStart)S.planStart=o.planStart;_planKey=""}
   save();
 }
 const backupAge=()=>S.backupAt?Math.floor((Date.now()-S.backupAt)/864e5):null;
@@ -8907,7 +8941,7 @@ const FINISH="2027-02-28";
 const examNo=()=>dayNo(S.exam||"2027-03-15");
 function dailyPlan(){
   const out=[];
-  PLAN.forEach(([d,ls,note])=>{
+  getPlan().forEach(([d,ls,note])=>{
     const mon=dayNo(d),st=ls.flatMap(l=>stepsOf(l).map(u=>[l,u])),A=st.length;
     for(let k=0;k<7;k++){
       const a=k<6?Math.round(A*k/6):A, b=k<6?Math.round(A*(k+1)/6):A;
@@ -8968,7 +9002,7 @@ function planView(){
     h("div",{class:"card"},h("b",null,"复习"),h("p",{class:"mute"},"今天没有到期的复习题。"));
   const mc2=markCount();
   const marksRow=mc2.all?h('a',{class:'card menu',href:'#marks'},h('i',{'aria-hidden':'true'},'⭐'),h('span',null,h('b',null,'重点复习 → '+mc2.all+' 条'),h('small',null,'周日补进度时顺手过一遍'))):null;
-  const weeks=PLAN.map(([d0,ls,note],w)=>{
+  const weeks=getPlan().map(([d0,ls,note],w)=>{
     const mon=dayNo(d0),days=I.D.filter(x=>x.day>=mon&&x.day<mon+7);
     const isNow=I.cur>=mon&&I.cur<mon+7;
     return h("details",{open:isNow},h("summary",null,`第 ${w+1} 周 ${md(mon)}–${md(mon+6)}　`+ls.map(short).join("、")+(note?"　"+note:"")),
@@ -8976,8 +9010,8 @@ function planView(){
         h("b",null,md(x.day)+" 周"+wdOf(x.day)),
         x.sun?h("span",null,"补进度 / 错题 / 休息"):h("span",null,...x.steps.flatMap(([l,u],i)=>[i?h("br"):null,stepDone(l,u)?h("span",{class:"ok"},"✓ "):"",stepName(l,u)[0]]).filter(Boolean)))));
   });
-  return [head,body,rev,marksRow,h("div",{class:"card"},h("div",{class:"h-sm",style:"margin-top:0"},"每天安排（全部 12 周）"),
-    h("p",{class:"mute"},"每周的课按周一到周六平均分，周日留作补进度。课程在 2/28 前学完；考前最后两周以刷题、错题和模拟为主。"),...weeks)];
+  return [head,body,rev,marksRow,h("div",{class:"card"},h("div",{class:"h-sm",style:"margin-top:0"},"每天安排（全部 "+getPlan().length+" 周）"),
+    h("p",{class:"mute"},"每周的课按周一到周六平均分，周日留作补进度。课程在 2/28 前学完；考前最后两周以刷题、错题和模拟为主。"+(S.target===1||S.target===2?"（现在只排 Paper "+S.target+" 的章节。）":"")),...weeks)];
 }
 function todayCard(){
   const I=todayInfo();
@@ -8986,12 +9020,20 @@ function todayCard(){
   const exam=examNo()-I.t;
   return h("a",{class:"card menu",href:"#plan"},h("i",{"aria-hidden":"true"},"📅"),
     h("span",null,h("b",null,"今日学习计划 →"),
-      h("small",null,I.sun&&!n?"周日补进度":(left?`今天还有 ${left} / ${n} 小步`:"今天的任务做完了 ✓")+(late?`，欠 ${late} 步`:"")),
+      h("small",null,I.sun&&!n?"周日补进度":!n?"今天没有新课：做错题和混合题":(left?`今天还有 ${left} / ${n} 小步`:"今天的任务做完了 ✓")+(late?`，欠 ${late} 步`:"")),
       h("small",null,"距考试 "+exam+" 天")));
+}
+function targetCard(){
+  const T=S.target,set=T===1||T===2||T==="both";
+  const btns=h("div",{class:"row"},[[1,"只考 Paper 1"],[2,"只考 Paper 2"],["both","两卷都考"]].map(([v,t])=>h("button",{class:"btn"+(T===v?" pri":""),"aria-pressed":String(T===v),onclick:()=>setTarget(v)},t)));
+  if(!set)return h("div",{class:"card"},h("b",null,"明年 3 月的考试，你打算考哪一卷？"),
+    h("p",{class:"mute"},"选「只考一卷」，学习路径、每日计划和进度都只排那一卷的章节，空出时间多刷题；选「两卷都考」则两卷一起排。之后随时可以改，已学的进度不会丢。"),btns);
+  return h("details",{class:"card"},h("summary",null,"考试目标："+TARGETS[T]+"（点开可更改）"),
+    h("p",{class:"mute"},T==="both"?"两卷一起排，共 12 周。":"只排 Paper "+T+" 的章节，其余时间用来复习和刷题。更改后计划会从本周重新排；已学的进度不变。"),btns);
 }
 function home(){
   const d=dueIds(),s=summary(),w=weekInfo();
-  const next=PLAN.flatMap(p=>p[1]).find(l=>leftIn(l).length);
+  const next=getPlan().flatMap(p=>p[1]).find(l=>leftIn(l).length);
   const nu=next===undefined?null:leftIn(next)[0];
   const done=inPaper().reduce((k,l)=>k+stepsOf(l).length-leftIn(l).length,0);
   const total=inPaper().reduce((k,l)=>k+stepsOf(l).length,0);
@@ -9008,6 +9050,7 @@ function home(){
       h("button",{class:"btn big",onclick:()=>openUnit(next,nu)},"继续学习 →"))}
   return [
     h("div",{class:"chips"},chip("🔥",streak()+" 天","连续做题"),chip("⭐",done+" / "+total,"Paper "+S.paper+" 小步")),
+    targetCard(),
     todayCard(),
     resumeCard(),
     weekDots(),
@@ -9017,10 +9060,10 @@ function home(){
     hero,
     h("a",{class:"btn big",href:"#share",style:"margin-bottom:14px"},"📸 分享打卡卡片"),
     !d.length&&h("p",{class:"mute"},"今天没有到期的复习题。答过的题会在 1、3、7、14 天后回来。"),
-    h("div",{class:"card"},h("b",null,`第 ${w.i+1} / ${PLAN.length} 周`),h("span",{class:"mute"},`　${md(w.mon)}–${md(w.mon+6)} · 2 月底学完`),
+    h("div",{class:"card"},h("b",null,`第 ${w.i+1} / ${getPlan().length} 周`),h("span",{class:"mute"},`　${md(w.mon)}–${md(w.mon+6)} · 2 月底学完`),
       bar(w.all-w.left,w.all),
       h("div",{class:"mute"},w.ls.map(short).join("、")),
-      h("div",{class:"mute"},`本周 ${w.all-w.left} / ${w.all} 小步`+(w.late?`，之前还欠 ${w.late}`:"")+(w.early?"（12/7 开始，可以提前学）":"")+(w.note?"　"+w.note:"")),
+      h("div",{class:"mute"},`本周 ${w.all-w.left} / ${w.all} 小步`+(w.late?`，之前还欠 ${w.late}`:"")+(w.early?"（"+md(dayNo(getPlan()[0][0]))+" 开始，可以提前学）":"")+(w.note?"　"+w.note:"")),
       planTable()),
     h("details",{class:"card",open:!done},h("summary",null,"从零开始：先看这一页"),(S.paper===1?PRIMER:PRIMER2).map((x,i)=>h("p",null,...pair(PRIMER_EN[S.paper-1][i],x)))),
     h("div",{class:"stats"},...[["本卷已做题",paperIds().filter(id=>S.ans[id]).length+" / "+paperIds().length],["隔天仍答对 3 次",mastered],["题库记录",s.bank]].map(([k,v])=>h("div",{class:"card"},h("span",{class:"mute"},k),h("b",null,String(v))))),
@@ -9140,7 +9183,7 @@ function render(){
   const z=view.quiz;
   document.body.classList.toggle("focus",!!(ref||(r==="path"&&view.unit)||(r==="quiz"&&z&&z.k<z.ids.length)));
   app.replaceChildren(...(ref?noteReferenceView(ref):VIEWS[r]()).flat().filter(Boolean));
-  document.querySelectorAll("#paper button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.p===S.paper)));
+  document.querySelectorAll("#paper button").forEach(b=>{b.setAttribute("aria-pressed",String(+b.dataset.p===S.paper));b.classList.toggle("off",(S.target===1||S.target===2)&&+b.dataset.p!==S.target)});
   const sec=MORE.some(m=>m[0]===r);
   document.querySelectorAll("#nav a").forEach(a=>{const hit=a.getAttribute("href")==="#"+r||(a.classList.contains("onlym")&&sec&&matchMedia("(max-width:640px)").matches);a.setAttribute("aria-current",hit?"page":"false")});
 }
